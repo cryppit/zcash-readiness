@@ -52,7 +52,7 @@ function render() {
       el("summary", {},
         el("span", { class: "name" }, r.name, el("small", {}, r.kind)),
         el("span", { class: "st" }, cell(v), LABEL[v]),
-        el("span", {}, fact("Shows Sapling", r.sapling_balance), fact("Raw Sapling key import", r.raw_sapling_key_import)),
+        el("span", { class: "facts2" }, fact("Shows Sapling", r.sapling_balance), fact("Raw key import", r.raw_sapling_key_import)),
         el("span", { class: "note" }, found),
         el("span", { class: "when" }, el("span", { class: "more" }, `${r.evidence.length} source${r.evidence.length === 1 ? "" : "s"}`))),
       el("ul", { class: "ev" }, extra, ...r.evidence.map(evidenceItem)));

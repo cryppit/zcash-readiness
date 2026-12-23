@@ -1,4 +1,3033 @@
 {
-  "checked": "2026-12-23",
-  "rows": []
+ "checked": "2026-12-23",
+ "rows": [
+  {
+   "id": "zodl-android",
+   "name": "Zodl (Android)",
+   "kind": "Wallet",
+   "latest": "3.24.0, 22 Dec 2026",
+   "maintained": "yes",
+   "sapling_balance": "yes",
+   "move_out": "yes",
+   "nu8_ready": "yes",
+   "raw_sapling_key_import": "no",
+   "migration_flow": "Home offers a one-transaction move of Sapling funds to Ironwood",
+   "import": [
+    "24-word seed",
+    "Unified viewing key (view only)",
+    "Keystone",
+    "Ledger"
+   ],
+   "notes": "The move is for seed accounts only (not Keystone, Ledger or view-only), needs at least 0.01 ZEC of Sapling, and sends nothing if the notes don't fit in one transaction. Versions before 3.22.1 can't send since NU8. The 3.24.0 source builds against a 9.1.0 SDK snapshot; store rollout not checked.",
+   "evidence": [
+    {
+     "label": "CHANGELOG 3.24.0",
+     "url": "https://github.com/zodl-inc/zodl-android/blob/3.24.0-4530/CHANGELOG.md#L10-L17",
+     "checked": "2026-12-23",
+     "supports": [
+      "maintained"
+     ]
+    },
+    {
+     "label": "BalanceBreakdownVM Sapling row",
+     "url": "https://github.com/zodl-inc/zodl-android/blob/3.24.0-4530/ui-lib/src/main/java/co/electriccoin/zcash/ui/screen/balances/breakdown/BalanceBreakdownVM.kt#L72",
+     "checked": "2026-12-23",
+     "supports": [
+      "sapling_balance"
+     ]
+    },
+    {
+     "label": "App calls proposeImmediateMigration(SAPLING, IRONWOOD)",
+     "url": "https://github.com/zodl-inc/zodl-android/blob/3.24.0-4530/feature-migration/src/main/java/co/electriccoin/zcash/ui/screen/migration/review/MigrationReviewVM.kt#L350-L385",
+     "checked": "2026-12-23",
+     "supports": [
+      "move_out"
+     ]
+    },
+    {
+     "label": "Guard: min 0.01 ZEC, software account only, synced",
+     "url": "https://github.com/zodl-inc/zodl-android/blob/3.24.0-4530/feature-migration/src/main/java/co/electriccoin/zcash/ui/common/usecase/SaplingMigrationGuard.kt#L22-L101",
+     "checked": "2026-12-23",
+     "supports": [
+      "move_out"
+     ]
+    },
+    {
+     "label": "Home offer wiring",
+     "url": "https://github.com/zodl-inc/zodl-android/blob/3.24.0-4530/feature-migration/src/main/java/co/electriccoin/zcash/ui/common/usecase/MigrationHomeMessageSourceImpl.kt#L255-L282",
+     "checked": "2026-12-23",
+     "supports": [
+      "move_out"
+     ]
+    },
+    {
+     "label": "SDK Sapling source dispatch and sweep",
+     "url": "https://github.com/zodl-inc/zodl-android-wallet-sdk/blob/v9.1.0/sdk-lib/src/main/java/cash/z/ecc/android/sdk/internal/OrchardMigrationSdkImpl.kt#L644-L683",
+     "checked": "2026-12-23",
+     "supports": [
+      "move_out"
+     ]
+    },
+    {
+     "label": "SDK Cargo.lock zcash_protocol 0.12.1",
+     "url": "https://github.com/zodl-inc/zodl-android-wallet-sdk/blob/v9.1.0/backend-lib/Cargo.lock#L9470-L9472",
+     "checked": "2026-12-23",
+     "supports": [
+      "move_out",
+      "nu8_ready"
+     ]
+    },
+    {
+     "label": "CHANGELOG 3.22.1 NU8",
+     "url": "https://github.com/zodl-inc/zodl-android/blob/3.24.0-4530/CHANGELOG.md#L169-L177",
+     "checked": "2026-12-23",
+     "supports": [
+      "nu8_ready"
+     ]
+    },
+    {
+     "label": "App SDK version",
+     "url": "https://github.com/zodl-inc/zodl-android/blob/3.24.0-4530/gradle.properties#L204",
+     "checked": "2026-12-23",
+     "supports": [
+      "nu8_ready"
+     ]
+    },
+    {
+     "label": "UFVK import validator (uview1 only)",
+     "url": "https://github.com/zodl-inc/zodl-android/blob/3.24.0-4530/feature-viewing-key/src/main/java/co/electriccoin/zcash/ui/common/usecase/ValidateUfvkUseCase.kt#L10-L30",
+     "checked": "2026-12-23",
+     "supports": [
+      "raw_sapling_key_import"
+     ]
+    },
+    {
+     "label": "24-word seed",
+     "url": "https://github.com/zodl-inc/zodl-android-wallet-sdk/blob/v9.1.0/sdk-incubator-lib/src/main/java/cash/z/ecc/android/sdk/model/SeedPhrase.kt#L13",
+     "checked": "2026-12-23",
+     "supports": [
+      "raw_sapling_key_import"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "zodl-ios",
+   "name": "Zodl (iOS)",
+   "kind": "Wallet",
+   "latest": "3.24.0 (App Store), Dec 2026",
+   "maintained": "yes",
+   "sapling_balance": "yes",
+   "move_out": "yes",
+   "nu8_ready": "yes",
+   "raw_sapling_key_import": "no",
+   "migration_flow": "A one-transaction move of Sapling funds to Ironwood, per the App Store notes for 3.24.0",
+   "import": [
+    "24-word seed",
+    "Unified viewing key (view only, from 3.19.0)",
+    "Keystone",
+    "Ledger"
+   ],
+   "notes": "From App Store release notes only: the public repository lags the shipped app. NU8 support arrived in 3.22.1 and 3.23.0; earlier versions can't send since NU8.",
+   "evidence": [
+    {
+     "label": "App Store version history",
+     "url": "https://apps.apple.com/us/app/zodl-zcash-wallet/id1672392439",
+     "checked": "2026-12-23",
+     "supports": [
+      "maintained",
+      "move_out",
+      "nu8_ready",
+      "raw_sapling_key_import"
+     ]
+    },
+    {
+     "label": "Public main commit",
+     "url": "https://github.com/zodl-inc/zodl-ios/blob/1a5922ae65fef434c1a575e5b8c4eac542006ce9/CHANGELOG.md#L8-L18",
+     "checked": "2026-12-23",
+     "supports": [
+      "maintained"
+     ]
+    },
+    {
+     "label": "PoolBalancesSheet Sapling card",
+     "url": "https://github.com/zodl-inc/zodl-ios/blob/1a5922ae65fef434c1a575e5b8c4eac542006ce9/secant/Sources/Features/Home/PoolBalancesSheet.swift#L41",
+     "checked": "2026-12-23",
+     "supports": [
+      "sapling_balance"
+     ]
+    },
+    {
+     "label": "Private local SDK package",
+     "url": "https://github.com/zodl-inc/zodl-ios/blob/1a5922ae65fef434c1a575e5b8c4eac542006ce9/secant.xcodeproj/project.pbxproj#L1359-L1362",
+     "checked": "2026-12-23",
+     "supports": [
+      "move_out"
+     ]
+    },
+    {
+     "label": "Swift SDK 9.1.0 Sapling sweep API",
+     "url": "https://github.com/zodl-inc/zodl-swift-wallet-sdk/blob/9.1.0/Sources/ZODLSwiftWalletSDK/Synchronizer.swift#L1770-L1790",
+     "checked": "2026-12-23",
+     "supports": [
+      "move_out"
+     ]
+    },
+    {
+     "label": "Swift SDK 9.1.0 CHANGELOG",
+     "url": "https://github.com/zodl-inc/zodl-swift-wallet-sdk/blob/9.1.0/CHANGELOG.md#L9-L20",
+     "checked": "2026-12-23",
+     "supports": [
+      "move_out"
+     ]
+    },
+    {
+     "label": "Swift SDK Cargo.lock zcash_protocol 0.12.1",
+     "url": "https://github.com/zodl-inc/zodl-swift-wallet-sdk/blob/9.1.0/Cargo.lock#L9310-L9311",
+     "checked": "2026-12-23",
+     "supports": [
+      "nu8_ready"
+     ]
+    },
+    {
+     "label": "Swift SDK importAccount(ufvk:...)",
+     "url": "https://github.com/zodl-inc/zodl-swift-wallet-sdk/blob/9.1.0/Sources/ZODLSwiftWalletSDK/Synchronizer.swift#L932-L940",
+     "checked": "2026-12-23",
+     "supports": [
+      "raw_sapling_key_import"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "zingo",
+   "name": "Zingo",
+   "kind": "Wallet",
+   "latest": "Mobile 3.1.1, PC 3.1.2, Dec 2026",
+   "maintained": "yes",
+   "sapling_balance": "yes",
+   "move_out": "yes",
+   "nu8_ready": "yes",
+   "raw_sapling_key_import": "no",
+   "migration_flow": "No dedicated flow: send everything to your own Ironwood address",
+   "import": [
+    "Seed (first account only)",
+    "Unified viewing key",
+    "ZecWallet Lite seed (first z-address only)"
+   ],
+   "notes": "Restoring a seed finds only its first account, so a ZecWallet Lite seed shows only its first z-address. Paying only part of a Sapling-only balance to a transparent address leaves the change in Sapling.",
+   "evidence": [
+    {
+     "label": "zingo-pc 3.1.2 tag",
+     "url": "https://github.com/zingolabs/zingo-pc/blob/zingo-pc-3.1.2-211/native/Cargo.toml#L283-L291",
+     "checked": "2026-12-23",
+     "supports": [
+      "maintained"
+     ]
+    },
+    {
+     "label": "zingo-mobile 3.1.1 binding pin",
+     "url": "https://github.com/zingolabs/zingo-mobile/blob/zingo-beta-3.1.1-362/binding-layer.json#L1-L10",
+     "checked": "2026-12-23",
+     "supports": [
+      "maintained"
+     ]
+    },
+    {
+     "label": "Mobile Pools Sapling",
+     "url": "https://github.com/zingolabs/zingo-mobile/blob/zingo-beta-3.1.1-362/screens/Pools/Pools.tsx#L151-L158",
+     "checked": "2026-12-23",
+     "supports": [
+      "sapling_balance"
+     ]
+    },
+    {
+     "label": "zingo-pc BalanceCard",
+     "url": "https://github.com/zingolabs/zingo-pc/blob/zingo-pc-3.1.2-211/src/components/dashboard/components/BalanceCard.tsx#L58-L62",
+     "checked": "2026-12-23",
+     "supports": [
+      "sapling_balance"
+     ]
+    },
+    {
+     "label": "propose_send_max pools at mobile pin",
+     "url": "https://github.com/zingolabs/zingolib/blob/0d1c32abfb7055814a7fe30e151b4e1d82ca3081/crates/zingolib/src/wallet/propose.rs#L229-L265",
+     "checked": "2026-12-23",
+     "supports": [
+      "move_out"
+     ]
+    },
+    {
+     "label": "refuse_sapling_deposit at mobile pin",
+     "url": "https://github.com/zingolabs/zingolib/blob/0d1c32abfb7055814a7fe30e151b4e1d82ca3081/crates/zingolib/src/wallet/propose.rs#L61-L114",
+     "checked": "2026-12-23",
+     "supports": [
+      "move_out"
+     ]
+    },
+    {
+     "label": "Mobile Send All route",
+     "url": "https://github.com/zingolabs/zingo-mobile/blob/zingo-beta-3.1.1-362/app/walletBackend/modules/TransactionService.ts#L53-L56",
+     "checked": "2026-12-23",
+     "supports": [
+      "move_out"
+     ]
+    },
+    {
+     "label": "dev propose.rs",
+     "url": "https://github.com/zingolabs/zingolib/blob/7283329cbd412d4dd02f4e1a229f176c5f31e2da/crates/zingolib/src/wallet/propose.rs#L263-L297",
+     "checked": "2026-12-23",
+     "supports": [
+      "move_out"
+     ]
+    },
+    {
+     "label": "zingolib 0d1c32ab NU8 patch table",
+     "url": "https://github.com/zingolabs/zingolib/blob/0d1c32abfb7055814a7fe30e151b4e1d82ca3081/Cargo.toml#L204-L221",
+     "checked": "2026-12-23",
+     "supports": [
+      "nu8_ready"
+     ]
+    },
+    {
+     "label": "librustzcash a9f289e Nu8 height",
+     "url": "https://github.com/zcash/librustzcash/blob/a9f289e764fce1e61a96764b822a210c6233e5af/components/zcash_protocol/src/consensus.rs#L384",
+     "checked": "2026-12-23",
+     "supports": [
+      "nu8_ready"
+     ]
+    },
+    {
+     "label": "zingo-pc NU8 bump note",
+     "url": "https://github.com/zingolabs/zingo-pc/blob/zingo-pc-3.1.2-211/native/Cargo.toml#L283-L290",
+     "checked": "2026-12-23",
+     "supports": [
+      "nu8_ready"
+     ]
+    },
+    {
+     "label": "zingo-pc zcash_protocol =0.12.1",
+     "url": "https://github.com/zingolabs/zingo-pc/blob/zingo-pc-3.1.2-211/native/Cargo.toml#L320-L332",
+     "checked": "2026-12-23",
+     "supports": [
+      "nu8_ready"
+     ]
+    },
+    {
+     "label": "WalletConfig variants",
+     "url": "https://github.com/zingolabs/zingolib/blob/7283329cbd412d4dd02f4e1a229f176c5f31e2da/crates/zingolib/src/config.rs#L64-L95",
+     "checked": "2026-12-23",
+     "supports": [
+      "raw_sapling_key_import"
+     ]
+    },
+    {
+     "label": "zingo-pc unused extsk validator",
+     "url": "https://github.com/zingolabs/zingo-pc/blob/zingo-pc-3.1.2-211/src/utils/utils.ts#L257-L266",
+     "checked": "2026-12-23",
+     "supports": [
+      "raw_sapling_key_import"
+     ]
+    },
+    {
+     "label": "zingo-pc init_from_ufvk",
+     "url": "https://github.com/zingolabs/zingo-pc/blob/zingo-pc-3.1.2-211/native/src/lib.rs#L877-L909",
+     "checked": "2026-12-23",
+     "supports": [
+      "raw_sapling_key_import"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "zallet",
+   "name": "Zallet",
+   "kind": "Node wallet (zcashd replacement)",
+   "latest": "0.1.0-beta.5, 17 Dec 2026",
+   "maintained": "yes",
+   "sapling_balance": "partial",
+   "move_out": "partial",
+   "nu8_ready": "yes",
+   "raw_sapling_key_import": "partial",
+   "migration_flow": "Seed accounts can send Sapling funds out with z_sendmany",
+   "import": [
+    "Seed phrase",
+    "Sapling spending key (z_importkey)",
+    "Sapling viewing key",
+    "zcashd wallet.dat (migrate-zcashd-wallet)"
+   ],
+   "notes": "Imported Sapling keys are scanned but can't be spent: every send path derives keys from a seed. In beta.5, migrate-zcashd-wallet doesn't find funds on zcashd's own Sapling addresses; the unreleased next version finds them but says spending from them isn't supported yet.",
+   "evidence": [
+    {
+     "label": "CHANGELOG beta.5",
+     "url": "https://github.com/zcash/zallet/blob/v0.1.0-beta.5/CHANGELOG.md#L29-L35",
+     "checked": "2026-12-23",
+     "supports": [
+      "maintained"
+     ]
+    },
+    {
+     "label": "z_importkey creates a scanned UFVK account",
+     "url": "https://github.com/zcash/zallet/blob/v0.1.0-beta.5/zallet-core/src/components/json_rpc/methods/import_key.rs#L198-L223",
+     "checked": "2026-12-23",
+     "supports": [
+      "sapling_balance"
+     ]
+    },
+    {
+     "label": "Migration guide warning (#838)",
+     "url": "https://github.com/zcash/zallet/blob/v0.1.0-beta.5/book/src/zcashd/README.md#L150-L160",
+     "checked": "2026-12-23",
+     "supports": [
+      "sapling_balance"
+     ]
+    },
+    {
+     "label": "z_sendmany requires seed derivation",
+     "url": "https://github.com/zcash/zallet/blob/v0.1.0-beta.5/zallet-core/src/components/json_rpc/methods/z_send_many.rs#L196-L214",
+     "checked": "2026-12-23",
+     "supports": [
+      "move_out"
+     ]
+    },
+    {
+     "label": "z_sendfromaccount requires seed derivation",
+     "url": "https://github.com/zcash/zallet/blob/v0.1.0-beta.5/zallet-core/src/components/json_rpc/methods/z_send_from_account.rs#L113-L130",
+     "checked": "2026-12-23",
+     "supports": [
+      "move_out"
+     ]
+    },
+    {
+     "label": "pczt_sign uses seed USK",
+     "url": "https://github.com/zcash/zallet/blob/v0.1.0-beta.5/zallet-core/src/components/json_rpc/methods/pczt_sign.rs#L238",
+     "checked": "2026-12-23",
+     "supports": [
+      "move_out"
+     ]
+    },
+    {
+     "label": "Only caller of standalone Sapling key decrypt is z_exportkey",
+     "url": "https://github.com/zcash/zallet/blob/v0.1.0-beta.5/zallet-core/src/components/json_rpc/methods/export_key.rs#L41",
+     "checked": "2026-12-23",
+     "supports": [
+      "move_out"
+     ]
+    },
+    {
+     "label": "main CHANGELOG: spending not supported yet",
+     "url": "https://github.com/zcash/zallet/blob/60175376b95cbab0cb833b6d3258b236aba390c8/CHANGELOG.md#L31-L38",
+     "checked": "2026-12-23",
+     "supports": [
+      "move_out"
+     ]
+    },
+    {
+     "label": "CHANGELOG NU8",
+     "url": "https://github.com/zcash/zallet/blob/v0.1.0-beta.5/CHANGELOG.md#L33-L36",
+     "checked": "2026-12-23",
+     "supports": [
+      "nu8_ready"
+     ]
+    },
+    {
+     "label": "Cargo.lock zcash_protocol 0.12.1",
+     "url": "https://github.com/zcash/zallet/blob/v0.1.0-beta.5/Cargo.lock#L6108-L6110",
+     "checked": "2026-12-23",
+     "supports": [
+      "nu8_ready"
+     ]
+    },
+    {
+     "label": "rpc_status z_importkey Sapling extsk only",
+     "url": "https://github.com/zcash/zallet/blob/v0.1.0-beta.5/book/src/zcashd/rpc_status.md#L68-L69",
+     "checked": "2026-12-23",
+     "supports": [
+      "raw_sapling_key_import"
+     ]
+    },
+    {
+     "label": "Imported account has derivation None",
+     "url": "https://github.com/zcash/zallet/blob/v0.1.0-beta.5/zallet-core/src/components/json_rpc/methods/import_key.rs#L204-L210",
+     "checked": "2026-12-23",
+     "supports": [
+      "raw_sapling_key_import"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "zcashd",
+   "name": "zcashd",
+   "kind": "Node wallet (retired)",
+   "latest": "6.20.0, 3 Jun 2026",
+   "maintained": "no",
+   "sapling_balance": "partial",
+   "move_out": "no",
+   "nu8_ready": "no",
+   "raw_sapling_key_import": "yes",
+   "migration_flow": null,
+   "import": [
+    "Seed phrase",
+    "z_importkey",
+    "z_importwallet"
+   ],
+   "notes": "Retired. It knows upgrades only up to NU6.2 and stops itself at block 3,417,100, before loading the wallet. Open the wallet.dat with the zcashd compatibility build instead.",
+   "evidence": [
+    {
+     "label": "master README End of Life",
+     "url": "https://github.com/zcash/zcash/blob/558f686599586f55def3db86955d74d3be44605e/README.md#L5-L16",
+     "checked": "2026-12-23",
+     "supports": [
+      "maintained"
+     ]
+    },
+    {
+     "label": "deprecation.h",
+     "url": "https://github.com/zcash/zcash/blob/6966f30a8541b0e5998837dce14250ca9e15b16a/src/deprecation.h#L17-L22",
+     "checked": "2026-12-23",
+     "supports": [
+      "maintained"
+     ]
+    },
+    {
+     "label": "EnforceNodeDeprecation at block-index load",
+     "url": "https://github.com/zcash/zcash/blob/6966f30a8541b0e5998837dce14250ca9e15b16a/src/main.cpp#L6741",
+     "checked": "2026-12-23",
+     "supports": [
+      "sapling_balance"
+     ]
+    },
+    {
+     "label": "StartShutdown when height >= DEPRECATION_HEIGHT",
+     "url": "https://github.com/zcash/zcash/blob/6966f30a8541b0e5998837dce14250ca9e15b16a/src/deprecation.cpp#L42-L63",
+     "checked": "2026-12-23",
+     "supports": [
+      "sapling_balance",
+      "move_out"
+     ]
+    },
+    {
+     "label": "init exits before loading the wallet",
+     "url": "https://github.com/zcash/zcash/blob/6966f30a8541b0e5998837dce14250ca9e15b16a/src/init.cpp#L1939-L1949",
+     "checked": "2026-12-23",
+     "supports": [
+      "sapling_balance"
+     ]
+    },
+    {
+     "label": "upgrades.cpp ends at NU6.2",
+     "url": "https://github.com/zcash/zcash/blob/6966f30a8541b0e5998837dce14250ca9e15b16a/src/consensus/upgrades.cpp#L60-L72",
+     "checked": "2026-12-23",
+     "supports": [
+      "move_out",
+      "nu8_ready"
+     ]
+    },
+    {
+     "label": "z_importkey",
+     "url": "https://github.com/zcash/zcash/blob/6966f30a8541b0e5998837dce14250ca9e15b16a/src/wallet/rpcdump.cpp#L688-L765",
+     "checked": "2026-12-23",
+     "supports": [
+      "raw_sapling_key_import"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "zcashd-compat",
+   "name": "zcashd compatibility build",
+   "kind": "Node wallet",
+   "latest": "zebra-compat-v1.4.0, 14 Dec 2026",
+   "maintained": "yes",
+   "sapling_balance": "yes",
+   "move_out": "partial",
+   "nu8_ready": "yes",
+   "raw_sapling_key_import": "yes",
+   "migration_flow": "Send Sapling funds to a transparent address of yours, then on to your own Ironwood address",
+   "import": [
+    "Existing zcashd wallet.dat",
+    "Seed phrase",
+    "z_importkey",
+    "z_importwallet"
+   ],
+   "notes": "The only route we found for old zcashd Sapling addresses and imported keys. Its release notes say sending from shielded funds to a Unified Address isn't supported, so the way out goes through a transparent address and the amount becomes public. Runs beside a Zebra 8.0.0+ or Zakura node.",
+   "evidence": [
+    {
+     "label": "README shim + no EOL",
+     "url": "https://github.com/ZcashFoundation/zcashd/blob/67184427b0bbe67ebe5198abad47f69fafb05f2c/README.md#L1-L35",
+     "checked": "2026-12-23",
+     "supports": [
+      "maintained"
+     ]
+    },
+    {
+     "label": "release notes support policy",
+     "url": "https://github.com/ZcashFoundation/zcashd/blob/67184427b0bbe67ebe5198abad47f69fafb05f2c/doc/release-notes.md#L489-L495",
+     "checked": "2026-12-23",
+     "supports": [
+      "maintained"
+     ]
+    },
+    {
+     "label": "README",
+     "url": "https://github.com/ZcashFoundation/zcashd/blob/67184427b0bbe67ebe5198abad47f69fafb05f2c/README.md#L1-L6",
+     "checked": "2026-12-23",
+     "supports": [
+      "sapling_balance"
+     ]
+    },
+    {
+     "label": "Orchard-receiver refusal",
+     "url": "https://github.com/ZcashFoundation/zcashd/blob/67184427b0bbe67ebe5198abad47f69fafb05f2c/src/wallet/wallet_tx_builder.cpp#L20-L23",
+     "checked": "2026-12-23",
+     "supports": [
+      "move_out"
+     ]
+    },
+    {
+     "label": "ZIP 219 change rule",
+     "url": "https://github.com/ZcashFoundation/zcashd/blob/67184427b0bbe67ebe5198abad47f69fafb05f2c/src/wallet/wallet_tx_builder.cpp#L561-L564",
+     "checked": "2026-12-23",
+     "supports": [
+      "move_out"
+     ]
+    },
+    {
+     "label": "ZIP 219 Sapling-output refusal",
+     "url": "https://github.com/ZcashFoundation/zcashd/blob/67184427b0bbe67ebe5198abad47f69fafb05f2c/src/wallet/wallet_tx_builder.cpp#L866-L873",
+     "checked": "2026-12-23",
+     "supports": [
+      "move_out"
+     ]
+    },
+    {
+     "label": "release notes: Sapling can be spent out; shielded->UA unsupported",
+     "url": "https://github.com/ZcashFoundation/zcashd/blob/67184427b0bbe67ebe5198abad47f69fafb05f2c/doc/release-notes.md#L346-L362",
+     "checked": "2026-12-23",
+     "supports": [
+      "move_out"
+     ]
+    },
+    {
+     "label": "Supported Ironwood transfers",
+     "url": "https://github.com/ZcashFoundation/zcashd/blob/67184427b0bbe67ebe5198abad47f69fafb05f2c/doc/release-notes.md#L398-L417",
+     "checked": "2026-12-23",
+     "supports": [
+      "move_out"
+     ]
+    },
+    {
+     "label": "upgrades.cpp NU8",
+     "url": "https://github.com/ZcashFoundation/zcashd/blob/67184427b0bbe67ebe5198abad47f69fafb05f2c/src/consensus/upgrades.cpp#L79-L83",
+     "checked": "2026-12-23",
+     "supports": [
+      "nu8_ready"
+     ]
+    },
+    {
+     "label": "chainparams NU8 height",
+     "url": "https://github.com/ZcashFoundation/zcashd/blob/67184427b0bbe67ebe5198abad47f69fafb05f2c/src/chainparams.cpp#L191-L192",
+     "checked": "2026-12-23",
+     "supports": [
+      "nu8_ready"
+     ]
+    },
+    {
+     "label": "release notes NU8",
+     "url": "https://github.com/ZcashFoundation/zcashd/blob/67184427b0bbe67ebe5198abad47f69fafb05f2c/doc/release-notes.md#L59-L70",
+     "checked": "2026-12-23",
+     "supports": [
+      "nu8_ready"
+     ]
+    },
+    {
+     "label": "z_importkey",
+     "url": "https://github.com/ZcashFoundation/zcashd/blob/67184427b0bbe67ebe5198abad47f69fafb05f2c/src/wallet/rpcdump.cpp#L688-L790",
+     "checked": "2026-12-23",
+     "supports": [
+      "raw_sapling_key_import"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "zkool",
+   "name": "Zkool",
+   "kind": "Wallet",
+   "latest": "6.41.0, 22 Dec 2026",
+   "maintained": "yes",
+   "sapling_balance": "yes",
+   "move_out": "yes",
+   "nu8_ready": "yes",
+   "raw_sapling_key_import": "yes",
+   "migration_flow": "Note Migration from Sapling to Ironwood (several paced transactions), or an ordinary send",
+   "import": [
+    "12 to 24-word seed with passphrase and account index",
+    "YWallet, ZecWallet Lite and Nighthawk seeds",
+    "Sapling spending key",
+    "Viewing keys"
+   ],
+   "notes": "Picks the account index on restore, so ZecWallet Lite addresses beyond the first can be found. A restore needs a birth height entered by hand. An account restored from a raw Sapling key has no Ironwood address of its own, so its route out is an ordinary send to an address you control elsewhere. Its warning banner covers Orchard notes, not Sapling.",
+   "evidence": [
+    {
+     "label": "CHANGELOG NU8 support + mainnet activation",
+     "url": "https://github.com/hhanh00/zkool2/blob/zkool-v6.41.0/CHANGELOG.md#L29-L44",
+     "checked": "2026-12-23",
+     "supports": [
+      "maintained"
+     ]
+    },
+    {
+     "label": "Total + per-pool balance control",
+     "url": "https://github.com/hhanh00/zkool2/blob/zkool-v6.41.0/lib/pages/account.dart#L522-L539",
+     "checked": "2026-12-23",
+     "supports": [
+      "sapling_balance"
+     ]
+    },
+    {
+     "label": "Notes grouped by pool incl. Sapling",
+     "url": "https://github.com/hhanh00/zkool2/blob/zkool-v6.41.0/lib/pages/account.dart#L1314-L1323",
+     "checked": "2026-12-23",
+     "supports": [
+      "sapling_balance"
+     ]
+    },
+    {
+     "label": "Migration pool rules",
+     "url": "https://github.com/hhanh00/zkool2/blob/zkool-v6.41.0/rust/src/migrate/mod.rs#L64-L83",
+     "checked": "2026-12-23",
+     "supports": [
+      "move_out"
+     ]
+    },
+    {
+     "label": "Post-NU8 pair tests (1->3 allowed)",
+     "url": "https://github.com/hhanh00/zkool2/blob/zkool-v6.41.0/rust/src/migrate/mod.rs#L308-L313",
+     "checked": "2026-12-23",
+     "supports": [
+      "move_out"
+     ]
+    },
+    {
+     "label": "Planner: may still spend Sapling, only no net deposit",
+     "url": "https://github.com/hhanh00/zkool2/blob/zkool-v6.41.0/rust/src/pay/plan.rs#L421-L425",
+     "checked": "2026-12-23",
+     "supports": [
+      "move_out"
+     ]
+    },
+    {
+     "label": "Note Migration menu",
+     "url": "https://github.com/hhanh00/zkool2/blob/zkool-v6.41.0/lib/pages/account.dart#L455",
+     "checked": "2026-12-23",
+     "supports": [
+      "move_out"
+     ]
+    },
+    {
+     "label": "canMigrate excludes viewing/hardware/FROST",
+     "url": "https://github.com/hhanh00/zkool2/blob/zkool-v6.41.0/lib/store.dart#L1679-L1682",
+     "checked": "2026-12-23",
+     "supports": [
+      "move_out"
+     ]
+    },
+    {
+     "label": "librustzcash pin",
+     "url": "https://github.com/hhanh00/zkool2/blob/zkool-v6.41.0/Cargo.toml#L39-L48",
+     "checked": "2026-12-23",
+     "supports": [
+      "nu8_ready"
+     ]
+    },
+    {
+     "label": "Mainnet Nu8 height",
+     "url": "https://github.com/zcash-shielded-assets/librustzcash/blob/179557d4d93f3c263db2308b8ef5d248e37a30f7/components/zcash_protocol/src/consensus.rs#L417",
+     "checked": "2026-12-23",
+     "supports": [
+      "nu8_ready"
+     ]
+    },
+    {
+     "label": "Branch ID 0x42e13092",
+     "url": "https://github.com/zcash-shielded-assets/librustzcash/blob/179557d4d93f3c263db2308b8ef5d248e37a30f7/components/zcash_protocol/src/consensus.rs#L879",
+     "checked": "2026-12-23",
+     "supports": [
+      "nu8_ready"
+     ]
+    },
+    {
+     "label": "Restore field tooltip",
+     "url": "https://github.com/hhanh00/zkool2/blob/zkool-v6.41.0/lib/pages/new_account.dart#L222",
+     "checked": "2026-12-23",
+     "supports": [
+      "raw_sapling_key_import"
+     ]
+    },
+    {
+     "label": "xsk/xfvk decode",
+     "url": "https://github.com/hhanh00/zkool2/blob/zkool-v6.41.0/rust/src/account.rs#L345-L360",
+     "checked": "2026-12-23",
+     "supports": [
+      "raw_sapling_key_import"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ywallet",
+   "name": "YWallet",
+   "kind": "Wallet (retired)",
+   "latest": "1.15.3, 4 Jun 2026",
+   "maintained": "no",
+   "sapling_balance": "unknown",
+   "move_out": "no",
+   "nu8_ready": "no",
+   "raw_sapling_key_import": "yes",
+   "migration_flow": null,
+   "import": [
+    "Seed phrase",
+    "Sapling spending key",
+    "Viewing key"
+   ],
+   "notes": "Its README says it no longer supports Zcash since the Ironwood update; its successor is Zkool. Its library knows upgrades only up to NU6.2, so it can't build transactions now. Restore the seed or keys in Zkool.",
+   "evidence": [
+    {
+     "label": "main README: no Zcash since Ironwood",
+     "url": "https://github.com/hhanh00/zwallet/blob/865dc0e533276d3426c3778f82082cefc1612fec/README.md#L1-L4",
+     "checked": "2026-12-23",
+     "supports": [
+      "maintained",
+      "move_out"
+     ]
+    },
+    {
+     "label": "Last release NU6.2",
+     "url": "https://github.com/hhanh00/zwallet/blob/v1.15.3/CHANGELOG.md#L3-L8",
+     "checked": "2026-12-23",
+     "supports": [
+      "maintained"
+     ]
+    },
+    {
+     "label": "Builder lib zcash-sync submodule",
+     "url": "https://github.com/hhanh00/zwallet/blob/v1.15.3/.gitmodules",
+     "checked": "2026-12-23",
+     "supports": []
+    },
+    {
+     "label": "Builder uses static BranchId::for_height",
+     "url": "https://github.com/hhanh00/zcash-sync/blob/8a3956c8c009032cf69a57d52bfd88988fc2a6c9/src/note_selection/builder.rs#L256-L263",
+     "checked": "2026-12-23",
+     "supports": [
+      "move_out"
+     ]
+    },
+    {
+     "label": "zcash-sync pins librustzcash 243e18f",
+     "url": "https://github.com/hhanh00/zcash-sync/blob/8a3956c8c009032cf69a57d52bfd88988fc2a6c9/Cargo.toml#L137-L141",
+     "checked": "2026-12-23",
+     "supports": [
+      "move_out"
+     ]
+    },
+    {
+     "label": "Mainnet table ends at Nu6_2",
+     "url": "https://github.com/hhanh00/librustzcash/blob/243e18f6162d5f2f2a35eb45822c5ddc092da5df/zcash_primitives/src/consensus.rs#L234-L243",
+     "checked": "2026-12-23",
+     "supports": [
+      "move_out"
+     ]
+    },
+    {
+     "label": "BranchId ids end at Nu6_2",
+     "url": "https://github.com/hhanh00/librustzcash/blob/243e18f6162d5f2f2a35eb45822c5ddc092da5df/zcash_primitives/src/consensus.rs#L716-L730",
+     "checked": "2026-12-23",
+     "supports": [
+      "move_out",
+      "nu8_ready"
+     ]
+    },
+    {
+     "label": "Static get_branch",
+     "url": "https://github.com/hhanh00/zcash-sync/blob/8a3956c8c009032cf69a57d52bfd88988fc2a6c9/src/coin.rs#L91-L93",
+     "checked": "2026-12-23",
+     "supports": [
+      "nu8_ready"
+     ]
+    },
+    {
+     "label": "README import options",
+     "url": "https://github.com/hhanh00/zwallet/blob/v1.15.3/README.md#L37-L38",
+     "checked": "2026-12-23",
+     "supports": [
+      "raw_sapling_key_import"
+     ]
+    },
+    {
+     "label": "xsk decode",
+     "url": "https://github.com/hhanh00/zcash-sync/blob/8a3956c8c009032cf69a57d52bfd88988fc2a6c9/src/key2.rs#L46-L50",
+     "checked": "2026-12-23",
+     "supports": [
+      "raw_sapling_key_import"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "zecwallet-lite",
+   "name": "ZecWallet Lite",
+   "kind": "Wallet (retired)",
+   "latest": "1.8.8, Sep 2022",
+   "maintained": "no",
+   "sapling_balance": "unknown",
+   "move_out": "no",
+   "nu8_ready": "no",
+   "raw_sapling_key_import": "yes",
+   "migration_flow": null,
+   "import": [
+    "24-word seed",
+    "Sapling spending key",
+    "Sapling viewing key"
+   ],
+   "notes": "Sunset: its website points to other wallets. Each of its z-addresses is a separate account, so restore the seed in Zkool with the account index (address N is account N), or import exported secret-extended-key keys there.",
+   "evidence": [
+    {
+     "label": "zecwallet.co sunset notice",
+     "url": "https://www.zecwallet.co/",
+     "checked": "2026-12-23",
+     "supports": [
+      "maintained"
+     ]
+    },
+    {
+     "label": "App pins CLI fd5d11f",
+     "url": "https://github.com/adityapk00/zecwallet-lite/blob/v1.8.8/native/Cargo.toml#L18",
+     "checked": "2026-12-23",
+     "supports": [
+      "maintained"
+     ]
+    },
+    {
+     "label": "zcash_primitives 0.7.0",
+     "url": "https://github.com/adityapk00/zecwallet-light-cli/blob/fd5d11f0f28e0f1628ea8fdad0cce16d50e6bb98/lib/Cargo.toml#L55",
+     "checked": "2026-12-23",
+     "supports": [
+      "move_out",
+      "nu8_ready"
+     ]
+    },
+    {
+     "label": "App uses MainNetwork",
+     "url": "https://github.com/adityapk00/zecwallet-lite/blob/v1.8.8/native/src/lib.rs#L12",
+     "checked": "2026-12-23",
+     "supports": [
+      "move_out",
+      "nu8_ready"
+     ]
+    },
+    {
+     "label": "LightClientConfig::create(MainNetwork, ...)",
+     "url": "https://github.com/adityapk00/zecwallet-lite/blob/v1.8.8/native/src/lib.rs#L55-L57",
+     "checked": "2026-12-23",
+     "supports": [
+      "move_out"
+     ]
+    },
+    {
+     "label": "Builder from static params",
+     "url": "https://github.com/adityapk00/zecwallet-light-cli/blob/fd5d11f0f28e0f1628ea8fdad0cce16d50e6bb98/lib/src/lightwallet.rs#L1428",
+     "checked": "2026-12-23",
+     "supports": [
+      "move_out"
+     ]
+    },
+    {
+     "label": "Server branch only displayed",
+     "url": "https://github.com/adityapk00/zecwallet-light-cli/blob/fd5d11f0f28e0f1628ea8fdad0cce16d50e6bb98/lib/src/lightclient.rs#L610-L618",
+     "checked": "2026-12-23",
+     "supports": [
+      "move_out"
+     ]
+    },
+    {
+     "label": "Import/Export Private Keys menu",
+     "url": "https://github.com/adityapk00/zecwallet-lite/blob/v1.8.8/public/electron.js#L118-L124",
+     "checked": "2026-12-23",
+     "supports": [
+      "raw_sapling_key_import"
+     ]
+    },
+    {
+     "label": "CLI import command",
+     "url": "https://github.com/adityapk00/zecwallet-light-cli/blob/fd5d11f0f28e0f1628ea8fdad0cce16d50e6bb98/lib/src/commands.rs#L1042-L1054",
+     "checked": "2026-12-23",
+     "supports": [
+      "raw_sapling_key_import"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "nighthawk",
+   "name": "Nighthawk",
+   "kind": "Wallet (retired for Zcash)",
+   "latest": "Last Zcash build 2.2.16, Nov 2024",
+   "maintained": "no",
+   "sapling_balance": "no",
+   "move_out": "no",
+   "nu8_ready": "no",
+   "raw_sapling_key_import": "no",
+   "migration_flow": null,
+   "import": [
+    "24-word seed"
+   ],
+   "notes": "Since 3.00.00 (Aug 2026) the apps are a DarkFi-only wallet. Restore your 24-word seed in a current wallet with an old enough birthday.",
+   "evidence": [
+    {
+     "label": "v3.3.04 README DarkFi",
+     "url": "https://github.com/nighthawk-apps/nighthawk-android-wallet/blob/v3.3.04/README.md#L1-L5",
+     "checked": "2026-12-23",
+     "supports": [
+      "maintained",
+      "sapling_balance"
+     ]
+    },
+    {
+     "label": "v2.2.16 Zcash SDK 2.2.6",
+     "url": "https://github.com/nighthawk-apps/nighthawk-android-wallet/blob/v2.2.16/gradle.properties#L165",
+     "checked": "2026-12-23",
+     "supports": [
+      "maintained"
+     ]
+    },
+    {
+     "label": "SDK 2.2.6 zcash_protocol 0.4.1",
+     "url": "https://github.com/zodl-inc/zodl-android-wallet-sdk/blob/c3b4ec15061cb225ce03ac2994dc847da6e41b0f/backend-lib/Cargo.lock#L5460-L5461",
+     "checked": "2026-12-23",
+     "supports": [
+      "move_out",
+      "nu8_ready"
+     ]
+    },
+    {
+     "label": "Static BranchId::for_height",
+     "url": "https://github.com/zodl-inc/zodl-android-wallet-sdk/blob/c3b4ec15061cb225ce03ac2994dc847da6e41b0f/backend-lib/src/main/rust/lib.rs#L1837",
+     "checked": "2026-12-23",
+     "supports": [
+      "move_out"
+     ]
+    },
+    {
+     "label": "Network = MainNetwork",
+     "url": "https://github.com/zodl-inc/zodl-android-wallet-sdk/blob/c3b4ec15061cb225ce03ac2994dc847da6e41b0f/backend-lib/src/main/rust/lib.rs#L2161",
+     "checked": "2026-12-23",
+     "supports": [
+      "move_out"
+     ]
+    },
+    {
+     "label": "24-word recovery phrase",
+     "url": "https://github.com/nighthawk-apps/nighthawk-android-wallet/blob/v2.2.16/ui-lib/src/main/res/ui/backup/values/strings.xml#L18",
+     "checked": "2026-12-23",
+     "supports": [
+      "raw_sapling_key_import"
+     ]
+    },
+    {
+     "label": "SDK createAccount from seed",
+     "url": "https://github.com/zodl-inc/zodl-android-wallet-sdk/blob/c3b4ec15061cb225ce03ac2994dc847da6e41b0f/backend-lib/src/main/rust/lib.rs#L341",
+     "checked": "2026-12-23",
+     "supports": [
+      "raw_sapling_key_import"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "edge",
+   "name": "Edge",
+   "kind": "Wallet",
+   "latest": "4.53.2 (tagged 16 Dec 2026, changelog says staging)",
+   "maintained": "yes",
+   "sapling_balance": "yes",
+   "move_out": "partial",
+   "nu8_ready": "yes",
+   "raw_sapling_key_import": "no",
+   "migration_flow": "No dedicated flow: an ordinary send spends Sapling, change goes to Ironwood",
+   "import": [
+    "24-word seed with birthday height"
+   ],
+   "notes": "NU8 support is in 4.53.2 only, still labelled staging; 4.53.1 and earlier can't send since NU8. Importing without a birthday starts at today's height, so old Sapling funds aren't found: enter an old birthday.",
+   "evidence": [
+    {
+     "label": "CHANGELOG 4.53.2",
+     "url": "https://github.com/EdgeApp/edge-react-gui/blob/v4.53.2/CHANGELOG.md#L5-L18",
+     "checked": "2026-12-23",
+     "supports": [
+      "maintained"
+     ]
+    },
+    {
+     "label": "computeAvailableZatoshi",
+     "url": "https://github.com/EdgeApp/edge-currency-accountbased/blob/v4.111.0/src/zcash/zcashUtils.ts#L19-L27",
+     "checked": "2026-12-23",
+     "supports": [
+      "sapling_balance"
+     ]
+    },
+    {
+     "label": "Orchard->Ironwood only; max send drags Sapling",
+     "url": "https://github.com/EdgeApp/edge-currency-accountbased/blob/v4.111.0/src/zcash/ZcashEngine.ts#L777-L787",
+     "checked": "2026-12-23",
+     "supports": [
+      "move_out"
+     ]
+    },
+    {
+     "label": "zingolib change pool Ironwood + SpendPolicy::default",
+     "url": "https://github.com/zingolabs/zingolib/blob/4377f0de79e210dab61c532894064c2753cb5672/crates/zingolib/src/wallet/propose.rs#L59-L121",
+     "checked": "2026-12-23",
+     "supports": [
+      "move_out"
+     ]
+    },
+    {
+     "label": "SpendPolicy default includes Sapling (zcash_client_backend 0.26.0)",
+     "url": "https://docs.rs/crate/zcash_client_backend/0.26.0/source/src/data_api/wallet/input_selection.rs#664",
+     "checked": "2026-12-23",
+     "supports": [
+      "move_out"
+     ]
+    },
+    {
+     "label": "zcash-native propose_transfer",
+     "url": "https://github.com/EdgeApp/zcash-native/blob/v0.2.0/rust/src/wallet.rs#L727-L745",
+     "checked": "2026-12-23",
+     "supports": [
+      "move_out"
+     ]
+    },
+    {
+     "label": "package.json zcash-native 0.2.0",
+     "url": "https://github.com/EdgeApp/edge-react-gui/blob/v4.53.2/package.json#L191",
+     "checked": "2026-12-23",
+     "supports": [
+      "nu8_ready"
+     ]
+    },
+    {
+     "label": "zcash-native librustzcash patch",
+     "url": "https://github.com/EdgeApp/zcash-native/blob/v0.2.0/rust/Cargo.toml#L76-L91",
+     "checked": "2026-12-23",
+     "supports": [
+      "nu8_ready"
+     ]
+    },
+    {
+     "label": "Mainnet Nu8 height",
+     "url": "https://github.com/zcash/librustzcash/blob/12940db28d0b19e073d45f3e6cd3c1ea97b9ad55/components/zcash_protocol/src/consensus.rs#L384",
+     "checked": "2026-12-23",
+     "supports": [
+      "nu8_ready"
+     ]
+    },
+    {
+     "label": "Import: 24-word mnemonic only",
+     "url": "https://github.com/EdgeApp/edge-currency-accountbased/blob/v4.111.0/src/zcash/ZcashTools.ts#L91-L123",
+     "checked": "2026-12-23",
+     "supports": [
+      "raw_sapling_key_import"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "unstoppable",
+   "name": "Unstoppable",
+   "kind": "Wallet",
+   "latest": "Android 0.53.4, iOS 0.54, 17 Dec 2026",
+   "maintained": "yes",
+   "sapling_balance": "yes",
+   "move_out": "yes",
+   "nu8_ready": "yes",
+   "raw_sapling_key_import": "no",
+   "migration_flow": "No dedicated flow: an ordinary send spends Sapling",
+   "import": [
+    "Seed (first account only)",
+    "Birthday height"
+   ],
+   "notes": "Sapling counts in the balance and ordinary sends can spend it; the only migration flow is Orchard to Ironwood.",
+   "evidence": [
+    {
+     "label": "Android SDK fork note",
+     "url": "https://github.com/horizontalsystems/unstoppable-wallet-android/blob/0.53.4/gradle/libs.versions.toml#L252-L256",
+     "checked": "2026-12-23",
+     "supports": [
+      "maintained"
+     ]
+    },
+    {
+     "label": "Android available incl. Sapling",
+     "url": "https://github.com/horizontalsystems/unstoppable-wallet-android/blob/0.53.4/walletkit-chain-zcash/src/main/java/io/horizontalsystems/walletkit/core/adapters/zcash/ZcashAdapter.kt#L967-L972",
+     "checked": "2026-12-23",
+     "supports": [
+      "sapling_balance"
+     ]
+    },
+    {
+     "label": "iOS balance uses shieldedTotal",
+     "url": "https://github.com/horizontalsystems/unstoppable-wallet-ios/blob/0.54/packages/WalletCore/Sources/WalletCore/Core/Adapters/Zcash/ZcashBalanceService.swift#L160-L165",
+     "checked": "2026-12-23",
+     "supports": [
+      "sapling_balance"
+     ]
+    },
+    {
+     "label": "SDK shieldedTotal incl. Sapling",
+     "url": "https://github.com/horizontalsystems/zodl-swift-wallet-sdk/blob/9bc552c368070803aa74e7ab36fdd9eb3a08b2b2/Sources/ZODLSwiftWalletSDK/Model/WalletSummary.swift#L83-L91",
+     "checked": "2026-12-23",
+     "supports": [
+      "sapling_balance"
+     ]
+    },
+    {
+     "label": "Android proposeTransfer",
+     "url": "https://github.com/horizontalsystems/unstoppable-wallet-android/blob/0.53.4/walletkit-chain-zcash/src/main/java/io/horizontalsystems/walletkit/core/adapters/zcash/ZcashAdapter.kt#L486-L506",
+     "checked": "2026-12-23",
+     "supports": [
+      "move_out"
+     ]
+    },
+    {
+     "label": "Android SDK fork propose_transfer_inner SpendPolicy::default",
+     "url": "https://github.com/horizontalsystems/zodl-android-wallet-sdk/blob/c611f907007804cfc772972994bf398e64ab3fa9/backend-lib/src/main/rust/lib.rs#L2788-L2833",
+     "checked": "2026-12-23",
+     "supports": [
+      "move_out"
+     ]
+    },
+    {
+     "label": "HS librustzcash SpendPolicy default incl. Sapling",
+     "url": "https://github.com/horizontalsystems/librustzcash/blob/193a8d49d33fd1a80b2fe88431f8dcfec16f934b/zcash_client_backend/src/data_api/wallet/input_selection.rs#L560-L570",
+     "checked": "2026-12-23",
+     "supports": [
+      "move_out"
+     ]
+    },
+    {
+     "label": "iOS proposeTransfer",
+     "url": "https://github.com/horizontalsystems/unstoppable-wallet-ios/blob/0.54/packages/WalletCore/Sources/WalletCore/Core/Adapters/Zcash/ZcashSendService.swift#L54-L59",
+     "checked": "2026-12-23",
+     "supports": [
+      "move_out"
+     ]
+    },
+    {
+     "label": "iOS SDK migration is Orchard->Ironwood only",
+     "url": "https://github.com/horizontalsystems/zodl-swift-wallet-sdk/blob/9bc552c368070803aa74e7ab36fdd9eb3a08b2b2/rust/src/lib.rs#L3046-L3056",
+     "checked": "2026-12-23",
+     "supports": [
+      "move_out"
+     ]
+    },
+    {
+     "label": "Android Orchard->Ironwood migration only",
+     "url": "https://github.com/horizontalsystems/unstoppable-wallet-android/blob/0.53.4/walletkit-chain-zcash/src/main/java/io/horizontalsystems/walletkit/core/adapters/zcash/ZcashAdapter.kt#L421-L440",
+     "checked": "2026-12-23",
+     "supports": [
+      "move_out"
+     ]
+    },
+    {
+     "label": "Android SDK pin",
+     "url": "https://github.com/horizontalsystems/unstoppable-wallet-android/blob/0.53.4/gradle/libs.versions.toml#L86",
+     "checked": "2026-12-23",
+     "supports": [
+      "nu8_ready"
+     ]
+    },
+    {
+     "label": "Android fork librustzcash patch",
+     "url": "https://github.com/horizontalsystems/zodl-android-wallet-sdk/blob/c611f907007804cfc772972994bf398e64ab3fa9/backend-lib/Cargo.toml#L367-L379",
+     "checked": "2026-12-23",
+     "supports": [
+      "nu8_ready"
+     ]
+    },
+    {
+     "label": "HS librustzcash mainnet Nu8",
+     "url": "https://github.com/horizontalsystems/librustzcash/blob/193a8d49d33fd1a80b2fe88431f8dcfec16f934b/components/zcash_protocol/src/consensus.rs#L568",
+     "checked": "2026-12-23",
+     "supports": [
+      "nu8_ready"
+     ]
+    },
+    {
+     "label": "iOS SDK pin",
+     "url": "https://github.com/horizontalsystems/unstoppable-wallet-ios/blob/0.54/Wallet.xcworkspace/xcshareddata/swiftpm/Package.resolved#L716-L721",
+     "checked": "2026-12-23",
+     "supports": [
+      "nu8_ready"
+     ]
+    },
+    {
+     "label": "iOS fork Cargo.toml HS rev",
+     "url": "https://github.com/horizontalsystems/zodl-swift-wallet-sdk/blob/9bc552c368070803aa74e7ab36fdd9eb3a08b2b2/Cargo.toml#L256-L274",
+     "checked": "2026-12-23",
+     "supports": [
+      "nu8_ready"
+     ]
+    },
+    {
+     "label": "iOS binary target",
+     "url": "https://github.com/horizontalsystems/zodl-swift-wallet-sdk/blob/9bc552c368070803aa74e7ab36fdd9eb3a08b2b2/Package.swift#L31-L35",
+     "checked": "2026-12-23",
+     "supports": [
+      "nu8_ready"
+     ]
+    },
+    {
+     "label": "Android mnemonic-only",
+     "url": "https://github.com/horizontalsystems/unstoppable-wallet-android/blob/0.53.4/walletkit-chain-zcash/src/main/java/io/horizontalsystems/walletkit/core/adapters/zcash/ZcashAdapter.kt#L115",
+     "checked": "2026-12-23",
+     "supports": [
+      "raw_sapling_key_import"
+     ]
+    },
+    {
+     "label": "iOS mnemonic-only",
+     "url": "https://github.com/horizontalsystems/unstoppable-wallet-ios/blob/0.54/packages/WalletCore/Sources/WalletCore/Core/Adapters/Zcash/ZcashAdapter.swift#L60",
+     "checked": "2026-12-23",
+     "supports": [
+      "raw_sapling_key_import"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cake",
+   "name": "Cake Wallet",
+   "kind": "Wallet",
+   "latest": "6.7.0, 16 Dec 2026",
+   "maintained": "yes",
+   "sapling_balance": "partial",
+   "move_out": "partial",
+   "nu8_ready": "yes",
+   "raw_sapling_key_import": "yes",
+   "migration_flow": "Automatic shield sweep of Sapling funds to its own Ironwood address",
+   "import": [
+    "Seed phrase",
+    "Sapling spending key",
+    "Unified viewing key",
+    "Ledger"
+   ],
+   "notes": "Builds NU8 transactions by reading the activation from its servers. The sweep works when the wallet holds only Sapling funds; if it also holds transparent funds, it refuses to mix them and the sweep fails. A wallet restored from a raw Sapling key has no Ironwood address of its own, so neither the sweep nor an ordinary send moves those funds.",
+   "evidence": [
+    {
+     "label": "cw_zcash zkool2 pin",
+     "url": "https://github.com/cake-tech/cake_wallet/blob/v6.7.0/cw_zcash/pubspec.yaml#L18-L21",
+     "checked": "2026-12-23",
+     "supports": [
+      "maintained"
+     ]
+    },
+    {
+     "label": "Sweepable = transparent + Sapling",
+     "url": "https://github.com/cake-tech/cake_wallet/blob/v6.7.0/cw_zcash/lib/src/zcash_wallet.dart#L1261-L1277",
+     "checked": "2026-12-23",
+     "supports": [
+      "sapling_balance"
+     ]
+    },
+    {
+     "label": "Available/unavailable split",
+     "url": "https://github.com/cake-tech/cake_wallet/blob/v6.7.0/cw_zcash/lib/src/zcash_wallet.dart#L1610-L1626",
+     "checked": "2026-12-23",
+     "supports": [
+      "sapling_balance"
+     ]
+    },
+    {
+     "label": "Sweep: srcPools 3 to own Orchard addr, Ironwood mask",
+     "url": "https://github.com/cake-tech/cake_wallet/blob/v6.7.0/cw_zcash/lib/src/zcash_wallet.dart#L1321-L1345",
+     "checked": "2026-12-23",
+     "supports": [
+      "move_out"
+     ]
+    },
+    {
+     "label": "Auto-shield on refresh (non-hardware)",
+     "url": "https://github.com/cake-tech/cake_wallet/blob/v6.7.0/cw_zcash/lib/src/zcash_wallet.dart#L1590-L1595",
+     "checked": "2026-12-23",
+     "supports": [
+      "move_out"
+     ]
+    },
+    {
+     "label": "Manual shield button",
+     "url": "https://github.com/cake-tech/cake_wallet/blob/v6.7.0/lib/new-ui/widgets/coins_page/unconfirmed_balance_widget.dart#L37-L45",
+     "checked": "2026-12-23",
+     "supports": [
+      "move_out"
+     ]
+    },
+    {
+     "label": "Ordinary send pools 4/8 only",
+     "url": "https://github.com/cake-tech/cake_wallet/blob/v6.7.0/cw_zcash/lib/src/zcash_wallet.dart#L501",
+     "checked": "2026-12-23",
+     "supports": [
+      "move_out"
+     ]
+    },
+    {
+     "label": "Fork solver: no Sapling+external input mix under NU8",
+     "url": "https://github.com/cake-tech/zkool2/blob/69a83bb52637f6032739d7b55cdb53223cc66351/rust/src/pay/solve.rs#L335-L357",
+     "checked": "2026-12-23",
+     "supports": [
+      "move_out"
+     ]
+    },
+    {
+     "label": "Fork solver partitions Sapling-only vs non-Sapling",
+     "url": "https://github.com/cake-tech/zkool2/blob/69a83bb52637f6032739d7b55cdb53223cc66351/rust/src/pay/solve.rs#L640-L695",
+     "checked": "2026-12-23",
+     "supports": [
+      "move_out"
+     ]
+    },
+    {
+     "label": "Fork plan: 'Spend Sapling funds separately'",
+     "url": "https://github.com/cake-tech/zkool2/blob/69a83bb52637f6032739d7b55cdb53223cc66351/rust/src/pay/plan.rs#L677-L699",
+     "checked": "2026-12-23",
+     "supports": [
+      "move_out"
+     ]
+    },
+    {
+     "label": "Fork tests: Sapling->Ironwood/transparent ok, mixed fails",
+     "url": "https://github.com/cake-tech/zkool2/blob/69a83bb52637f6032739d7b55cdb53223cc66351/rust/src/pay/plan.rs#L2604-L2720",
+     "checked": "2026-12-23",
+     "supports": [
+      "move_out"
+     ]
+    },
+    {
+     "label": "Orchard address fallback string",
+     "url": "https://github.com/cake-tech/cake_wallet/blob/v6.7.0/cw_zcash/lib/src/zcash_wallet_addresses.dart#L172-L179",
+     "checked": "2026-12-23",
+     "supports": [
+      "move_out"
+     ]
+    },
+    {
+     "label": "Sapling-key account has Sapling keys only",
+     "url": "https://github.com/cake-tech/zkool2/blob/69a83bb52637f6032739d7b55cdb53223cc66351/rust/src/account.rs#L638-L648",
+     "checked": "2026-12-23",
+     "supports": [
+      "move_out"
+     ]
+    },
+    {
+     "label": "Runtime NU8 activation design",
+     "url": "https://github.com/cake-tech/zkool2/blob/69a83bb52637f6032739d7b55cdb53223cc66351/rust/src/net/rpc_upgrades.rs#L1-L26",
+     "checked": "2026-12-23",
+     "supports": [
+      "nu8_ready"
+     ]
+    },
+    {
+     "label": "Allowlist [Nu8]",
+     "url": "https://github.com/cake-tech/zkool2/blob/69a83bb52637f6032739d7b55cdb53223cc66351/rust/src/net/rpc_upgrades.rs#L45",
+     "checked": "2026-12-23",
+     "supports": [
+      "nu8_ready"
+     ]
+    },
+    {
+     "label": "resolve_send_network + quorum",
+     "url": "https://github.com/cake-tech/zkool2/blob/69a83bb52637f6032739d7b55cdb53223cc66351/rust/src/net/rpc_upgrades.rs#L347-L409",
+     "checked": "2026-12-23",
+     "supports": [
+      "nu8_ready"
+     ]
+    },
+    {
+     "label": "Endpoint trust classes",
+     "url": "https://github.com/cake-tech/zkool2/blob/69a83bb52637f6032739d7b55cdb53223cc66351/rust/src/net/rpc_upgrades.rs#L513-L551",
+     "checked": "2026-12-23",
+     "supports": [
+      "nu8_ready"
+     ]
+    },
+    {
+     "label": "Parse server branch id / apply claim",
+     "url": "https://github.com/cake-tech/zkool2/blob/69a83bb52637f6032739d7b55cdb53223cc66351/rust/src/net/rpc_upgrades.rs#L589-L707",
+     "checked": "2026-12-23",
+     "supports": [
+      "nu8_ready"
+     ]
+    },
+    {
+     "label": "prepare() uses runtime network",
+     "url": "https://github.com/cake-tech/zkool2/blob/69a83bb52637f6032739d7b55cdb53223cc66351/rust/src/api/pay.rs#L45-L76",
+     "checked": "2026-12-23",
+     "supports": [
+      "nu8_ready"
+     ]
+    },
+    {
+     "label": "send() checks branch with runtime network",
+     "url": "https://github.com/cake-tech/zkool2/blob/69a83bb52637f6032739d7b55cdb53223cc66351/rust/src/api/pay.rs#L220-L233",
+     "checked": "2026-12-23",
+     "supports": [
+      "nu8_ready"
+     ]
+    },
+    {
+     "label": "Static Mainnet Nu8 => None",
+     "url": "https://github.com/zcashlabs/librustzcash/blob/6ee9bb85eb9afb89293f46cbd5348d811a52764e/components/zcash_protocol/src/consensus.rs#L599",
+     "checked": "2026-12-23",
+     "supports": [
+      "nu8_ready"
+     ]
+    },
+    {
+     "label": "Cake default server zec.rocks:443",
+     "url": "https://github.com/cake-tech/cake_wallet/blob/v6.7.0/cw_zcash/lib/src/zcash_network.dart#L25",
+     "checked": "2026-12-23",
+     "supports": [
+      "nu8_ready"
+     ]
+    },
+    {
+     "label": "Zcash restore modes seed + keys",
+     "url": "https://github.com/cake-tech/cake_wallet/blob/v6.7.0/lib/view_model/wallet_restore_view_model.dart#L62-L63",
+     "checked": "2026-12-23",
+     "supports": [
+      "raw_sapling_key_import"
+     ]
+    },
+    {
+     "label": "hasRestoreFromPrivateKey includes zcash",
+     "url": "https://github.com/cake-tech/cake_wallet/blob/v6.7.0/lib/view_model/wallet_restore_view_model.dart#L104-L116",
+     "checked": "2026-12-23",
+     "supports": [
+      "raw_sapling_key_import"
+     ]
+    },
+    {
+     "label": "restoreKeys: xsk / uview",
+     "url": "https://github.com/cake-tech/cake_wallet/blob/v6.7.0/cw_zcash/lib/src/zcash_wallet.dart#L1721-L1762",
+     "checked": "2026-12-23",
+     "supports": [
+      "raw_sapling_key_import"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "vizor",
+   "name": "Vizor",
+   "kind": "Wallet",
+   "latest": "0.0.72, 19 Dec 2026",
+   "maintained": "yes",
+   "sapling_balance": "yes",
+   "move_out": "yes",
+   "nu8_ready": "yes",
+   "raw_sapling_key_import": "no",
+   "migration_flow": "No dedicated flow: an ordinary send from a seed account",
+   "import": [
+    "12 to 24-word seed with passphrase",
+    "Keystone",
+    "Ledger"
+   ],
+   "notes": "Keystone and Ledger accounts can't sign Sapling spends, and swaps spend Ironwood only. Pay your own Unified Address: a Sapling-only payment to a transparent address keeps the change in Sapling.",
+   "evidence": [
+    {
+     "label": "HEAD commit (tags release/v0.0.73-rc.1, mobile/v0.0.78)",
+     "url": "https://github.com/chainapsis/vizor-wallet/tree/7f1c6d4d293f1e522c8f3421b34c988cda6ff8d5",
+     "checked": "2026-12-23",
+     "supports": [
+      "maintained"
+     ]
+    },
+    {
+     "label": "Balance struct with Sapling fields",
+     "url": "https://github.com/chainapsis/vizor-wallet/blob/7f1c6d4d293f1e522c8f3421b34c988cda6ff8d5/rust/src/api/sync.rs#L983-L991",
+     "checked": "2026-12-23",
+     "supports": [
+      "sapling_balance"
+     ]
+    },
+    {
+     "label": "Spendable = sapling + orchard + ironwood",
+     "url": "https://github.com/chainapsis/vizor-wallet/blob/7f1c6d4d293f1e522c8f3421b34c988cda6ff8d5/rust/src/api/sync.rs#L1316-L1318",
+     "checked": "2026-12-23",
+     "supports": [
+      "sapling_balance"
+     ]
+    },
+    {
+     "label": "Spend pools incl. Sapling unless Orchard reserved",
+     "url": "https://github.com/chainapsis/vizor-wallet/blob/7f1c6d4d293f1e522c8f3421b34c988cda6ff8d5/rust/src/wallet/sync/send.rs#L5103-L5121",
+     "checked": "2026-12-23",
+     "supports": [
+      "move_out"
+     ]
+    },
+    {
+     "label": "Single/PaymentLinkBatch use ordinary policy; swap funding Ironwood only",
+     "url": "https://github.com/chainapsis/vizor-wallet/blob/7f1c6d4d293f1e522c8f3421b34c988cda6ff8d5/rust/src/wallet/sync/send.rs#L1370-L1384",
+     "checked": "2026-12-23",
+     "supports": [
+      "move_out"
+     ]
+    },
+    {
+     "label": "ZIP 219 guard refuses only paid+change > Sapling spent",
+     "url": "https://github.com/chainapsis/vizor-wallet/blob/7f1c6d4d293f1e522c8f3421b34c988cda6ff8d5/rust/src/wallet/sync/send.rs#L259-L303",
+     "checked": "2026-12-23",
+     "supports": [
+      "move_out"
+     ]
+    },
+    {
+     "label": "Keystone batch signing rejects Sapling spends",
+     "url": "https://github.com/chainapsis/vizor-wallet/blob/7f1c6d4d293f1e522c8f3421b34c988cda6ff8d5/rust/src/wallet/sync/pczt.rs#L1022-L1027",
+     "checked": "2026-12-23",
+     "supports": [
+      "move_out"
+     ]
+    },
+    {
+     "label": "Ledger preview: no Sapling inputs or outputs",
+     "url": "https://github.com/chainapsis/vizor-wallet/blob/7f1c6d4d293f1e522c8f3421b34c988cda6ff8d5/lib/l10n/app_en.arb#L2955",
+     "checked": "2026-12-23",
+     "supports": [
+      "move_out"
+     ]
+    },
+    {
+     "label": "Cargo.lock zakura-protocol 7.0.1-rc.3",
+     "url": "https://github.com/chainapsis/vizor-wallet/blob/7f1c6d4d293f1e522c8f3421b34c988cda6ff8d5/rust/Cargo.lock#L5344-L5346",
+     "checked": "2026-12-23",
+     "supports": [
+      "nu8_ready"
+     ]
+    },
+    {
+     "label": "zakura-protocol 7.0.1-rc.3 mainnet Nu8 height",
+     "url": "https://docs.rs/crate/zakura-protocol/7.0.1-rc.3/source/src/consensus.rs#535",
+     "checked": "2026-12-23",
+     "supports": [
+      "nu8_ready"
+     ]
+    },
+    {
+     "label": "zakura-protocol 7.0.1-rc.3 NU8_BRANCH_ID",
+     "url": "https://docs.rs/crate/zakura-protocol/7.0.1-rc.3/source/src/consensus.rs#785",
+     "checked": "2026-12-23",
+     "supports": [
+      "nu8_ready"
+     ]
+    },
+    {
+     "label": "v0.0.68 mandatory NU8 update",
+     "url": "https://github.com/chainapsis/vizor-wallet/blob/7f1c6d4d293f1e522c8f3421b34c988cda6ff8d5/release_notes/v0.0.68.md#L1-L5",
+     "checked": "2026-12-23",
+     "supports": [
+      "nu8_ready"
+     ]
+    },
+    {
+     "label": "Import methods: passphrase or hardware",
+     "url": "https://github.com/chainapsis/vizor-wallet/blob/7f1c6d4d293f1e522c8f3421b34c988cda6ff8d5/lib/src/features/onboarding/import/desktop_import_method_selection_screen.dart#L35-L46",
+     "checked": "2026-12-23",
+     "supports": [
+      "raw_sapling_key_import"
+     ]
+    },
+    {
+     "label": "Software UFVK derived from seed",
+     "url": "https://github.com/chainapsis/vizor-wallet/blob/7f1c6d4d293f1e522c8f3421b34c988cda6ff8d5/rust/src/wallet/keys.rs#L520-L534",
+     "checked": "2026-12-23",
+     "supports": [
+      "raw_sapling_key_import"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "zafu",
+   "name": "Zafu",
+   "kind": "Wallet",
+   "latest": "30.0.0, 18 Dec 2026",
+   "maintained": "yes",
+   "sapling_balance": "no",
+   "move_out": "no",
+   "nu8_ready": "yes",
+   "raw_sapling_key_import": "no",
+   "migration_flow": null,
+   "import": [
+    "12 or 24-word seed",
+    "Unified viewing key with Orchard (watch only)",
+    "Zigner",
+    "Keystone",
+    "Ledger"
+   ],
+   "notes": "Handles Orchard, Ironwood and transparent only: it doesn't scan Sapling and refuses Sapling keys, so Sapling funds on a Zafu seed don't show. Move them with another wallet.",
+   "evidence": [
+    {
+     "label": "v30.0.0",
+     "url": "https://github.com/rotkonetworks/zafu/tree/65bbf8b3f2453953514cac143db4dcfbfc1fe8f7",
+     "checked": "2026-12-23",
+     "supports": [
+      "maintained"
+     ]
+    },
+    {
+     "label": "Scanners: Orchard and Ironwood actions only",
+     "url": "https://github.com/rotkonetworks/zafu/blob/65bbf8b3f2453953514cac143db4dcfbfc1fe8f7/packages/zcash-wasm/zafu_wasm.d.ts#L141-L273",
+     "checked": "2026-12-23",
+     "supports": [
+      "sapling_balance"
+     ]
+    },
+    {
+     "label": "README: Orchard and Ironwood send/receive",
+     "url": "https://github.com/rotkonetworks/zafu/blob/65bbf8b3f2453953514cac143db4dcfbfc1fe8f7/README.md#L22-L24",
+     "checked": "2026-12-23",
+     "supports": [
+      "sapling_balance"
+     ]
+    },
+    {
+     "label": "Wasm tx builders (Ironwood/Orchard/transparent/PQ)",
+     "url": "https://github.com/rotkonetworks/zafu/blob/65bbf8b3f2453953514cac143db4dcfbfc1fe8f7/packages/zcash-wasm/zafu_wasm.d.ts#L339-L497",
+     "checked": "2026-12-23",
+     "supports": [
+      "move_out"
+     ]
+    },
+    {
+     "label": "Turnstile migration builder takes Orchard notes",
+     "url": "https://github.com/rotkonetworks/zafu/blob/65bbf8b3f2453953514cac143db4dcfbfc1fe8f7/packages/zcash-wasm/zafu_wasm.d.ts#L399",
+     "checked": "2026-12-23",
+     "supports": [
+      "move_out"
+     ]
+    },
+    {
+     "label": "CHANGELOG: ready for NU8 on mainnet",
+     "url": "https://github.com/rotkonetworks/zafu/blob/65bbf8b3f2453953514cac143db4dcfbfc1fe8f7/CHANGELOG.md#L65-L66",
+     "checked": "2026-12-23",
+     "supports": [
+      "nu8_ready"
+     ]
+    },
+    {
+     "label": "CHANGELOG 30.0.0 NU8 support",
+     "url": "https://github.com/rotkonetworks/zafu/blob/65bbf8b3f2453953514cac143db4dcfbfc1fe8f7/CHANGELOG.md#L9-L17",
+     "checked": "2026-12-23",
+     "supports": [
+      "nu8_ready"
+     ]
+    },
+    {
+     "label": "Classifies Sapling viewing and spending keys",
+     "url": "https://github.com/rotkonetworks/zafu/blob/65bbf8b3f2453953514cac143db4dcfbfc1fe8f7/apps/extension/src/utils/viewing-key.ts#L44-L52",
+     "checked": "2026-12-23",
+     "supports": [
+      "raw_sapling_key_import"
+     ]
+    },
+    {
+     "label": "Refusal messages",
+     "url": "https://github.com/rotkonetworks/zafu/blob/65bbf8b3f2453953514cac143db4dcfbfc1fe8f7/apps/extension/src/hooks/use-viewing-key.ts#L32-L38",
+     "checked": "2026-12-23",
+     "supports": [
+      "raw_sapling_key_import"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "nozy",
+   "name": "Nozy",
+   "kind": "Wallet",
+   "latest": "CLI 2.4.10, 16 Dec 2026",
+   "maintained": "yes",
+   "sapling_balance": "partial",
+   "move_out": "yes",
+   "nu8_ready": "yes",
+   "raw_sapling_key_import": "no",
+   "migration_flow": "nozy sapling shield (CLI) or Move Sapling funds (desktop beta), one note per transaction to its own Ironwood address",
+   "import": [
+    "24-word seed"
+   ],
+   "notes": "First account only, after an explicit Sapling scan back to an early enough birthday. Needs your own Zebra or Zakura node with lightwalletd. NU8 depends on its servers agreeing on the activation height at send time.",
+   "evidence": [
+    {
+     "label": "HEAD",
+     "url": "https://github.com/LEONINE-DAO/Nozy-wallet/tree/a5dcf9b67abed0f72e8ec9be116c7dcec25deeb2",
+     "checked": "2026-12-23",
+     "supports": [
+      "maintained"
+     ]
+    },
+    {
+     "label": "scan-sapling command",
+     "url": "https://github.com/LEONINE-DAO/Nozy-wallet/blob/a5dcf9b67abed0f72e8ec9be116c7dcec25deeb2/src/main.rs#L808-L822",
+     "checked": "2026-12-23",
+     "supports": [
+      "sapling_balance"
+     ]
+    },
+    {
+     "label": "CLI balance Sapling line",
+     "url": "https://github.com/LEONINE-DAO/Nozy-wallet/blob/a5dcf9b67abed0f72e8ec9be116c7dcec25deeb2/src/main.rs#L2199-L2203",
+     "checked": "2026-12-23",
+     "supports": [
+      "sapling_balance"
+     ]
+    },
+    {
+     "label": "Desktop button: scanSapling then shieldSapling",
+     "url": "https://github.com/LEONINE-DAO/Nozy-wallet/blob/a5dcf9b67abed0f72e8ec9be116c7dcec25deeb2/desktop-client/src/pages/Home.tsx#L135-L155",
+     "checked": "2026-12-23",
+     "supports": [
+      "move_out"
+     ]
+    },
+    {
+     "label": "Tauri command calls build_sapling_shield_to_self",
+     "url": "https://github.com/LEONINE-DAO/Nozy-wallet/blob/a5dcf9b67abed0f72e8ec9be116c7dcec25deeb2/desktop-client/src-tauri/src/commands/sapling.rs#L229",
+     "checked": "2026-12-23",
+     "supports": [
+      "move_out"
+     ]
+    },
+    {
+     "label": "Note selection, own Orchard destination, builder",
+     "url": "https://github.com/LEONINE-DAO/Nozy-wallet/blob/a5dcf9b67abed0f72e8ec9be116c7dcec25deeb2/src/sapling_tx.rs#L408-L457",
+     "checked": "2026-12-23",
+     "supports": [
+      "move_out"
+     ]
+    },
+    {
+     "label": "CLI sapling shield command",
+     "url": "https://github.com/LEONINE-DAO/Nozy-wallet/blob/a5dcf9b67abed0f72e8ec9be116c7dcec25deeb2/src/main.rs#L826-L843",
+     "checked": "2026-12-23",
+     "supports": [
+      "move_out"
+     ]
+    },
+    {
+     "label": "nu8.rs: fixed branch id, height from lightwalletd",
+     "url": "https://github.com/LEONINE-DAO/Nozy-wallet/blob/a5dcf9b67abed0f72e8ec9be116c7dcec25deeb2/src/nu8.rs#L1-L21",
+     "checked": "2026-12-23",
+     "supports": [
+      "nu8_ready"
+     ]
+    },
+    {
+     "label": "prepare_spend_branch (lightwalletd + node)",
+     "url": "https://github.com/LEONINE-DAO/Nozy-wallet/blob/a5dcf9b67abed0f72e8ec9be116c7dcec25deeb2/src/nu8.rs#L184-L205",
+     "checked": "2026-12-23",
+     "supports": [
+      "nu8_ready"
+     ]
+    },
+    {
+     "label": "IronwoodAwareMainNetwork Nu8 => session height",
+     "url": "https://github.com/LEONINE-DAO/Nozy-wallet/blob/a5dcf9b67abed0f72e8ec9be116c7dcec25deeb2/src/ironwood/mod.rs#L71-L87",
+     "checked": "2026-12-23",
+     "supports": [
+      "nu8_ready"
+     ]
+    },
+    {
+     "label": "Vendored zcash_protocol NU8 branch id",
+     "url": "https://github.com/LEONINE-DAO/Nozy-wallet/blob/a5dcf9b67abed0f72e8ec9be116c7dcec25deeb2/third_party/zcash_protocol/src/consensus.rs#L768",
+     "checked": "2026-12-23",
+     "supports": [
+      "nu8_ready"
+     ]
+    },
+    {
+     "label": "Patch: zcash_protocol -> vendored copy",
+     "url": "https://github.com/LEONINE-DAO/Nozy-wallet/blob/a5dcf9b67abed0f72e8ec9be116c7dcec25deeb2/Cargo.toml#L220-L232",
+     "checked": "2026-12-23",
+     "supports": [
+      "nu8_ready"
+     ]
+    },
+    {
+     "label": "restore = mnemonic",
+     "url": "https://github.com/LEONINE-DAO/Nozy-wallet/blob/a5dcf9b67abed0f72e8ec9be116c7dcec25deeb2/src/main.rs#L162-L163",
+     "checked": "2026-12-23",
+     "supports": [
+      "raw_sapling_key_import"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "noir",
+   "name": "Noir",
+   "kind": "Wallet",
+   "latest": "2.3.0, 18 Dec 2026",
+   "maintained": "yes",
+   "sapling_balance": "yes",
+   "move_out": "yes",
+   "nu8_ready": "yes",
+   "raw_sapling_key_import": "no",
+   "migration_flow": "Quantum-Safe migration to its own post-quantum transparent address, or an ordinary shielded send",
+   "import": [
+    "12 or 24-word seed",
+    "Keystone",
+    "Ledger"
+   ],
+   "notes": "Migration is for software accounts only, and a post-quantum transparent address makes the amount public. Keystone accounts refuse proposals that spend Sapling.",
+   "evidence": [
+    {
+     "label": "CHANGELOG 2.3.0",
+     "url": "https://github.com/NoirWallet/noir-wallet/blob/4c0ef3dc2c01b558d00c55f4edc2b50b1bd74d01/CHANGELOG.md#L5",
+     "checked": "2026-12-23",
+     "supports": [
+      "maintained"
+     ]
+    },
+    {
+     "label": "Shield total includes Sapling",
+     "url": "https://github.com/NoirWallet/noir-wallet/blob/4c0ef3dc2c01b558d00c55f4edc2b50b1bd74d01/packages/extension/src/core/wallet/balance-summary.ts#L76",
+     "checked": "2026-12-23",
+     "supports": [
+      "sapling_balance"
+     ]
+    },
+    {
+     "label": "Worker transaction.send -> oneclick_transfer with USK",
+     "url": "https://github.com/NoirWallet/noir-wallet/blob/4c0ef3dc2c01b558d00c55f4edc2b50b1bd74d01/packages/extension/src/core/worker/zcash.worker.ts#L1950-L1965",
+     "checked": "2026-12-23",
+     "supports": [
+      "move_out"
+     ]
+    },
+    {
+     "label": "Shielded source = SpendPolicy::default()",
+     "url": "https://github.com/NoirWallet/zcash-wallet-wasm/blob/c01da7a0ea1ca01996931273a1912318c044cfb0/src/wallet/fund_core.rs#L76-L80",
+     "checked": "2026-12-23",
+     "supports": [
+      "move_out"
+     ]
+    },
+    {
+     "label": "create_proposed_transactions with USK spending keys",
+     "url": "https://github.com/NoirWallet/zcash-wallet-wasm/blob/c01da7a0ea1ca01996931273a1912318c044cfb0/src/wallet/fund_core.rs#L187-L199",
+     "checked": "2026-12-23",
+     "supports": [
+      "move_out"
+     ]
+    },
+    {
+     "label": "SpendPolicy default includes Sapling",
+     "url": "https://github.com/NoirWallet/zcash-wallet-wasm/blob/8293b0c2db9e5cd96a0037f6f66d4182455f4eb0/librustzcash/zcash_client_backend/src/data_api/wallet/input_selection.rs#L592-L601",
+     "checked": "2026-12-23",
+     "supports": [
+      "move_out"
+     ]
+    },
+    {
+     "label": "Keystone SAPLING_UNSUPPORTED",
+     "url": "https://github.com/NoirWallet/noir-wallet/blob/4c0ef3dc2c01b558d00c55f4edc2b50b1bd74d01/packages/extension/src/core/worker/zcash.worker.ts#L1714-L1722",
+     "checked": "2026-12-23",
+     "supports": [
+      "move_out"
+     ]
+    },
+    {
+     "label": "Shipped wasm sourceCommit c01da7a",
+     "url": "https://github.com/NoirWallet/noir-wallet/blob/4c0ef3dc2c01b558d00c55f4edc2b50b1bd74d01/packages/extension/src/lib/wasm-pkg/wasm-integrity.json#L6",
+     "checked": "2026-12-23",
+     "supports": [
+      "nu8_ready"
+     ]
+    },
+    {
+     "label": "network.rs NU8 3,685,000 fallback (shipped commit)",
+     "url": "https://github.com/NoirWallet/zcash-wallet-wasm/blob/c01da7a0ea1ca01996931273a1912318c044cfb0/src/network.rs#L40-L47",
+     "checked": "2026-12-23",
+     "supports": [
+      "nu8_ready"
+     ]
+    },
+    {
+     "label": "CHANGELOG 2.2.1: NU8 at 3,685,000",
+     "url": "https://github.com/NoirWallet/noir-wallet/blob/4c0ef3dc2c01b558d00c55f4edc2b50b1bd74d01/CHANGELOG.md#L28-L30",
+     "checked": "2026-12-23",
+     "supports": [
+      "nu8_ready"
+     ]
+    },
+    {
+     "label": "MNEMONIC_WORD_COUNTS = [12, 24]",
+     "url": "https://github.com/NoirWallet/noir-wallet/blob/4c0ef3dc2c01b558d00c55f4edc2b50b1bd74d01/packages/extension/src/config/wallet.ts#L9",
+     "checked": "2026-12-23",
+     "supports": [
+      "raw_sapling_key_import"
+     ]
+    },
+    {
+     "label": "privateKeyScope chain families",
+     "url": "https://github.com/NoirWallet/noir-wallet/blob/4c0ef3dc2c01b558d00c55f4edc2b50b1bd74d01/packages/extension/src/types/wallet.ts#L118-L120",
+     "checked": "2026-12-23",
+     "supports": [
+      "raw_sapling_key_import"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "zapp",
+   "name": "Zapp",
+   "kind": "Wallet",
+   "latest": "Not found publicly",
+   "maintained": "unknown",
+   "sapling_balance": "unknown",
+   "move_out": "unknown",
+   "nu8_ready": "unknown",
+   "raw_sapling_key_import": "unknown",
+   "migration_flow": null,
+   "import": [],
+   "notes": "No public app source or release notes were found, only an SDK fork whose Zapp branch has no NU8. Ask the publisher.",
+   "evidence": [
+    {
+     "label": "SDK fork Zapp branch head (no public app repo or release notes found)",
+     "url": "https://github.com/JustZappIt/zcash-swift-wallet-sdk/tree/dcbe616d515491b09a09182b18396c82f708454f",
+     "checked": "2026-12-23",
+     "supports": []
+    },
+    {
+     "label": "SDK saplingBalance",
+     "url": "https://github.com/JustZappIt/zcash-swift-wallet-sdk/blob/dcbe616d515491b09a09182b18396c82f708454f/Sources/ZcashLightClientKit/Model/WalletSummary.swift#L45",
+     "checked": "2026-12-23",
+     "supports": []
+    },
+    {
+     "label": "SDK immediate migration is Orchard -> Ironwood only (no Sapling lane)",
+     "url": "https://github.com/JustZappIt/zcash-swift-wallet-sdk/blob/3ad4975cd348022c5028d2fb933545bbda18112c/Sources/ZcashLightClientKit/Model/MigrationModels.swift#L805-L808",
+     "checked": "2026-12-23",
+     "supports": []
+    },
+    {
+     "label": "Zapp branch pins librustzcash 13ce6c4 (no NU8)",
+     "url": "https://github.com/JustZappIt/zcash-swift-wallet-sdk/blob/dcbe616d515491b09a09182b18396c82f708454f/Cargo.toml#L164-L170",
+     "checked": "2026-12-23",
+     "supports": []
+    },
+    {
+     "label": "librustzcash 13ce6c4 mainnet: Nu7 cfg-gated None, no Nu8",
+     "url": "https://github.com/zcash/librustzcash/blob/13ce6c4ef57a6c7e8837d797d85112ae16ac7455/components/zcash_protocol/src/consensus.rs#L498-L506",
+     "checked": "2026-12-23",
+     "supports": []
+    },
+    {
+     "label": "SDK custom-network params at runtime",
+     "url": "https://github.com/JustZappIt/zcash-swift-wallet-sdk/blob/31a35c5612f3304320ac614609cad64ed836031e/rust/src/lib.rs#L4529-L4561",
+     "checked": "2026-12-23",
+     "supports": []
+    },
+    {
+     "label": "SDK import is importAccount(ufvk:) only; app source not public",
+     "url": "https://github.com/JustZappIt/zcash-swift-wallet-sdk/blob/dcbe616d515491b09a09182b18396c82f708454f/Sources/ZcashLightClientKit/Synchronizer.swift#L400",
+     "checked": "2026-12-23",
+     "supports": []
+    }
+   ]
+  },
+  {
+   "id": "zchat",
+   "name": "ZChat",
+   "kind": "Wallet",
+   "latest": "2.13.2, 16 Dec 2026",
+   "maintained": "yes",
+   "sapling_balance": "yes",
+   "move_out": "no",
+   "nu8_ready": "yes",
+   "raw_sapling_key_import": "no",
+   "migration_flow": null,
+   "import": [
+    "24-word seed",
+    "Keystone"
+   ],
+   "notes": "Its NU8 fix refuses any send that spends Sapling and pays or returns change to another pool, and Send All skips Sapling, though Sapling still counts in the total. Restore the seed in another wallet to move it.",
+   "evidence": [
+    {
+     "label": "CHANGELOG 2.13.2",
+     "url": "https://github.com/decentrathai/zchat-android/blob/04545c2db95c882e2401666bfdf95126fa80acec/CHANGELOG.md#L9-L25",
+     "checked": "2026-12-23",
+     "supports": [
+      "maintained"
+     ]
+    },
+    {
+     "label": "Total includes Sapling",
+     "url": "https://github.com/decentrathai/zchat-android/blob/04545c2db95c882e2401666bfdf95126fa80acec/ui-lib/src/main/java/co/electriccoin/zcash/ui/common/model/WalletAccount.kt#L129-L133",
+     "checked": "2026-12-23",
+     "supports": [
+      "sapling_balance"
+     ]
+    },
+    {
+     "label": "observeSapling",
+     "url": "https://github.com/decentrathai/zchat-android/blob/04545c2db95c882e2401666bfdf95126fa80acec/ui-lib/src/main/java/co/electriccoin/zcash/ui/common/datasource/AccountDataSource.kt#L267-L280",
+     "checked": "2026-12-23",
+     "supports": [
+      "sapling_balance"
+     ]
+    },
+    {
+     "label": "createProposal/ZIP321/swap -> refusePublicCrossing",
+     "url": "https://github.com/decentrathai/zchat-android/blob/04545c2db95c882e2401666bfdf95126fa80acec/ui-lib/src/main/java/co/electriccoin/zcash/ui/common/datasource/ProposalDataSource.kt#L762-L885",
+     "checked": "2026-12-23",
+     "supports": [
+      "move_out"
+     ]
+    },
+    {
+     "label": "refusePublicCrossing applies saplingCrossingRefusal, fail-closed",
+     "url": "https://github.com/decentrathai/zchat-android/blob/04545c2db95c882e2401666bfdf95126fa80acec/ui-lib/src/main/java/co/electriccoin/zcash/ui/common/datasource/ProposalDataSource.kt#L1128-L1142",
+     "checked": "2026-12-23",
+     "supports": [
+      "move_out"
+     ]
+    },
+    {
+     "label": "saplingCrossingRefusal",
+     "url": "https://github.com/decentrathai/zchat-android/blob/04545c2db95c882e2401666bfdf95126fa80acec/ui-lib/src/main/java/co/electriccoin/zcash/ui/common/model/PoolSpendGating.kt#L99-L112",
+     "checked": "2026-12-23",
+     "supports": [
+      "move_out"
+     ]
+    },
+    {
+     "label": "Shield (transparent) and Orchard sweep paths",
+     "url": "https://github.com/decentrathai/zchat-android/blob/04545c2db95c882e2401666bfdf95126fa80acec/ui-lib/src/main/java/co/electriccoin/zcash/ui/common/datasource/ProposalDataSource.kt#L887-L932",
+     "checked": "2026-12-23",
+     "supports": [
+      "move_out"
+     ]
+    },
+    {
+     "label": "SDK version pin",
+     "url": "https://github.com/decentrathai/zchat-android/blob/04545c2db95c882e2401666bfdf95126fa80acec/gradle.properties#L222-L229",
+     "checked": "2026-12-23",
+     "supports": [
+      "nu8_ready"
+     ]
+    },
+    {
+     "label": "SDK fork patch to vendored NU8 crates",
+     "url": "https://github.com/decentrathai/zcash-android-wallet-sdk-nu7/blob/c92b9728b3a9725305a54c017cba194aeda8c02f/backend-lib/Cargo.toml#L223-L227",
+     "checked": "2026-12-23",
+     "supports": [
+      "nu8_ready"
+     ]
+    },
+    {
+     "label": "Vendored zcash_protocol mainnet Nu8 3,685,000",
+     "url": "https://github.com/decentrathai/zcash-android-wallet-sdk-nu7/blob/c92b9728b3a9725305a54c017cba194aeda8c02f/backend-lib/vendor/zcash_protocol-0.11.0/src/consensus.rs#L568",
+     "checked": "2026-12-23",
+     "supports": [
+      "nu8_ready"
+     ]
+    },
+    {
+     "label": "UFVK import only for Keystone",
+     "url": "https://github.com/decentrathai/zchat-android/blob/04545c2db95c882e2401666bfdf95126fa80acec/ui-lib/src/main/java/co/electriccoin/zcash/ui/common/datasource/AccountDataSource.kt#L161-L181",
+     "checked": "2026-12-23",
+     "supports": [
+      "raw_sapling_key_import"
+     ]
+    },
+    {
+     "label": "24-word restore",
+     "url": "https://github.com/decentrathai/zchat-android/blob/04545c2db95c882e2401666bfdf95126fa80acec/ui-lib/src/main/java/co/electriccoin/zcash/ui/screen/restore/seed/RestoreSeedViewModel.kt#L294-L296",
+     "checked": "2026-12-23",
+     "supports": [
+      "raw_sapling_key_import"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "webzjs",
+   "name": "WebZjs",
+   "kind": "Wallet (MetaMask Snap)",
+   "latest": "1.1.0, 4 Aug 2026",
+   "maintained": "partial",
+   "sapling_balance": "yes",
+   "move_out": "no",
+   "nu8_ready": "no",
+   "raw_sapling_key_import": "no",
+   "migration_flow": null,
+   "import": [
+    "MetaMask secret recovery phrase"
+   ],
+   "notes": "Pins a library with no NU7 or NU8, so it can't build transactions now. Its keys come from MetaMask's own entropy, not a Zcash seed, so no other wallet derives them.",
+   "evidence": [
+    {
+     "label": "HEAD 317d790",
+     "url": "https://github.com/red-dev-inc/WebZjs/tree/317d790f4a3af9da08f191c17e7c1b4269417ab4",
+     "checked": "2026-12-23",
+     "supports": [
+      "maintained"
+     ]
+    },
+    {
+     "label": "confirmedShielded = liveSapling + liveOrchard",
+     "url": "https://github.com/red-dev-inc/WebZjs/blob/317d790f4a3af9da08f191c17e7c1b4269417ab4/packages/web-wallet/src/hooks/useBalance.ts#L57-L59",
+     "checked": "2026-12-23",
+     "supports": [
+      "sapling_balance"
+     ]
+    },
+    {
+     "label": "Library sapling_balance",
+     "url": "https://github.com/red-dev-inc/WebZjs/blob/317d790f4a3af9da08f191c17e7c1b4269417ab4/crates/webzjs-wallet/src/bindgen/wallet.rs#L687-L699",
+     "checked": "2026-12-23",
+     "supports": [
+      "sapling_balance"
+     ]
+    },
+    {
+     "label": "pczt_prove adds Sapling key only if supplied",
+     "url": "https://github.com/red-dev-inc/WebZjs/blob/317d790f4a3af9da08f191c17e7c1b4269417ab4/crates/webzjs-wallet/src/wallet.rs#L691-L734",
+     "checked": "2026-12-23",
+     "supports": [
+      "move_out"
+     ]
+    },
+    {
+     "label": "Web wallet calls pczt_prove without key",
+     "url": "https://github.com/red-dev-inc/WebZjs/blob/317d790f4a3af9da08f191c17e7c1b4269417ab4/packages/web-wallet/src/hooks/usePCZT.ts#L61-L64",
+     "checked": "2026-12-23",
+     "supports": [
+      "move_out"
+     ]
+    },
+    {
+     "label": "Default spend policy, Orchard change",
+     "url": "https://github.com/red-dev-inc/WebZjs/blob/317d790f4a3af9da08f191c17e7c1b4269417ab4/crates/webzjs-wallet/src/wallet.rs#L307-L356",
+     "checked": "2026-12-23",
+     "supports": [
+      "move_out"
+     ]
+    },
+    {
+     "label": "Patch to librustzcash 0a2c6d1",
+     "url": "https://github.com/red-dev-inc/WebZjs/blob/317d790f4a3af9da08f191c17e7c1b4269417ab4/Cargo.toml#L87-L108",
+     "checked": "2026-12-23",
+     "supports": [
+      "nu8_ready"
+     ]
+    },
+    {
+     "label": "librustzcash 0a2c6d1 mainnet heights (no NU8)",
+     "url": "https://github.com/zcash/librustzcash/blob/0a2c6d1ae6274e6af2291e312f7b7459516882f2/components/zcash_protocol/src/consensus.rs#L490-L506",
+     "checked": "2026-12-23",
+     "supports": [
+      "nu8_ready"
+     ]
+    },
+    {
+     "label": "Network::activation_height delegates to MainNetwork",
+     "url": "https://github.com/red-dev-inc/WebZjs/blob/317d790f4a3af9da08f191c17e7c1b4269417ab4/crates/webzjs-common/src/network.rs#L31-L49",
+     "checked": "2026-12-23",
+     "supports": [
+      "nu8_ready"
+     ]
+    },
+    {
+     "label": "Deploy branch same pin",
+     "url": "https://github.com/red-dev-inc/WebZjs/blob/621b57d3f4fbdb4b9ac03989fc6ea6c9aea03e9c/Cargo.toml#L98",
+     "checked": "2026-12-23",
+     "supports": [
+      "nu8_ready"
+     ]
+    },
+    {
+     "label": "create_account / create_account_ufvk / create_account_view_ufvk",
+     "url": "https://github.com/red-dev-inc/WebZjs/blob/317d790f4a3af9da08f191c17e7c1b4269417ab4/crates/webzjs-wallet/src/bindgen/wallet.rs#L175-L260",
+     "checked": "2026-12-23",
+     "supports": [
+      "raw_sapling_key_import"
+     ]
+    },
+    {
+     "label": "Web wallet create_account_ufvk",
+     "url": "https://github.com/red-dev-inc/WebZjs/blob/317d790f4a3af9da08f191c17e7c1b4269417ab4/packages/web-wallet/src/hooks/useWebzjsActions.ts#L281",
+     "checked": "2026-12-23",
+     "supports": [
+      "raw_sapling_key_import"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "brave-wallet",
+   "name": "Brave Wallet",
+   "kind": "Wallet",
+   "latest": "brave-core, Dec 2026",
+   "maintained": "yes",
+   "sapling_balance": "no",
+   "move_out": "no",
+   "nu8_ready": "unknown",
+   "raw_sapling_key_import": "no",
+   "migration_flow": null,
+   "import": [
+    "Brave wallet seed"
+   ],
+   "notes": "Orchard and Ironwood only: it derives no Sapling keys, so Sapling funds on a Brave seed need another wallet.",
+   "evidence": [
+    {
+     "label": "Zcash feature flags",
+     "url": "https://github.com/brave/brave-core/blob/b00ce9843fe1fa57f70e6f37530ece77d9f05553/components/brave_wallet/common/features.cc#L29-L69",
+     "checked": "2026-12-23",
+     "supports": [
+      "maintained"
+     ]
+    },
+    {
+     "label": "Orchard-only ZIP-32 root",
+     "url": "https://github.com/brave/brave-core/blob/b00ce9843fe1fa57f70e6f37530ece77d9f05553/components/brave_wallet/browser/zcash/zcash_keyring.cc#L40-L51",
+     "checked": "2026-12-23",
+     "supports": [
+      "sapling_balance"
+     ]
+    },
+    {
+     "label": "v5 serializer: Sapling (empty)",
+     "url": "https://github.com/brave/brave-core/blob/b00ce9843fe1fa57f70e6f37530ece77d9f05553/components/brave_wallet/browser/zcash/v5_zcash_serializer.cc#L115-L117",
+     "checked": "2026-12-23",
+     "supports": [
+      "move_out"
+     ]
+    },
+    {
+     "label": "v6 serializer: Sapling (empty)",
+     "url": "https://github.com/brave/brave-core/blob/b00ce9843fe1fa57f70e6f37530ece77d9f05553/components/brave_wallet/browser/zcash/v6_zcash_serializer.cc#L148-L150",
+     "checked": "2026-12-23",
+     "supports": [
+      "move_out"
+     ]
+    },
+    {
+     "label": "Rust deps: orchard, no sapling-crypto",
+     "url": "https://github.com/brave/brave-core/blob/b00ce9843fe1fa57f70e6f37530ece77d9f05553/components/brave_wallet/browser/zcash/rust/Cargo.toml#L7-L15",
+     "checked": "2026-12-23",
+     "supports": [
+      "move_out"
+     ]
+    },
+    {
+     "label": "Branch id from lightwalletd",
+     "url": "https://github.com/brave/brave-core/blob/b00ce9843fe1fa57f70e6f37530ece77d9f05553/components/brave_wallet/browser/zcash/zcash_complete_transaction_task_v6.cc#L143-L152",
+     "checked": "2026-12-23",
+     "supports": []
+    },
+    {
+     "label": "v6 serializer version constants",
+     "url": "https://github.com/brave/brave-core/blob/b00ce9843fe1fa57f70e6f37530ece77d9f05553/components/brave_wallet/browser/zcash/v6_zcash_serializer.cc#L24-L46",
+     "checked": "2026-12-23",
+     "supports": []
+    },
+    {
+     "label": "Private-key import ETH/SOL only",
+     "url": "https://github.com/brave/brave-core/blob/b00ce9843fe1fa57f70e6f37530ece77d9f05553/components/brave_wallet/browser/keyring_service.cc#L2424-L2435",
+     "checked": "2026-12-23",
+     "supports": [
+      "raw_sapling_key_import"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "zucchini",
+   "name": "Zucchini",
+   "kind": "Wallet (hackathon project)",
+   "latest": "No releases; last commit 5 Dec 2025",
+   "maintained": "no",
+   "sapling_balance": "partial",
+   "move_out": "unknown",
+   "nu8_ready": "unknown",
+   "raw_sapling_key_import": "no",
+   "migration_flow": null,
+   "import": [
+    "12 or 24-word seed"
+   ],
+   "notes": "No commits since the hackathon, and the built library isn't in the repository. Its birthday is fixed at block 3,150,000, also for imported seeds, so older Sapling notes are never scanned.",
+   "evidence": [
+    {
+     "label": "Last commit 2110c81 (2025-12-05)",
+     "url": "https://github.com/zucchini-wallet/z-interface/tree/2110c817a376ae8c787576f704e0076079d0443f",
+     "checked": "2026-12-23",
+     "supports": [
+      "maintained"
+     ]
+    },
+    {
+     "label": "Balance sums sapling+orchard+transparent",
+     "url": "https://github.com/zucchini-wallet/z-interface/blob/2110c817a376ae8c787576f704e0076079d0443f/packages/zcash/src/worker.ts#L174-L184",
+     "checked": "2026-12-23",
+     "supports": [
+      "sapling_balance"
+     ]
+    },
+    {
+     "label": "SEND via propose_transfer + create_proposed_transactions",
+     "url": "https://github.com/zucchini-wallet/z-interface/blob/2110c817a376ae8c787576f704e0076079d0443f/packages/zcash/src/worker.ts#L206-L221",
+     "checked": "2026-12-23",
+     "supports": []
+    },
+    {
+     "label": "Birthday 3,150,000 hard-coded",
+     "url": "https://github.com/zucchini-wallet/z-interface/blob/2110c817a376ae8c787576f704e0076079d0443f/packages/zcash/src/worker.ts#L70",
+     "checked": "2026-12-23",
+     "supports": []
+    },
+    {
+     "label": "Root consensus copy: mainnet up to Nu6",
+     "url": "https://github.com/zucchini-wallet/z-interface/blob/2110c817a376ae8c787576f704e0076079d0443f/consensus_remote.rs#L401-L407",
+     "checked": "2026-12-23",
+     "supports": []
+    },
+    {
+     "label": "webzjs-wallet linked from absent src/pkg",
+     "url": "https://github.com/zucchini-wallet/z-interface/blob/2110c817a376ae8c787576f704e0076079d0443f/pnpm-lock.yaml#L117-L121",
+     "checked": "2026-12-23",
+     "supports": []
+    },
+    {
+     "label": "Import = recovery phrase",
+     "url": "https://github.com/zucchini-wallet/z-interface/blob/2110c817a376ae8c787576f704e0076079d0443f/apps/extension/components/ImportWalletScreen.tsx#L20-L26",
+     "checked": "2026-12-23",
+     "supports": [
+      "raw_sapling_key_import"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "konclave",
+   "name": "Konclave",
+   "kind": "Multisig (FROST)",
+   "latest": "0.27.2, 16 Dec 2026",
+   "maintained": "yes",
+   "sapling_balance": "no",
+   "move_out": "no",
+   "nu8_ready": "yes",
+   "raw_sapling_key_import": "no",
+   "migration_flow": null,
+   "import": [
+    "FROST share backup"
+   ],
+   "notes": "Vaults are Orchard and Ironwood only, with no Sapling spend authority. Its README says FROST vaults are not covered by recovery and their funds will likely be frozen.",
+   "evidence": [
+    {
+     "label": "CHANGELOG 0.27.2 / 0.27.1",
+     "url": "https://github.com/deegalabs/konclave/blob/51cc4f43a8c895d2a561f01e260f6cad6c7275ea/CHANGELOG.md#L59-L98",
+     "checked": "2026-12-23",
+     "supports": [
+      "maintained"
+     ]
+    },
+    {
+     "label": "README: FROST shielded spend authority, Ironwood",
+     "url": "https://github.com/deegalabs/konclave/blob/51cc4f43a8c895d2a561f01e260f6cad6c7275ea/README.md#L72-L78",
+     "checked": "2026-12-23",
+     "supports": [
+      "sapling_balance",
+      "move_out",
+      "raw_sapling_key_import"
+     ]
+    },
+    {
+     "label": "README: redpallas (Orchard) FROST in konclave-wasm",
+     "url": "https://github.com/deegalabs/konclave/blob/51cc4f43a8c895d2a561f01e260f6cad6c7275ea/README.md#L180",
+     "checked": "2026-12-23",
+     "supports": [
+      "sapling_balance"
+     ]
+    },
+    {
+     "label": "signed_pools refuses a Sapling part",
+     "url": "https://github.com/deegalabs/konclave/blob/51cc4f43a8c895d2a561f01e260f6cad6c7275ea/konclave-wasm/src/lib.rs#L4240-L4265",
+     "checked": "2026-12-23",
+     "supports": [
+      "move_out"
+     ]
+    },
+    {
+     "label": "check applied to every PCZT",
+     "url": "https://github.com/deegalabs/konclave/blob/51cc4f43a8c895d2a561f01e260f6cad6c7275ea/konclave-wasm/src/lib.rs#L4318-L4327",
+     "checked": "2026-12-23",
+     "supports": [
+      "move_out"
+     ]
+    },
+    {
+     "label": "CHANGELOG v0.27.2 NU8 crates + known limit",
+     "url": "https://github.com/deegalabs/konclave/blob/51cc4f43a8c895d2a561f01e260f6cad6c7275ea/CHANGELOG.md#L59-L83",
+     "checked": "2026-12-23",
+     "supports": [
+      "nu8_ready"
+     ]
+    },
+    {
+     "label": "Cargo.toml: crates from librustzcash PR 3676 rev",
+     "url": "https://github.com/deegalabs/konclave/blob/51cc4f43a8c895d2a561f01e260f6cad6c7275ea/Cargo.toml#L17-L57",
+     "checked": "2026-12-23",
+     "supports": [
+      "nu8_ready"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "keystone",
+   "name": "Keystone",
+   "kind": "Hardware wallet",
+   "latest": "4.0.6, 22 Dec 2026",
+   "maintained": "yes",
+   "sapling_balance": "no",
+   "move_out": "no",
+   "nu8_ready": "yes",
+   "raw_sapling_key_import": "no",
+   "migration_flow": null,
+   "import": [
+    "Seed on device",
+    "Shamir (33 words)"
+   ],
+   "notes": "Signs transparent, Orchard and Ironwood only; it never authorizes a Sapling spend and its exported viewing key has no Sapling part. Sapling funds on a Keystone seed can only leave through a software wallet holding the seed, which takes the keys off the device.",
+   "evidence": [
+    {
+     "label": "CHANGELOG 4.0.6",
+     "url": "https://github.com/KeystoneHQ/keystone3-firmware/blob/c4105980e7b216e3cfbe1eebddae3a3ea86ece63/CHANGELOG.md#L1-L24",
+     "checked": "2026-12-23",
+     "supports": [
+      "maintained",
+      "nu8_ready"
+     ]
+    },
+    {
+     "label": "UFVK = USK::from_seed().to_unified_full_viewing_key()",
+     "url": "https://github.com/KeystoneHQ/keystone3-firmware/blob/c4105980e7b216e3cfbe1eebddae3a3ea86ece63/rust/keystore/src/algorithms/zcash/mod.rs#L40-L44",
+     "checked": "2026-12-23",
+     "supports": [
+      "sapling_balance"
+     ]
+    },
+    {
+     "label": "zcash_keys without sapling feature",
+     "url": "https://github.com/KeystoneHQ/keystone3-firmware/blob/c4105980e7b216e3cfbe1eebddae3a3ea86ece63/rust/zcash_vendor/Cargo.toml#L58",
+     "checked": "2026-12-23",
+     "supports": [
+      "sapling_balance"
+     ]
+    },
+    {
+     "label": "features: orchard + transparent-inputs only",
+     "url": "https://github.com/KeystoneHQ/keystone3-firmware/blob/c4105980e7b216e3cfbe1eebddae3a3ea86ece63/rust/zcash_vendor/Cargo.toml#L77-L87",
+     "checked": "2026-12-23",
+     "supports": [
+      "sapling_balance",
+      "raw_sapling_key_import"
+     ]
+    },
+    {
+     "label": "UR spec: Transparent, Orchard, Ironwood",
+     "url": "https://github.com/KeystoneHQ/keystone3-firmware/blob/c4105980e7b216e3cfbe1eebddae3a3ea86ece63/docs/protocols/ur_registrys/zcash.md#L26",
+     "checked": "2026-12-23",
+     "supports": [
+      "sapling_balance"
+     ]
+    },
+    {
+     "label": "v6 Sapling spend rejected; never produces Sapling spend auths",
+     "url": "https://github.com/KeystoneHQ/keystone3-firmware/blob/c4105980e7b216e3cfbe1eebddae3a3ea86ece63/rust/apps/zcash/src/pczt/mod.rs#L70-L83",
+     "checked": "2026-12-23",
+     "supports": [
+      "move_out"
+     ]
+    },
+    {
+     "label": "only Orchard SpendAuthorizingKey derived",
+     "url": "https://github.com/KeystoneHQ/keystone3-firmware/blob/c4105980e7b216e3cfbe1eebddae3a3ea86ece63/rust/apps/zcash/src/pczt/sign.rs#L234-L245",
+     "checked": "2026-12-23",
+     "supports": [
+      "move_out"
+     ]
+    },
+    {
+     "label": "batch rejects Sapling",
+     "url": "https://github.com/KeystoneHQ/keystone3-firmware/blob/c4105980e7b216e3cfbe1eebddae3a3ea86ece63/rust/apps/zcash/src/lib.rs#L1039-L1045",
+     "checked": "2026-12-23",
+     "supports": [
+      "move_out"
+     ]
+    },
+    {
+     "label": "UI warning",
+     "url": "https://github.com/KeystoneHQ/keystone3-firmware/blob/c4105980e7b216e3cfbe1eebddae3a3ea86ece63/src/ui/gui_chain/multi/gui_zcash.c#L108-L110",
+     "checked": "2026-12-23",
+     "supports": [
+      "move_out"
+     ]
+    },
+    {
+     "label": "[patch.crates-io] valargroup librustzcash with NU8",
+     "url": "https://github.com/KeystoneHQ/keystone3-firmware/blob/c4105980e7b216e3cfbe1eebddae3a3ea86ece63/rust/Cargo.toml#L129-L139",
+     "checked": "2026-12-23",
+     "supports": [
+      "nu8_ready"
+     ]
+    },
+    {
+     "label": "supported tx format from branch id",
+     "url": "https://github.com/KeystoneHQ/keystone3-firmware/blob/c4105980e7b216e3cfbe1eebddae3a3ea86ece63/rust/apps/zcash/src/pczt/mod.rs#L159-L177",
+     "checked": "2026-12-23",
+     "supports": [
+      "nu8_ready"
+     ]
+    },
+    {
+     "label": "ZIP 219 from NU8",
+     "url": "https://github.com/KeystoneHQ/keystone3-firmware/blob/c4105980e7b216e3cfbe1eebddae3a3ea86ece63/rust/apps/zcash/src/pczt/mod.rs#L201-L225",
+     "checked": "2026-12-23",
+     "supports": [
+      "nu8_ready"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ledger-zondax",
+   "name": "Ledger (Zondax shielded app)",
+   "kind": "Hardware wallet app (retired)",
+   "latest": "4.3.1, Feb 2025",
+   "maintained": "no",
+   "sapling_balance": "partial",
+   "move_out": "no",
+   "nu8_ready": "no",
+   "raw_sapling_key_import": "no",
+   "migration_flow": null,
+   "import": [
+    "Seed on device"
+   ],
+   "notes": "The only Ledger app that ever signed Sapling spends. It hard-codes an old branch ID, so it signs transactions the network no longer accepts; companion wallets show its Sapling balance view-only. Zkool's 'Zondax Ledger Seed (Sapling)' restore moves the keys into a hot wallet.",
+   "evidence": [
+    {
+     "label": "README WIP / do not use in production",
+     "url": "https://github.com/Zondax/ledger-zcash/blob/d8c549c55a2f9c8e13ae50eca3212301034c142d/README.md#L14-L31",
+     "checked": "2026-12-23",
+     "supports": [
+      "maintained"
+     ]
+    },
+    {
+     "label": "APDU handlers GET_IVK/GET_OVK/GET_FVK",
+     "url": "https://github.com/Zondax/ledger-zcash/blob/d8c549c55a2f9c8e13ae50eca3212301034c142d/app/src/apdu_handler.c#L70-L93",
+     "checked": "2026-12-23",
+     "supports": [
+      "sapling_balance"
+     ]
+    },
+    {
+     "label": "Zkool: hw=1 accounts converted to view-only",
+     "url": "https://github.com/hhanh00/zkool2/blob/f90193b58fdf5e4b8f0e3dd4be2f931fa865fddf/rust/src/db.rs#L698-L701",
+     "checked": "2026-12-23",
+     "supports": [
+      "sapling_balance"
+     ]
+    },
+    {
+     "label": "Zkool ledger README",
+     "url": "https://github.com/hhanh00/zkool2/blob/f90193b58fdf5e4b8f0e3dd4be2f931fa865fddf/rust/src/ledger/README.md#L39-L43",
+     "checked": "2026-12-23",
+     "supports": [
+      "sapling_balance",
+      "nu8_ready"
+     ]
+    },
+    {
+     "label": "hard-coded NU6 branch",
+     "url": "https://github.com/Zondax/ledger-zcash/blob/d8c549c55a2f9c8e13ae50eca3212301034c142d/app/src/refactor/sighash.c#L37-L39",
+     "checked": "2026-12-23",
+     "supports": [
+      "move_out",
+      "nu8_ready"
+     ]
+    },
+    {
+     "label": "Zkool: restore Zondax seed as software account",
+     "url": "https://github.com/hhanh00/zkool2/blob/f90193b58fdf5e4b8f0e3dd4be2f931fa865fddf/rust/src/account.rs#L84-L118",
+     "checked": "2026-12-23",
+     "supports": [
+      "move_out"
+     ]
+    },
+    {
+     "label": "Zkool Ledger recipe",
+     "url": "https://hhanh00.github.io/zkool2/recipe/ledger",
+     "checked": "2026-12-23",
+     "supports": [
+      "move_out"
+     ]
+    },
+    {
+     "label": "v4 sighash uses NU6",
+     "url": "https://github.com/Zondax/ledger-zcash/blob/d8c549c55a2f9c8e13ae50eca3212301034c142d/app/src/refactor/sighash.c#L150-L152",
+     "checked": "2026-12-23",
+     "supports": [
+      "nu8_ready"
+     ]
+    },
+    {
+     "label": "v5 sighash uses NU6",
+     "url": "https://github.com/Zondax/ledger-zcash/blob/d8c549c55a2f9c8e13ae50eca3212301034c142d/app/src/refactor/sighash.c#L168-L170",
+     "checked": "2026-12-23",
+     "supports": [
+      "nu8_ready"
+     ]
+    },
+    {
+     "label": "v4 script sighash uses NU6",
+     "url": "https://github.com/Zondax/ledger-zcash/blob/d8c549c55a2f9c8e13ae50eca3212301034c142d/app/src/refactor/sighash.c#L218-L219",
+     "checked": "2026-12-23",
+     "supports": [
+      "nu8_ready"
+     ]
+    },
+    {
+     "label": "APDU handler list",
+     "url": "https://github.com/Zondax/ledger-zcash/blob/d8c549c55a2f9c8e13ae50eca3212301034c142d/app/src/apdu_handler.c#L59-L150",
+     "checked": "2026-12-23",
+     "supports": [
+      "raw_sapling_key_import"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ledger-official",
+   "name": "Ledger (Zcash app)",
+   "kind": "Hardware wallet app",
+   "latest": "3.12.0, Dec 2026",
+   "maintained": "yes",
+   "sapling_balance": "no",
+   "move_out": "no",
+   "nu8_ready": "yes",
+   "raw_sapling_key_import": "no",
+   "migration_flow": null,
+   "import": [
+    "Seed on device"
+   ],
+   "notes": "Signs transparent, Orchard and Ironwood; it never signs a Sapling spend.",
+   "evidence": [
+    {
+     "label": "CHANGELOG 3.12.0",
+     "url": "https://github.com/LedgerHQ/app-zcash/blob/3cabb65494fa76b496f0886828a092c7883c1737/CHANGELOG.md#L3-L8",
+     "checked": "2026-12-23",
+     "supports": [
+      "maintained",
+      "nu8_ready"
+     ]
+    },
+    {
+     "label": "get_vk: Orchard FVK / UFVK from Orchard + transparent",
+     "url": "https://github.com/LedgerHQ/app-zcash/blob/3cabb65494fa76b496f0886828a092c7883c1737/src/handlers/get_vk.rs#L1-L45",
+     "checked": "2026-12-23",
+     "supports": [
+      "sapling_balance"
+     ]
+    },
+    {
+     "label": "APDU GET_VK docs",
+     "url": "https://github.com/LedgerHQ/app-zcash/blob/3cabb65494fa76b496f0886828a092c7883c1737/docs/APDU.md#L203-L220",
+     "checked": "2026-12-23",
+     "supports": [
+      "sapling_balance"
+     ]
+    },
+    {
+     "label": "PCZT_HEADER",
+     "url": "https://github.com/LedgerHQ/app-zcash/blob/3cabb65494fa76b496f0886828a092c7883c1737/docs/PCZT_APDU.md#L118",
+     "checked": "2026-12-23",
+     "supports": [
+      "move_out"
+     ]
+    },
+    {
+     "label": "PCZT_ORCHARD_ACTION",
+     "url": "https://github.com/LedgerHQ/app-zcash/blob/3cabb65494fa76b496f0886828a092c7883c1737/docs/PCZT_APDU.md#L204",
+     "checked": "2026-12-23",
+     "supports": [
+      "move_out"
+     ]
+    },
+    {
+     "label": "PCZT_IRONWOOD_ACTION",
+     "url": "https://github.com/LedgerHQ/app-zcash/blob/3cabb65494fa76b496f0886828a092c7883c1737/docs/PCZT_APDU.md#L454",
+     "checked": "2026-12-23",
+     "supports": [
+      "move_out"
+     ]
+    },
+    {
+     "label": "empty Sapling digest",
+     "url": "https://github.com/LedgerHQ/app-zcash/blob/3cabb65494fa76b496f0886828a092c7883c1737/src/parser/compute.rs#L355",
+     "checked": "2026-12-23",
+     "supports": [
+      "move_out"
+     ]
+    },
+    {
+     "label": "crypto modules: redpallas, no jubjub",
+     "url": "https://github.com/LedgerHQ/app-zcash/blob/3cabb65494fa76b496f0886828a092c7883c1737/ledger_zcash_crypto/src/lib.rs#L9-L20",
+     "checked": "2026-12-23",
+     "supports": [
+      "move_out"
+     ]
+    },
+    {
+     "label": "legacy flow is transparent signing",
+     "url": "https://github.com/LedgerHQ/app-zcash/blob/3cabb65494fa76b496f0886828a092c7883c1737/docs/APDU.md#L87-L110",
+     "checked": "2026-12-23",
+     "supports": [
+      "move_out"
+     ]
+    },
+    {
+     "label": "Cargo patch: librustzcash with NU8",
+     "url": "https://github.com/LedgerHQ/app-zcash/blob/3cabb65494fa76b496f0886828a092c7883c1737/Cargo.toml#L51-L57",
+     "checked": "2026-12-23",
+     "supports": [
+      "nu8_ready"
+     ]
+    },
+    {
+     "label": "PCZT header: branch ids through NU8",
+     "url": "https://github.com/LedgerHQ/app-zcash/blob/3cabb65494fa76b496f0886828a092c7883c1737/docs/PCZT_APDU.md#L133-L135",
+     "checked": "2026-12-23",
+     "supports": [
+      "nu8_ready"
+     ]
+    },
+    {
+     "label": "legacy flow: branch ids through NU8",
+     "url": "https://github.com/LedgerHQ/app-zcash/blob/3cabb65494fa76b496f0886828a092c7883c1737/docs/APDU.md#L106-L115",
+     "checked": "2026-12-23",
+     "supports": [
+      "nu8_ready"
+     ]
+    },
+    {
+     "label": "get_vk: only Orchard and transparent paths",
+     "url": "https://github.com/LedgerHQ/app-zcash/blob/3cabb65494fa76b496f0886828a092c7883c1737/src/handlers/get_vk.rs#L36-L50",
+     "checked": "2026-12-23",
+     "supports": [
+      "raw_sapling_key_import"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "trezor",
+   "name": "Trezor",
+   "kind": "Hardware wallet",
+   "latest": "Firmware 2.13.2, Suite 26.12.1",
+   "maintained": "yes",
+   "sapling_balance": "no",
+   "move_out": "no",
+   "nu8_ready": "yes",
+   "raw_sapling_key_import": "no",
+   "migration_flow": null,
+   "import": [
+    "Seed on device"
+   ],
+   "notes": "Transparent only: no Sapling or Orchard. Builds NU8 transactions with the branch ID the host supplies.",
+   "evidence": [
+    {
+     "label": "core/v2.13.2 signer",
+     "url": "https://github.com/trezor/trezor-firmware/blob/ac0b9396ef4f54b5d546758159ab7bb6aeb2529b/core/src/apps/zcash/signer.py#L1-L40",
+     "checked": "2026-12-23",
+     "supports": [
+      "maintained"
+     ]
+    },
+    {
+     "label": "empty shielded bundles",
+     "url": "https://github.com/trezor/trezor-firmware/blob/ac0b9396ef4f54b5d546758159ab7bb6aeb2529b/core/src/apps/zcash/signer.py#L116-L123",
+     "checked": "2026-12-23",
+     "supports": [
+      "sapling_balance",
+      "move_out"
+     ]
+    },
+    {
+     "label": "v5 required",
+     "url": "https://github.com/trezor/trezor-firmware/blob/ac0b9396ef4f54b5d546758159ab7bb6aeb2529b/core/src/apps/zcash/signer.py#L36-L38",
+     "checked": "2026-12-23",
+     "supports": [
+      "move_out"
+     ]
+    },
+    {
+     "label": "firmware: branch_id from host in header",
+     "url": "https://github.com/trezor/trezor-firmware/blob/ac0b9396ef4f54b5d546758159ab7bb6aeb2529b/core/src/apps/zcash/signer.py#L97-L114",
+     "checked": "2026-12-23",
+     "supports": [
+      "nu8_ready"
+     ]
+    },
+    {
+     "label": "firmware: sighash personalization from tx.branch_id",
+     "url": "https://github.com/trezor/trezor-firmware/blob/ac0b9396ef4f54b5d546758159ab7bb6aeb2529b/core/src/apps/zcash/hasher.py#L57-L61",
+     "checked": "2026-12-23",
+     "supports": [
+      "nu8_ready"
+     ]
+    },
+    {
+     "label": "firmware: branch id only required to be set",
+     "url": "https://github.com/trezor/trezor-firmware/blob/ac0b9396ef4f54b5d546758159ab7bb6aeb2529b/core/src/apps/bitcoin/sign_tx/helpers.py#L165-L169",
+     "checked": "2026-12-23",
+     "supports": [
+      "nu8_ready"
+     ]
+    },
+    {
+     "label": "Suite v26.12.1: branchId = backend consensusBranchId for zec",
+     "url": "https://github.com/trezor/trezor-suite/blob/f309baee9b6ff541da107008b4d48c7ef8b67a84/suite-common/wallet-core/src/send/sendFormBitcoinThunks.ts#L395-L397",
+     "checked": "2026-12-23",
+     "supports": [
+      "nu8_ready"
+     ]
+    },
+    {
+     "label": "connect fallback NU7 only when no branchId",
+     "url": "https://github.com/trezor/trezor-suite/blob/f309baee9b6ff541da107008b4d48c7ef8b67a84/packages/connect-core/src/api/bitcoin/applyZcashSignTxDefaultsIfZcash.ts#L7-L15",
+     "checked": "2026-12-23",
+     "supports": [
+      "nu8_ready"
+     ]
+    },
+    {
+     "label": "signer",
+     "url": "https://github.com/trezor/trezor-firmware/blob/ac0b9396ef4f54b5d546758159ab7bb6aeb2529b/core/src/apps/zcash/signer.py#L26-L40",
+     "checked": "2026-12-23",
+     "supports": [
+      "raw_sapling_key_import"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "keepkey",
+   "name": "KeepKey",
+   "kind": "Hardware wallet",
+   "latest": "7.16.0, 15 Oct 2026",
+   "maintained": "yes",
+   "sapling_balance": "no",
+   "move_out": "no",
+   "nu8_ready": "partial",
+   "raw_sapling_key_import": "no",
+   "migration_flow": null,
+   "import": [
+    "Seed on device"
+   ],
+   "notes": "Signs transparent, Orchard and Ironwood but refuses Sapling spends. Its Ironwood signing checks for the NU6.3 branch ID, so only its transparent and Orchard-only signing works under NU8 as coded.",
+   "evidence": [
+    {
+     "label": "fsm_msg_zcash.h at v7.16.0",
+     "url": "https://github.com/keepkey/keepkey-firmware/blob/4f94a63b6632be48379c95465b3a9f4ae6e561bb/lib/firmware/fsm_msg_zcash.h#L1015-L1057",
+     "checked": "2026-12-23",
+     "supports": [
+      "maintained"
+     ]
+    },
+    {
+     "label": "GetOrchardFVK",
+     "url": "https://github.com/keepkey/keepkey-firmware/blob/4f94a63b6632be48379c95465b3a9f4ae6e561bb/lib/firmware/fsm_msg_zcash.h#L1374-L1395",
+     "checked": "2026-12-23",
+     "supports": [
+      "sapling_balance"
+     ]
+    },
+    {
+     "label": "Sapling digest refused",
+     "url": "https://github.com/keepkey/keepkey-firmware/blob/4f94a63b6632be48379c95465b3a9f4ae6e561bb/lib/firmware/zcash.c#L1347-L1356",
+     "checked": "2026-12-23",
+     "supports": [
+      "move_out",
+      "raw_sapling_key_import"
+     ]
+    },
+    {
+     "label": "'Sapling not supported'",
+     "url": "https://github.com/keepkey/keepkey-firmware/blob/4f94a63b6632be48379c95465b3a9f4ae6e561bb/lib/firmware/fsm_msg_zcash.h#L1125-L1126",
+     "checked": "2026-12-23",
+     "supports": [
+      "move_out"
+     ]
+    },
+    {
+     "label": "branch_id from host",
+     "url": "https://github.com/keepkey/keepkey-firmware/blob/4f94a63b6632be48379c95465b3a9f4ae6e561bb/lib/firmware/fsm_msg_zcash.h#L1015",
+     "checked": "2026-12-23",
+     "supports": [
+      "nu8_ready"
+     ]
+    },
+    {
+     "label": "v5/v6 version check only",
+     "url": "https://github.com/keepkey/keepkey-firmware/blob/4f94a63b6632be48379c95465b3a9f4ae6e561bb/lib/firmware/zcash.c#L999-L1002",
+     "checked": "2026-12-23",
+     "supports": [
+      "nu8_ready"
+     ]
+    },
+    {
+     "label": "Ironwood requires 0x37A5165B",
+     "url": "https://github.com/keepkey/keepkey-firmware/blob/4f94a63b6632be48379c95465b3a9f4ae6e561bb/lib/firmware/fsm_msg_zcash.h#L1035-L1043",
+     "checked": "2026-12-23",
+     "supports": [
+      "nu8_ready"
+     ]
+    },
+    {
+     "label": "pool crossing requires 0x37A5165B",
+     "url": "https://github.com/keepkey/keepkey-firmware/blob/4f94a63b6632be48379c95465b3a9f4ae6e561bb/lib/firmware/fsm_msg_zcash.h#L1045-L1057",
+     "checked": "2026-12-23",
+     "supports": [
+      "nu8_ready"
+     ]
+    },
+    {
+     "label": "transparent-only path",
+     "url": "https://github.com/keepkey/keepkey-firmware/blob/4f94a63b6632be48379c95465b3a9f4ae6e561bb/lib/firmware/fsm_msg_zcash.h#L970-L980",
+     "checked": "2026-12-23",
+     "supports": [
+      "nu8_ready"
+     ]
+    }
+   ]
+  }
+ ]
 }
