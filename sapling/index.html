@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Get your ZEC out of Sapling · Cryppit</title>
+<meta name="description" content="Which Zcash wallets can show and move Sapling funds out, read from their public source. Keyless and read-only.">
+<link rel="icon" href="../icons/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="../icons/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#04061a">
+<link rel="stylesheet" href="../style.css?v=20261223">
+</head>
+<body data-page="home">
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="../" aria-label="Cryppit Zcash readiness"><img src="../icons/favicon.svg" alt="" width="28" height="28"><span>Crypp<b>it</b></span></a>
+    <span class="crumb">Zcash readiness · Sapling exit</span>
+    <span class="checked" id="top-checked"></span>
+  </div>
+  <nav class="tabs" aria-label="Sections"><div class="wrap"><a href="#dates">Dates</a><a href="#todo">What to do</a><a href="#board">Wallets</a><a href="../">All boards</a></div></nav>
+</header>
+<main class="wrap">
+  <section class="hero">
+    <h1>Get your ZEC out of Sapling</h1>
+    <p class="lede">A proposal on the Zcash forum (22 December 2026) would pause every Sapling transaction from 12 January 2027 until a post-quantum recovery circuit is live. Coinholder and ZCAP polls on it run until 5 January. Whatever they decide, Sapling has taken no new deposits since NU8, and moving your funds out is an ordinary send. This page shows which wallets can do it, read from their public source.</p>
+    <div class="stamps"><span class="stamp">Source-checked, not real sends</span><span class="stamp">Keyless · read-only</span><span class="stamp">The pause is a proposal</span></div>
+  </section>
+
+  <section class="panel strip" aria-label="Board status">
+    <div class="strip-head"><span class="live"><i aria-hidden="true"></i><span id="live-text">Loading the wallet list…</span></span></div>
+  </section>
+
+  <h2 id="dates">Dates that matter</h2>
+  <ol class="cards">
+    <li class="panel card"><h3><span class="cell c-passed" aria-hidden="true">✓</span>17 December 2026, block 3,685,000<span class="tag">Passed</span></h3><p>NU8 activated. Sapling takes no new deposits: value can leave it, not enter it.</p><p class="links"><a href="https://zips.z.cash/zip-0219" rel="noopener">ZIP 219</a></p></li>
+    <li class="panel card"><h3><span class="cell c-upcoming" aria-hidden="true">!</span>23 December to 5 January<span class="tag">Polling</span></h3><p>Coinholder and ZCAP polls on whether to pause Sapling on 12 January.</p><p class="links"><a href="https://forum.zcashcommunity.com/t/60414" rel="noopener">The proposal</a></p></li>
+    <li class="panel card"><h3><span class="cell c-proposed" aria-hidden="true">?</span>12 January 2027<span class="tag">Proposed</span></h3><p>The proposed pause: no Sapling spends and no Sapling outputs. No block height has been published yet.</p><p class="links"><a href="https://forum.zcashcommunity.com/t/60414" rel="noopener">The proposal</a></p></li>
+    <li class="panel card"><h3><span class="cell c-proposed" aria-hidden="true">?</span>January 2027<span class="tag">Targeted</span></h3><p>NU9, with quantum recovery circuits for Sapling, Orchard and Ironwood, according to the proposal.</p></li>
+  </ol>
+
+  <h2 id="todo">What to do</h2>
+  <ul class="facts">
+    <li class="panel"><b>Look for Sapling funds you forgot</b>Old wallets, backups and old zcashd installs. A Sapling address starts with <span class="mono">zs1</span>.</li>
+    <li class="panel"><b>Move them with a wallet marked "Can move out"</b>Send to your own Unified Address with an Orchard receiver (since NU6.3 it lands in Ironwood), or to a post-quantum transparent address. Moving between pools shows the amount moved on chain, as any pool-to-pool transfer does.</li>
+    <li class="panel"><b>Move first if your key isn't from a seed phrase</b>If your key was exported from zcashd (<span class="mono">z_exportkey</span>), or isn't derived from a seed phrase you still hold, the proposal says the planned recovery may not cover it.</li>
+    <li class="panel"><b>If Sapling pauses before you move</b>Your funds don't move, and nobody else can move them. Keep your seed phrase safe: the proposal plans to reopen Sapling with recovery in NU9 or later.</li>
+    <li class="panel"><b>Nobody needs your seed phrase to help you</b>Treat any offer to move or unpause funds for you as a scam.</li>
+  </ul>
+
+  <h2 id="board">Wallets</h2>
+  <p class="sub"><b>Can move out</b> means the wallet's current source can spend Sapling funds and build transactions since NU8. Source-checked means we read the code, release notes or docs, not that we sent funds. A wallet that isn't listed wasn't checked; that is not a no.</p>
+  <div class="controls">
+    <input type="search" id="q" placeholder="Search a wallet" aria-label="Search the wallets" autocomplete="off">
+    <div class="chips" role="group" aria-label="Filter" id="filters"></div>
+  </div>
+  <div class="panel board">
+    <div class="board-head" aria-hidden="true"><span>Wallet</span><span>Sapling</span><span>Details</span><span>What we found</span><span>Evidence</span></div>
+    <div id="rows"><p class="empty">Loading the wallet list…</p></div>
+  </div>
+  <div class="tally legend" id="legend"></div>
+
+  <footer>
+    <p id="checked">Last checked: …</p>
+    <p>What this page reads: its own data file. Every row was read by hand from public source, release notes or docs; each answer links the pinned commit, tag or release it comes from.</p>
+    <p>Not financial advice, and not affiliated with any wallet. First version, December 2026. Run by <a href="https://github.com/cryppit">Cryppit</a>.</p>
+  </footer>
+</main>
+<script src="../sapling.js?v=20261223"></script>
+<script src="../sapling-app.js?v=20261223"></script>
+</body>
+</html>
