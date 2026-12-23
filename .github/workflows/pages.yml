@@ -24,7 +24,7 @@ jobs:
         with:
           node-version: "22"
       - run: node --test sapling.test.js data.test.js
-      - run: mkdir -p _site && cp -r index.html style.css sapling.css sapling.js sapling-app.js icons data sapling _site/ && touch _site/.nojekyll
+      - run: mkdir -p _site && cp -r index.html style.css hub.css hub.js sapling.css sapling.js sapling-app.js icons data sapling _site/ && touch _site/.nojekyll
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site

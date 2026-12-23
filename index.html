@@ -6,37 +6,89 @@
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
 <title>Zcash readiness · Cryppit</title>
-<meta name="description" content="Is your Zcash wallet ready? One page for each network change: the Sapling exit, NU8 and NU7, read from public source. Keyless and read-only.">
+<meta name="description" content="Will your Zcash wallet keep working? Which wallets can move funds out of Sapling, and which work after NU8 and NU7, read from their public source. Keyless and read-only.">
 <link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
 <meta name="theme-color" content="#04061a">
-<link rel="stylesheet" href="style.css?v=20261223">
+<link rel="stylesheet" href="style.css?v=20261223f">
+<link rel="stylesheet" href="hub.css?v=20261223f">
 </head>
-<body data-page="home">
+<body data-page="hub">
 <header class="top">
   <div class="wrap">
     <a class="logo" href="./" aria-label="Cryppit Zcash readiness"><img src="icons/favicon.svg" alt="" width="28" height="28"><span>Crypp<b>it</b></span></a>
     <span class="crumb">Zcash readiness</span>
   </div>
 </header>
-<main class="wrap">
-  <section class="hero">
-    <h1>Is your Zcash wallet ready?</h1>
-    <p class="lede">Zcash changes a few times a year, and each change can stop a wallet from sending or move where your money can go. Each board below answers one of those changes for the wallets, signers and nodes people use, read from their public source.</p>
-    <div class="stamps"><span class="stamp">Source-checked, not real sends</span><span class="stamp">Keyless · read-only</span><span class="stamp">Every answer links its source</span></div>
+<main class="wrap hub">
+  <section class="hub-hero">
+    <div class="hub-intro">
+      <p class="eyebrow">Zcash readiness</p>
+      <h1>Will your Zcash wallet keep working?</h1>
+      <p class="lede">Zcash changes several times a year. A change can stop a wallet from sending, or close the pool your money sits in. We read each wallet's public code and say, in plain words, what still works.</p>
+      <div class="stamps"><span class="stamp">Source-checked, not real sends</span><span class="stamp">Keyless · read-only</span><span class="stamp">Every answer links its source</span></div>
+    </div>
+
+    <article class="sap panel" aria-labelledby="sap-title">
+      <p class="sap-when"><span class="pill warn">Proposed</span> Sapling pause on 12 January 2027</p>
+      <h2 id="sap-title">Get your ZEC out of Sapling</h2>
+      <p class="sap-stat"><b id="sap-yes">…</b><span id="sap-of">wallets can move Sapling funds out today</span></p>
+      <div class="sap-bar" id="sap-bar" role="img" aria-label="Wallets by verdict"></div>
+      <ul class="sap-key" id="sap-key"></ul>
+      <label class="sap-q" for="sap-q">Which wallet do you use?</label>
+      <input type="search" id="sap-q" placeholder="Try Zodl, Zingo, Ledger, Cake…" autocomplete="off">
+      <ul class="sap-results" id="sap-results" aria-live="polite"></ul>
+      <a class="btn" href="sapling/">See every wallet and what to do →</a>
+    </article>
   </section>
 
-  <h2>Boards</h2>
-  <ol class="cards">
-    <li class="panel card"><h3><span class="cell c-upcoming" aria-hidden="true">!</span>Get your ZEC out of Sapling<span class="tag">Now</span></h3><p>A pause of every Sapling transaction is proposed for 12 January 2027. Which wallets can show and move Sapling funds out today.</p><p class="links"><a href="sapling/">Open the Sapling exit board</a></p></li>
-    <li class="panel card"><h3><span class="cell c-fixed" aria-hidden="true">✓</span>NU8<span class="tag">Active since 17 Dec 2026</span></h3><p>Which wallets, signers, libraries and nodes build transactions for NU8, and which handle post-quantum transparent addresses.</p><p class="links"><a href="https://cryppit.github.io/nu8-readiness/">Open the NU8 board</a></p></li>
-    <li class="panel card"><h3><span class="cell c-passed" aria-hidden="true">✓</span>NU7<span class="tag">Active since 6 Nov 2026</span></h3><p>Which wallets and services were ready for NU7.</p><p class="links"><a href="https://cryppit.github.io/nu7-readiness/">Open the NU7 board</a></p></li>
-    <li class="panel card"><h3><span class="cell c-proposed" aria-hidden="true">?</span>NU9<span class="tag">Targeted for January 2027</span></h3><p>Quantum recovery circuits for Sapling, Orchard and Ironwood. A board follows once the upgrade is specified.</p></li>
-  </ol>
+  <section aria-labelledby="tl-title">
+    <h2 id="tl-title">What changed, and what's next</h2>
+    <ol class="tl">
+      <li class="tl-i tl-done">
+        <span class="tl-dot" aria-hidden="true"></span>
+        <p class="tl-date">6 Nov 2026 · block 3,543,405</p>
+        <h3>NU7</h3>
+        <p>New consensus rules. Wallets that missed the update stopped sending.</p>
+        <p class="tl-stat" id="nu7-stat"></p>
+        <a href="https://cryppit.github.io/nu7-readiness/">NU7 board →</a>
+      </li>
+      <li class="tl-i tl-live">
+        <span class="tl-dot" aria-hidden="true"></span>
+        <p class="tl-date">17 Dec 2026 · block 3,685,000</p>
+        <h3>NU8</h3>
+        <p>A new branch ID, post-quantum transparent addresses, and Sapling closed to new deposits.</p>
+        <p class="tl-stat" id="nu8-stat"></p>
+        <a href="https://cryppit.github.io/nu8-readiness/">NU8 board →</a>
+      </li>
+      <li class="tl-i tl-next">
+        <span class="tl-dot" aria-hidden="true"></span>
+        <p class="tl-date">12 Jan 2027 · proposed</p>
+        <h3>Sapling pause</h3>
+        <p>Every Sapling transaction paused until recovery is live. Polls close 5 January.</p>
+        <p class="tl-stat" id="sap-stat"></p>
+        <a href="sapling/">Sapling exit board →</a>
+      </li>
+      <li class="tl-i tl-later">
+        <span class="tl-dot" aria-hidden="true"></span>
+        <p class="tl-date">January 2027 · targeted</p>
+        <h3>NU9</h3>
+        <p>Quantum recovery for Sapling, Orchard and Ironwood. A board follows once it is specified.</p>
+      </li>
+    </ol>
+  </section>
+
+  <section class="how" aria-label="How we check">
+    <div><h3>We read the code</h3><p>Every answer comes from a wallet's public source, release notes or docs, not from marketing.</p></div>
+    <div><h3>Every link is pinned</h3><p>Sources point at a tag or commit, never a moving branch, so a claim can't quietly stop being true.</p></div>
+    <div><h3>We never touch funds</h3><p>No keys, no accounts, no sends. "Not confirmed" means we couldn't tell from source, not that it fails.</p></div>
+  </section>
 
   <footer>
-    <p>Not financial advice, and not affiliated with any wallet, exchange or node team. Run by <a href="https://github.com/cryppit">Cryppit</a>.</p>
+    <p>Not financial advice, and not affiliated with any wallet, exchange or node team. Run by <a href="https://github.com/cryppit">Cryppit</a> · <a href="https://github.com/cryppit/zcash-readiness">Source</a>.</p>
   </footer>
 </main>
+<script src="sapling.js?v=20261223f"></script>
+<script src="hub.js?v=20261223f"></script>
 </body>
 </html>

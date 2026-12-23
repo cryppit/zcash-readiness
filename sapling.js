@@ -51,7 +51,18 @@ const SAPLING = (() => {
     return t;
   }
 
-  return { ANSWERS, FIELDS, problems, verdict, sorted, tally };
+  /** Wallets whose name or id contains the query: names starting with it first, then by name; at most five. */
+  function search(rows, query) {
+    const q = String(query || "").trim().toLowerCase();
+    if (!q) return [];
+    const byName = (a, b) => a.name.localeCompare(b.name, "en", { sensitivity: "base" });
+    const hits = rows.filter((r) => r.name.toLowerCase().includes(q) || r.id.includes(q));
+    const starts = hits.filter((r) => r.name.toLowerCase().startsWith(q)).sort(byName);
+    const rest = hits.filter((r) => !r.name.toLowerCase().startsWith(q)).sort(byName);
+    return [...starts, ...rest].slice(0, 5);
+  }
+
+  return { ANSWERS, FIELDS, problems, verdict, sorted, tally, search };
 })();
 
 if (typeof module !== "undefined") module.exports = SAPLING;

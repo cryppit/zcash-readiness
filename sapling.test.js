@@ -67,3 +67,16 @@ test("rows sort with what holders can use first, then by name", () => {
 test("tally counts each verdict", () => {
   assert.deepEqual(S.tally([ok, { ...ok, nu8_ready: "no" }, { ...ok, move_out: "unknown" }]), { yes: 1, partial: 0, unknown: 1, no: 1 });
 });
+
+test("search finds wallets by name or id, starting matches first, at most five", () => {
+  const rows = ["Zodl (Android)", "Zodl (iOS)", "Zingo", "Ledger (Zcash app)", "Ledger (Zondax shielded app)", "Cake Wallet", "Brave Wallet", "Zkool", "Zafu", "Zallet", "Zapp"]
+    .map((name, i) => ({ ...ok, id: name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/-$/, ""), name, n: i }));
+  assert.deepEqual(S.search(rows, ""), [], "empty query shows nothing");
+  assert.deepEqual(S.search(rows, "   "), []);
+  assert.deepEqual(S.search(rows, "zodl").map((r) => r.name), ["Zodl (Android)", "Zodl (iOS)"]);
+  assert.deepEqual(S.search(rows, "LEDGER").map((r) => r.name), ["Ledger (Zcash app)", "Ledger (Zondax shielded app)"]);
+  assert.deepEqual(S.search(rows, "wallet").map((r) => r.name), ["Brave Wallet", "Cake Wallet"], "contains-matches sort by name");
+  assert.deepEqual(S.search(rows, "zondax").map((r) => r.name), ["Ledger (Zondax shielded app)"], "matches inside the name");
+  assert.equal(S.search(rows, "z").length, 5, "at most five");
+  assert.deepEqual(S.search(rows, "z").slice(0, 2).map((r) => r.name), ["Zafu", "Zallet"], "names starting with the query come first, by name");
+});
