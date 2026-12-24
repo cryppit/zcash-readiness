@@ -44,6 +44,7 @@
   <h2 id="todo">What to do</h2>
   <ul class="facts">
     <li class="panel"><b>Look for Sapling funds you forgot</b>Old wallets, backups and old zcashd installs. A Sapling address starts with <span class="mono">zs1</span>.</li>
+    <li class="panel"><b>Check your seed phrase before you move</b>Funds you move to Ironwood are recovered from the seed phrase of the wallet you move them to, so make sure you have that phrase written down correctly. If the wallet can show it again in its settings, compare it with your copy. Never type it into a website or send it to anyone.</li>
     <li class="panel"><b>Move all of it, to yourself</b>With a wallet marked "Can move out", send the whole Sapling balance to your own Unified Address with an Orchard receiver (since NU6.3 it lands in Ironwood), or to your own post-quantum transparent address. If you pay only part of it to someone else, some wallets put the change back into Sapling. Moving between pools shows the amount moved on chain, as any pool-to-pool transfer does.</li>
     <li class="panel"><b>Move first if your key isn't from a seed phrase</b>If your key was exported from zcashd (<span class="mono">z_exportkey</span>), or isn't derived from a seed phrase you still hold, the proposal says the planned recovery may not cover it.</li>
     <li class="panel"><b>If Sapling pauses before you move</b>Your funds don't move, and nobody else can move them. Keep your seed phrase safe: the proposal plans to reopen Sapling with recovery in NU9 or later.</li>
