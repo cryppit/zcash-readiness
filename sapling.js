@@ -29,7 +29,31 @@ const SAPLING = (() => {
       if (!e.label) out.push(`${n}: no label`);
       if (!/^\d{4}-\d\d-\d\d$/.test(e.checked || "")) out.push(`${n}: checked is not YYYY-MM-DD`);
     });
+    if (row.restore_guide) out.push(...guideProblems(row.restore_guide));
     return out;
+  }
+
+  const GUIDE = ["ironwood", "general", "none"];
+  function guideProblems(g) {
+    const out = [];
+    const p = (m) => out.push(`restore_guide: ${m}`);
+    if (!GUIDE.includes(g.status)) p(`${JSON.stringify(g.status)} is not ironwood, general or none`);
+    if (g.status === "none") {
+      if (g.url) p("none, but a link is given");
+    } else {
+      let u = null;
+      try { u = new URL(g.url); } catch { p("not a URL"); }
+      if (u && u.protocol !== "https:") p("not https");
+      if (!g.label) p("no label");
+      if (!["publisher", "community"].includes(g.by)) p("by is not publisher or community");
+    }
+    if (!/^\d{4}-\d\d-\d\d$/.test(g.checked || "")) p("checked is not YYYY-MM-DD");
+    return out;
+  }
+
+  /** The restore column: "ironwood" (its guide mentions Ironwood), "general", "none" (no guide found), or "unchecked". */
+  function restore(row) {
+    return row.restore_guide && GUIDE.includes(row.restore_guide.status) ? row.restore_guide.status : "unchecked";
   }
 
   /** Can a holder move Sapling funds out with this wallet today? Building for NU8 is a precondition for any send. */
@@ -62,7 +86,7 @@ const SAPLING = (() => {
     return [...starts, ...rest].slice(0, 5);
   }
 
-  return { ANSWERS, FIELDS, problems, verdict, sorted, tally, search };
+  return { ANSWERS, FIELDS, problems, verdict, restore, sorted, tally, search };
 })();
 
 if (typeof module !== "undefined") module.exports = SAPLING;

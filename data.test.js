@@ -22,3 +22,7 @@ test("row ids are unique and usable as page anchors", () => {
   assert.equal(new Set(ids).size, ids.length);
   for (const id of ids) assert.match(id, /^[a-z0-9-]+$/, id);
 });
+
+test("every row says where its restore guide is, or that none was found", () => {
+  for (const r of data.rows) assert.notEqual(S.restore(r), "unchecked", r.id);
+});

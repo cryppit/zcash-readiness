@@ -11,6 +11,13 @@ const MEANS = {
 };
 const ANSWER = { yes: "Yes", no: "No", partial: "Partly", unknown: "Not confirmed" };
 const ORDER = ["yes", "partial", "unknown", "no"];
+// The restore column: the guide to restoring from the seed phrase, and whether it says Ironwood funds come back.
+const GUIDE = {
+  ironwood: { glyph: "✓", css: "fixed", short: "Covers Ironwood", long: "Its restore guide says Ironwood funds come back from the seed phrase." },
+  general: { glyph: "◐", css: "in-review", short: "Doesn't mention Ironwood", long: "It has a guide to restoring from the seed phrase, but the guide doesn't mention Ironwood." },
+  none: { glyph: "–", css: "unknown", short: "None found", long: "We found no guide to restoring this wallet from its seed phrase." },
+  unchecked: { glyph: "?", css: "unknown", short: "Not checked", long: "Not checked yet." },
+};
 let data = null;
 let filter = "all";
 let query = "";
@@ -39,6 +46,22 @@ function fact(label, v) {
     el("span", { class: "pq-l" }, el("span", { class: "pq-k" }, `${label}: `), ANSWER[v] || v));
 }
 
+function guideFact(r) {
+  const g = GUIDE[SAPLING.restore(r)];
+  return el("span", { class: "pq", title: `Restore guide: ${g.long}` },
+    el("span", { class: `cell c-${g.css}`, "aria-hidden": "true" }, g.glyph),
+    el("span", { class: "pq-l" }, el("span", { class: "pq-k" }, "Restore guide: "), g.short));
+}
+function guideItem(r) {
+  const g = r.restore_guide;
+  const linked = g && g.status !== "none";
+  const what = [linked ? `${GUIDE[g.status].short}.` : GUIDE[SAPLING.restore(r)].long, g && g.note].filter(Boolean).join(" ");
+  if (!linked) return el("li", {}, el("span", { class: "kind" }, "Restore"), el("span", {}, what), el("span", { class: "d" }, g ? `checked ${short(g.checked)}` : ""));
+  return el("li", {}, el("span", { class: "kind" }, "Restore"),
+    el("span", {}, el("a", { href: g.url, rel: "noopener" }, g.label), el("span", { class: "what" }, `${g.by === "community" ? "A community guide" : "The publisher's guide"}. ${what}`)),
+    el("span", { class: "d" }, `checked ${short(g.checked)}`));
+}
+
 function render() {
   const q = query.trim().toLowerCase();
   const list = SAPLING.sorted(data.rows)
@@ -52,10 +75,10 @@ function render() {
       el("summary", {},
         el("span", { class: "name" }, r.name, el("small", {}, r.kind)),
         el("span", { class: "st" }, cell(v), LABEL[v]),
-        el("span", { class: "facts2" }, fact("Shows Sapling", r.sapling_balance), fact("Raw key import", r.raw_sapling_key_import)),
+        el("span", { class: "facts2" }, fact("Shows Sapling", r.sapling_balance), fact("Raw key import", r.raw_sapling_key_import), guideFact(r)),
         el("span", { class: "note" }, found),
         el("span", { class: "when" }, el("span", { class: "more" }, `${r.evidence.length} source${r.evidence.length === 1 ? "" : "s"}`))),
-      el("ul", { class: "ev" }, extra, ...r.evidence.map(evidenceItem)));
+      el("ul", { class: "ev" }, extra, guideItem(r), ...r.evidence.map(evidenceItem)));
   }));
   if (!list.length) $("rows").append(el("p", { class: "empty" }, q ? `Nothing matches "${query.trim()}".` : "Nothing in this group."));
   for (const b of document.querySelectorAll("#filters button")) b.setAttribute("aria-pressed", String(b.dataset.f === filter));

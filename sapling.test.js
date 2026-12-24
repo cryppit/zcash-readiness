@@ -80,3 +80,27 @@ test("search finds wallets by name or id, starting matches first, at most five",
   assert.equal(S.search(rows, "z").length, 5, "at most five");
   assert.deepEqual(S.search(rows, "z").slice(0, 2).map((r) => r.name), ["Zafu", "Zallet"], "names starting with the query come first, by name");
 });
+
+// The restore column: the wallet's own (or a community) guide to restoring from the seed phrase, and whether it
+// mentions Ironwood. A forum reader asked where the Ironwood restore documentation is (t/60477, post 13).
+const guide = { status: "general", url: "https://docs.example/restore", label: "Restore a wallet", by: "publisher", checked: "2026-12-24" };
+
+test("a restore guide needs a status, an https link, a label, who wrote it and a checked date", () => {
+  assert.deepEqual(S.problems({ ...ok, restore_guide: guide }), []);
+  assert.deepEqual(S.problems({ ...ok, restore_guide: { ...guide, status: "ironwood" } }), []);
+  assert.deepEqual(S.problems({ ...ok, restore_guide: { ...guide, status: "maybe" } }), ["restore_guide: \"maybe\" is not ironwood, general or none"]);
+  assert.deepEqual(S.problems({ ...ok, restore_guide: { ...guide, url: "http://docs.example/restore", label: "", by: "someone", checked: "24 Dec" } }),
+    ["restore_guide: not https", "restore_guide: no label", "restore_guide: by is not publisher or community", "restore_guide: checked is not YYYY-MM-DD"]);
+});
+
+test("no guide found is an answer too: it needs only the date it was checked, and no link", () => {
+  assert.deepEqual(S.problems({ ...ok, restore_guide: { status: "none", checked: "2026-12-24" } }), []);
+  assert.deepEqual(S.problems({ ...ok, restore_guide: { status: "none", url: "https://docs.example/x", checked: "2026-12-24" } }), ["restore_guide: none, but a link is given"]);
+});
+
+test("restore(): what the column shows for a row", () => {
+  assert.equal(S.restore({ ...ok, restore_guide: { ...guide, status: "ironwood" } }), "ironwood");
+  assert.equal(S.restore({ ...ok, restore_guide: guide }), "general");
+  assert.equal(S.restore({ ...ok, restore_guide: { status: "none", checked: "2026-12-24" } }), "none");
+  assert.equal(S.restore(ok), "unchecked");
+});

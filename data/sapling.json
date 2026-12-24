@@ -109,7 +109,15 @@
       "raw_sapling_key_import"
      ]
     }
-   ]
+   ],
+   "restore_guide": {
+    "status": "general",
+    "url": "https://support.zodl.com/article/13-recovering-your-zodl-wallet",
+    "label": "Recovering your Zodl wallet",
+    "by": "publisher",
+    "checked": "2026-12-24",
+    "note": "One guide for both apps. It asks for the wallet birthday. Ironwood shows only in the help center's menu, whose Ironwood articles are about moving funds."
+   }
   },
   {
    "id": "zodl-ios",
@@ -197,7 +205,15 @@
       "raw_sapling_key_import"
      ]
     }
-   ]
+   ],
+   "restore_guide": {
+    "status": "general",
+    "url": "https://support.zodl.com/article/13-recovering-your-zodl-wallet",
+    "label": "Recovering your Zodl wallet",
+    "by": "publisher",
+    "checked": "2026-12-24",
+    "note": "One guide for both apps. It asks for the wallet birthday. Ironwood shows only in the help center's menu, whose Ironwood articles are about moving funds."
+   }
   },
   {
    "id": "zingo",
@@ -337,7 +353,15 @@
       "raw_sapling_key_import"
      ]
     }
-   ]
+   ],
+   "restore_guide": {
+    "status": "general",
+    "url": "https://github.com/zingolabs/zingolib/blob/dev/bin/cli/README.md#creating-or-restoring-a-wallet",
+    "label": "zingo-cli: creating or restoring a wallet",
+    "by": "publisher",
+    "checked": "2026-12-24",
+    "note": "For the command-line wallet. We found no restore guide for the Zingo app itself."
+   }
   },
   {
    "id": "zallet",
@@ -454,7 +478,14 @@
       "raw_sapling_key_import"
      ]
     }
-   ]
+   ],
+   "restore_guide": {
+    "status": "general",
+    "url": "https://zcash.github.io/zallet/guide/backup.html",
+    "label": "Backup and restore (The Zallet Book)",
+    "by": "publisher",
+    "checked": "2026-12-24"
+   }
   },
   {
    "id": "zcashd",
@@ -532,7 +563,12 @@
       "raw_sapling_key_import"
      ]
     }
-   ]
+   ],
+   "restore_guide": {
+    "status": "none",
+    "checked": "2026-12-24",
+    "note": "Its backup guide restores a copy of wallet.dat or exported keys, not a seed phrase."
+   }
   },
   {
    "id": "zcashd-compat",
@@ -649,7 +685,12 @@
       "raw_sapling_key_import"
      ]
     }
-   ]
+   ],
+   "restore_guide": {
+    "status": "none",
+    "checked": "2026-12-24",
+    "note": "Its setup guide covers restoring a wallet backup, not a seed phrase."
+   }
   },
   {
    "id": "zkool",
@@ -774,7 +815,14 @@
       "raw_sapling_key_import"
      ]
     }
-   ]
+   ],
+   "restore_guide": {
+    "status": "general",
+    "url": "https://hhanh00.github.io/zkool2/guide/accounts",
+    "label": "Account Manager: restore an old account",
+    "by": "publisher",
+    "checked": "2026-12-24"
+   }
   },
   {
    "id": "ywallet",
@@ -874,7 +922,14 @@
       "raw_sapling_key_import"
      ]
     }
-   ]
+   ],
+   "restore_guide": {
+    "status": "general",
+    "url": "https://ywallet.app/accounts/new",
+    "label": "New account: restore",
+    "by": "publisher",
+    "checked": "2026-12-24"
+   }
   },
   {
    "id": "zecwallet-lite",
@@ -968,7 +1023,15 @@
       "raw_sapling_key_import"
      ]
     }
-   ]
+   ],
+   "restore_guide": {
+    "status": "general",
+    "url": "https://argos-sovright.pages.dev/guide",
+    "label": "Argos user guide",
+    "by": "community",
+    "checked": "2026-12-24",
+    "note": "ZecWallet Lite is no longer maintained. Argos reads a ZecWallet Lite seed and sweeps the funds to a current wallet; its seed recovery covers transparent, Sapling and Orchard."
+   }
   },
   {
    "id": "nighthawk",
@@ -1044,7 +1107,11 @@
       "raw_sapling_key_import"
      ]
     }
-   ]
+   ],
+   "restore_guide": {
+    "status": "none",
+    "checked": "2026-12-24"
+   }
   },
   {
    "id": "edge",
@@ -1142,7 +1209,15 @@
       "raw_sapling_key_import"
      ]
     }
-   ]
+   ],
+   "restore_guide": {
+    "status": "general",
+    "url": "https://support.edge.app/en/articles/13892326-what-is-a-wallet-birthday-height",
+    "label": "What is a wallet birthday height?",
+    "by": "publisher",
+    "checked": "2026-12-24",
+    "note": "About the birthday field when you import a seed phrase, not a step-by-step guide. Edge's Zcash Ironwood article covers moving funds, not restoring."
+   }
   },
   {
    "id": "unstoppable",
@@ -1305,7 +1380,14 @@
       "raw_sapling_key_import"
      ]
     }
-   ]
+   ],
+   "restore_guide": {
+    "status": "general",
+    "url": "https://unstoppable.money/faq",
+    "label": "FAQ: how do you restore a wallet?",
+    "by": "publisher",
+    "checked": "2026-12-24"
+   }
   },
   {
    "id": "cake",
@@ -1526,7 +1608,15 @@
       "raw_sapling_key_import"
      ]
     }
-   ]
+   ],
+   "restore_guide": {
+    "status": "general",
+    "url": "https://docs.cakewallet.com/get-started/setup/restore-existing-wallet/recovery-phrase-or-keys",
+    "label": "Restore from recovery phrase or keys",
+    "by": "publisher",
+    "checked": "2026-12-24",
+    "note": "A guide for every coin Cake supports; it doesn't name Zcash."
+   }
   },
   {
    "id": "vizor",
@@ -1658,7 +1748,11 @@
       "raw_sapling_key_import"
      ]
     }
-   ]
+   ],
+   "restore_guide": {
+    "status": "none",
+    "checked": "2026-12-24"
+   }
   },
   {
    "id": "zafu",
@@ -1752,7 +1846,15 @@
       "raw_sapling_key_import"
      ]
     }
-   ]
+   ],
+   "restore_guide": {
+    "status": "general",
+    "url": "https://github.com/rotkonetworks/zafu/blob/main/docs/src/guide/getting-started.md",
+    "label": "Getting started: import a recovery phrase",
+    "by": "publisher",
+    "checked": "2026-12-24",
+    "note": "It explains the wallet birthday; an estimate is enough."
+   }
   },
   {
    "id": "nozy",
@@ -1874,7 +1976,15 @@
       "raw_sapling_key_import"
      ]
     }
-   ]
+   ],
+   "restore_guide": {
+    "status": "general",
+    "url": "https://github.com/LEONINE-DAO/Nozy-wallet/blob/master/book/src/getting-started/restoring-wallet.md",
+    "label": "Restoring from seed phrase",
+    "by": "publisher",
+    "checked": "2026-12-24",
+    "note": "Its Ironwood chapter is separate and not about restoring."
+   }
   },
   {
    "id": "noir",
@@ -1990,7 +2100,14 @@
       "raw_sapling_key_import"
      ]
     }
-   ]
+   ],
+   "restore_guide": {
+    "status": "general",
+    "url": "https://docs.zknoir.com/wallet-guide/install-and-setup/",
+    "label": "Install and set up: create or restore",
+    "by": "publisher",
+    "checked": "2026-12-24"
+   }
   },
   {
    "id": "zapp",
@@ -2048,7 +2165,15 @@
      "checked": "2026-12-23",
      "supports": []
     }
-   ]
+   ],
+   "restore_guide": {
+    "status": "general",
+    "url": "https://justzappit.xyz/faq",
+    "label": "FAQ: what happens if I lose my phone?",
+    "by": "publisher",
+    "checked": "2026-12-24",
+    "note": "One line: funds come back with the recovery phrase. The FAQ's Ironwood answer is about moving funds, not restoring."
+   }
   },
   {
    "id": "zchat",
@@ -2163,7 +2288,12 @@
       "raw_sapling_key_import"
      ]
     }
-   ]
+   ],
+   "restore_guide": {
+    "status": "none",
+    "checked": "2026-12-24",
+    "note": "Its pages say to back up the phrase, but not how to restore."
+   }
   },
   {
    "id": "webzjs",
@@ -2277,7 +2407,15 @@
       "raw_sapling_key_import"
      ]
     }
-   ]
+   ],
+   "restore_guide": {
+    "status": "general",
+    "url": "https://zechub.wiki/using-zcash/metamask-snap",
+    "label": "MetaMask Zcash Snap guide (ZecHub)",
+    "by": "community",
+    "checked": "2026-12-24",
+    "note": "One line: reinstall MetaMask and the Snap, then import the recovery phrase. ChainSafe has no user guide."
+   }
   },
   {
    "id": "brave-wallet",
@@ -2355,7 +2493,15 @@
       "raw_sapling_key_import"
      ]
     }
-   ]
+   ],
+   "restore_guide": {
+    "status": "general",
+    "url": "https://support.brave.app/hc/en-us/articles/12759132380173-Import-an-existing-wallet-into-Brave-Wallet",
+    "label": "Import an existing wallet into Brave Wallet",
+    "by": "publisher",
+    "checked": "2026-12-24",
+    "note": "For every chain Brave Wallet supports; it doesn't name Zcash."
+   }
   },
   {
    "id": "zucchini",
@@ -2421,7 +2567,12 @@
       "raw_sapling_key_import"
      ]
     }
-   ]
+   ],
+   "restore_guide": {
+    "status": "none",
+    "checked": "2026-12-24",
+    "note": "Its site says a wallet can be restored with the recovery phrase, without steps."
+   }
   },
   {
    "id": "konclave",
@@ -2497,7 +2648,15 @@
       "nu8_ready"
      ]
     }
-   ]
+   ],
+   "restore_guide": {
+    "status": "general",
+    "url": "https://github.com/deegalabs/konclave/blob/main/docs/FIRST_DAY.md",
+    "label": "Your first day with a vault",
+    "by": "publisher",
+    "checked": "2026-12-24",
+    "note": "A multisig vault: it restores from its encrypted backup file and passphrase, not a seed phrase."
+   }
   },
   {
    "id": "keystone",
@@ -2614,7 +2773,15 @@
       "nu8_ready"
      ]
     }
-   ]
+   ],
+   "restore_guide": {
+    "status": "general",
+    "url": "https://guide.keyst.one/docs/get-started",
+    "label": "Get started: import wallet",
+    "by": "publisher",
+    "checked": "2026-12-24",
+    "note": "Restores the device, nothing about Zcash funds. Zodl's Keystone Ironwood walkthrough covers moving funds, not restoring."
+   }
   },
   {
    "id": "ledger-zondax",
@@ -2722,7 +2889,15 @@
       "raw_sapling_key_import"
      ]
     }
-   ]
+   ],
+   "restore_guide": {
+    "status": "general",
+    "url": "https://hhanh00.github.io/zkool2/recipe/ledger",
+    "label": "ZKool: restore a Zondax Ledger seed",
+    "by": "community",
+    "checked": "2026-12-24",
+    "note": "Zondax publishes no restore guide. ZKool's page restores a Zondax seed into ZKool (transparent and Sapling), so the keys are then in ZKool, not on the device."
+   }
   },
   {
    "id": "ledger-official",
@@ -2845,7 +3020,15 @@
       "raw_sapling_key_import"
      ]
     }
-   ]
+   ],
+   "restore_guide": {
+    "status": "general",
+    "url": "https://support.ledger.com/article/4404382560913-zd",
+    "label": "Restore your Ledger accounts with your Secret Recovery Phrase",
+    "by": "publisher",
+    "checked": "2026-12-24",
+    "note": "Restores the device, nothing about Zcash funds."
+   }
   },
   {
    "id": "trezor",
@@ -2936,7 +3119,15 @@
       "raw_sapling_key_import"
      ]
     }
-   ]
+   ],
+   "restore_guide": {
+    "status": "general",
+    "url": "https://trezor.io/guides/backups-recovery/general-standards/recover-wallet-on-trezor-safe-5",
+    "label": "Recover wallet on Trezor Safe 5",
+    "by": "publisher",
+    "checked": "2026-12-24",
+    "note": "Restores the device (there is a guide per model), nothing about Zcash."
+   }
   },
   {
    "id": "keepkey",
@@ -3027,7 +3218,15 @@
       "nu8_ready"
      ]
     }
-   ]
+   ],
+   "restore_guide": {
+    "status": "general",
+    "url": "https://docs.keepkey.com/docs/desktop/recovery-phrase",
+    "label": "Recovery phrase: restoring a wallet",
+    "by": "publisher",
+    "checked": "2026-12-24",
+    "note": "Restores the device, nothing about Zcash funds."
+   }
   }
  ]
 }
