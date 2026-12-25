@@ -1,0 +1,21 @@
+/* Failed-send page. Builds on ../style.css and ../link/link.css (hero, scanner, chips, pipeline, receipt, stamp). */
+.tx-errlabel { display: block; margin: 14px 0 6px; font-size: 13px; font-weight: 600; color: var(--mute); }
+#err { width: 100%; background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; font: 14px/1.45 var(--mono); min-height: 44px; }
+.field textarea#tx { min-height: 110px; word-break: break-all; }
+.tx-opts { margin-top: 16px; max-width: 520px; }
+.small-opts input[type="number"] { min-height: 44px; }
+.tx-note { margin: 8px 0 0; font-size: 13px; color: var(--mute); max-width: 720px; }
+.receipt .tx-todo, .tx-explain .tx-todo { margin: 12px 0 0; font-size: 14px; color: var(--ink); max-width: 70%; }
+.tx-todo a { color: var(--lime); }
+.tx-fields { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 4px 14px; margin: 14px 0 0; font-size: 14px; max-width: 70%; }
+.tx-fields dt { color: var(--mute); }
+.tx-fields dd { margin: 0; overflow-wrap: anywhere; }
+.receipt .unchecked { margin: 12px 0 0; max-width: 70%; }
+.tx-explain .msg { margin: 0; }
+.tx-explain .rule .mono { overflow-wrap: anywhere; }
+.pipeline [hidden], .receipt[hidden], .pipeline[hidden] { display: none; }
+@media (max-width: 640px) {
+  .receipt .tx-todo, .tx-explain .tx-todo, .tx-fields, .receipt .unchecked { max-width: none; }
+  .tx-fields { grid-template-columns: minmax(0, 1fr); }
+  .tx-fields dt { margin-top: 6px; }
+}

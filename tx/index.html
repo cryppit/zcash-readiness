@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Will this Zcash transaction be accepted? · Cryppit</title>
+<meta name="description" content="Paste a signed Zcash transaction, or the error your wallet showed: see whether the network will accept it after NU8, and why not. Runs in your browser; nothing is sent.">
+<link rel="icon" href="../icons/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="../icons/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#04061a">
+<link rel="stylesheet" href="../style.css?v=20261225a">
+<link rel="stylesheet" href="../link/link.css?v=20261225b">
+<link rel="stylesheet" href="tx.css?v=20261226a">
+</head>
+<body class="lk">
+<div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="../" aria-label="Cryppit Zcash readiness"><img src="../icons/favicon.svg" alt="" width="28" height="28"><span>Crypp<b>it</b></span></a>
+    <nav class="suite" aria-label="Zcash readiness"><a href="../">Overview</a><a href="../sapling/">Sapling exit</a><a href="https://cryppit.github.io/nu8-readiness/">NU8</a><a href="https://cryppit.github.io/nu7-readiness/">NU7</a><a href="../link/">Payment links</a><a href="./" aria-current="page">Failed sends</a><a class="home" href="https://cryppit.github.io/">Cryppit home ↗</a></nav>
+  </div>
+  <nav class="tabs" aria-label="Sections"><div class="wrap"><a href="#check">Check a transaction</a><a href="#how">How it decides</a></div></nav>
+</header>
+<main class="wrap">
+  <section class="lk-hero">
+    <p class="eyebrow"><span class="dot" aria-hidden="true"></span>NU8 · runs in your browser</p>
+    <h1>Will this transaction be accepted?<br><span class="glow">Find out why a send failed.</span></h1>
+    <p class="lede">Since NU8, some wallets and hardware signers show a send as "Sent", then "Failed": the app built it for an old network upgrade or in an old format, and the network refused it. Paste the signed transaction, or the error the app showed, to see whether the network will take it and what to do. Nothing you paste leaves this page, and nothing is sent.</p>
+    <ol class="steps-intro" aria-label="What the check does">
+      <li><b>1</b>Read the header</li>
+      <li><b>2</b>Right format and upgrade?</li>
+      <li><b>3</b>Still before its expiry?</li>
+    </ol>
+  </section>
+
+  <section class="scanner panel" id="check" aria-labelledby="check-title">
+    <div class="scanner-head">
+      <h2 id="check-title">Signed transaction</h2>
+      <div class="actions">
+        <button type="button" class="act" id="paste"><span aria-hidden="true">⎘</span> Paste</button>
+        <button type="button" class="act ghost" id="clear">Clear</button>
+      </div>
+    </div>
+    <div class="field" id="field">
+      <label for="tx" class="sr">Signed transaction, as hex</label>
+      <textarea id="tx" rows="4" spellcheck="false" autocomplete="off" placeholder="The raw transaction in hex: 0700008020a38787…"></textarea>
+      <div class="beam" aria-hidden="true"></div>
+    </div>
+    <label for="err" class="tx-errlabel">Or the error the app showed <span class="muted">(optional)</span></label>
+    <input id="err" type="text" spellcheck="false" autocomplete="off" placeholder="transaction uses an incorrect consensus branch id">
+    <p class="status" id="status" aria-live="polite"></p>
+    <div class="samples" role="group" aria-label="Examples">
+      <span class="muted">Try a real one:</span>
+      <button type="button" class="chip" data-s="nu7">Signed for NU7</button>
+      <button type="button" class="chip" data-s="v4">Old v4 format</button>
+      <button type="button" class="chip" data-s="nu8">Signed for NU8</button>
+      <button type="button" class="chip" data-s="err">A node's error</button>
+    </div>
+    <div class="small-opts tx-opts">
+      <div><label for="net">Network</label><select id="net"><option value="main">Mainnet</option><option value="test">Testnet</option></select></div>
+      <div><label for="height">Next block height</label><input id="height" type="number" min="1" inputmode="numeric" placeholder="tip + 1"></div>
+    </div>
+    <p class="tx-note" id="height-note"></p>
+  </section>
+
+  <section class="report" id="report" aria-live="polite" hidden>
+    <ol class="pipeline" id="pipeline" aria-label="Check steps"></ol>
+    <div class="receipt" id="receipt"></div>
+    <div class="pay tx-explain" id="explain" hidden></div>
+  </section>
+
+  <h2 id="how">How it decides</h2>
+  <ul class="facts">
+    <li class="panel"><b>The right format</b>Since NU7 (block 3,543,405) the network accepts only transaction versions 5 and 6, and since NU8 (block 3,685,000) also version 7. An app that still builds version 4 fails every send.</li>
+    <li class="panel"><b>The right upgrade</b>From version 5 on, a transaction names the network upgrade it was signed for (its consensus branch ID). Signed for NU7 after NU8 activated, it is refused. Hardware and air-gapped signers need a firmware update for this too.</li>
+    <li class="panel"><b>Not expired</b>Most transactions carry an expiry height: since NU7 the recommended default is 120 blocks after they're built, about 50 minutes at 25-second blocks (ZIP 203). Once the chain passes it, the transaction can never be mined and nothing is sent. The height comes from the Zcash Canary's last check, so near the expiry it asks for the exact height.</li>
+    <li class="panel"><b>What it doesn't check</b>Signatures and proofs, whether the coins it spends exist and are unspent, and the fee. "Passes" means these checks passed, not that it will be mined. Errors it doesn't know get no guess.</li>
+  </ul>
+
+  <footer>
+    <p>The checks are <a href="https://github.com/cryppit/zcash-send-guard">Zcash Send Guard</a> (MIT), copied into this site at a pinned commit. Rules: the Zcash protocol spec § 7.1.2 as amended by ZIP 229, ZIP 2003 and ZIP 248, checked against Zebra's source.</p>
+    <p>Not financial advice, and not affiliated with any wallet. First version, December 2026. Run by <a href="https://github.com/cryppit">Cryppit</a>.</p>
+  </footer>
+</main>
+<script type="module" src="app.js?v=20261226a"></script>
+</body>
+</html>

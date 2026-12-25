@@ -1,7 +1,7 @@
 # Zcash readiness
 
-Is your Zcash wallet ready? One page for each Zcash network change, read from public source, and a payment link
-checker. Keyless and read-only: nothing here asks for a key or an account, and nothing you paste leaves the page.
+Is your Zcash wallet ready? One page for each Zcash network change, read from public source, and checkers for payment
+links and failed sends. Keyless and read-only: nothing here asks for a key or an account, and nothing you paste leaves the page.
 
 Live at https://cryppit.github.io/zcash-readiness/
 
@@ -9,6 +9,7 @@ Live at https://cryppit.github.io/zcash-readiness/
 |---|---|---|
 | Sapling exit | Which wallets can show and move Sapling funds out before the proposed 12 January 2027 pause | [`sapling/`](sapling/) |
 | Payment links | Paste or scan a `zcash:` link (ZIP 321): what it asks for, whether wallets accept it, whether your funds can pay it | [`link/`](link/) |
+| Failed sends | Paste a signed transaction or a node's error: will the network accept it after NU8 (format, upgrade, expiry), and what to do | [`tx/`](tx/) |
 | NU8 | Which wallets, signers, libraries and nodes build transactions for NU8 | [nu8-readiness](https://github.com/cryppit/nu8-readiness) |
 | NU7 | Which wallets and services were ready for NU7 | [nu7-readiness](https://github.com/cryppit/nu7-readiness) |
 
@@ -34,7 +35,7 @@ commit and regenerate `SOURCE.json`.
 ## Run it
 
 ```
-node --test sapling.test.js data.test.js link.test.mjs
+node --test sapling.test.js data.test.js link.test.mjs tx.test.mjs
 python3 -m http.server 8000   # then open http://localhost:8000/
 ```
 
