@@ -6,42 +6,71 @@
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
 <title>Check a Zcash payment link · Cryppit</title>
-<meta name="description" content="Paste a zcash: payment link (ZIP 321): see what it asks for, whether wallets will accept it, and whether your funds can pay each payment. Runs in your browser; nothing is sent.">
+<meta name="description" content="Paste or scan a zcash: payment link (ZIP 321): see what it asks for, whether wallets will accept it, and whether your funds can pay each payment. Runs in your browser; nothing is sent.">
 <link rel="icon" href="../icons/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="icon" href="../icons/favicon.svg" type="image/svg+xml">
 <meta name="theme-color" content="#04061a">
-<link rel="stylesheet" href="../style.css?v=20261223d">
-<link rel="stylesheet" href="link.css?v=20261225a">
+<link rel="stylesheet" href="../style.css?v=20261225a">
+<link rel="stylesheet" href="link.css?v=20261225b">
 </head>
-<body>
+<body class="lk">
+<div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
 <header class="top">
   <div class="wrap">
     <a class="logo" href="../" aria-label="Cryppit Zcash readiness"><img src="../icons/favicon.svg" alt="" width="28" height="28"><span>Crypp<b>it</b></span></a>
-    <span class="crumb">Zcash readiness · Payment links</span>
+    <nav class="suite" aria-label="Zcash readiness"><a href="../">Overview</a><a href="../sapling/">Sapling exit</a><a href="https://cryppit.github.io/nu8-readiness/">NU8</a><a href="https://cryppit.github.io/nu7-readiness/">NU7</a><a href="./" aria-current="page">Payment links</a><a class="home" href="https://cryppit.github.io/">Cryppit home ↗</a></nav>
   </div>
-  <nav class="tabs" aria-label="Sections"><div class="wrap"><a href="#check">Check a link</a><a href="#how">How it decides</a><a href="../">All boards</a></div></nav>
+  <nav class="tabs" aria-label="Sections"><div class="wrap"><a href="#check">Check a link</a><a href="#how">How it decides</a></div></nav>
 </header>
 <main class="wrap">
-  <section class="hero">
-    <h1>Check a Zcash payment link</h1>
-    <p class="lede">Shops, donation pages and invoices share <span class="mono">zcash:</span> links and QR codes (ZIP 321). Paste one to see what it asks for, whether wallets will accept it, and whether your funds can pay each payment. It runs in this page: nothing you paste is sent anywhere.</p>
-    <div class="stamps"><span class="stamp">Runs in your browser</span><span class="stamp">Keyless · read-only</span><span class="stamp">Open source</span></div>
+  <section class="lk-hero">
+    <p class="eyebrow"><span class="dot" aria-hidden="true"></span>ZIP 321 · runs in your browser</p>
+    <h1>Check a Zcash payment link<br><span class="glow">before you pay it.</span></h1>
+    <p class="lede">Shops, invoices and donation pages share <span class="mono">zcash:</span> links and QR codes. Paste or scan one: see exactly what it asks for, whether wallets will accept it, and whether your funds can pay it. Nothing you paste leaves this page.</p>
+    <ol class="steps-intro" aria-label="What the check does">
+      <li><b>1</b>Read every part</li>
+      <li><b>2</b>Valid for wallets?</li>
+      <li><b>3</b>Can your funds pay?</li>
+    </ol>
   </section>
 
-  <section class="panel tool" id="check" aria-labelledby="check-title">
-    <h2 id="check-title" class="tool-title">Payment link</h2>
-    <label for="uri" class="sr">Payment link</label>
-    <textarea id="uri" rows="4" spellcheck="false" autocomplete="off" placeholder="zcash:u1…?amount=0.25&amp;memo=…"></textarea>
-    <div class="chips samples" role="group" aria-label="Examples">
+  <section class="scanner panel" id="check" aria-labelledby="check-title">
+    <div class="scanner-head">
+      <h2 id="check-title">Payment link</h2>
+      <div class="actions">
+        <button type="button" class="act" id="paste"><span aria-hidden="true">⎘</span> Paste</button>
+        <label class="act" id="qr-label" hidden><span aria-hidden="true">▦</span> Scan a QR image<input type="file" id="qr" accept="image/*"></label>
+        <button type="button" class="act ghost" id="clear">Clear</button>
+      </div>
+    </div>
+    <div class="field" id="field">
+      <label for="uri" class="sr">Payment link</label>
+      <textarea id="uri" rows="3" spellcheck="false" autocomplete="off" placeholder="zcash:u1…?amount=0.25&amp;memo=…"></textarea>
+      <div class="beam" aria-hidden="true"></div>
+      <div class="drop" aria-hidden="true">Drop a QR image to read it</div>
+    </div>
+    <p class="status" id="status" aria-live="polite"></p>
+    <div class="samples" role="group" aria-label="Examples">
+      <span class="muted">Try:</span>
       <button type="button" class="chip" data-s="good">Shop order with a memo</button>
       <button type="button" class="chip" data-s="old">Old u1 link after NU8</button>
       <button type="button" class="chip" data-s="memo">Memo to a TEX address</button>
       <button type="button" class="chip" data-s="multi">Two payments</button>
     </div>
+
     <div class="opts">
-      <div><label for="funds">Paying from</label><select id="funds"><option value="ironwood">Shielded (Ironwood) funds</option><option value="sapling">Sapling funds</option><option value="transparent">Transparent funds</option></select></div>
-      <div><label for="net">Network</label><select id="net"><option value="main">Mainnet</option><option value="test">Testnet</option></select></div>
-      <div><label for="height">Block height</label><input id="height" type="number" min="0" inputmode="numeric" placeholder="Latest rules"></div>
+      <fieldset class="funds">
+        <legend>Paying from</legend>
+        <div class="seg">
+          <label class="p-ironwood"><input type="radio" name="funds" value="ironwood" checked><span><i aria-hidden="true"></i>Shielded<small>Ironwood</small></span></label>
+          <label class="p-sapling"><input type="radio" name="funds" value="sapling"><span><i aria-hidden="true"></i>Sapling<small>old shielded</small></span></label>
+          <label class="p-transparent"><input type="radio" name="funds" value="transparent"><span><i aria-hidden="true"></i>Transparent<small>public</small></span></label>
+        </div>
+      </fieldset>
+      <div class="small-opts">
+        <div><label for="net">Network</label><select id="net"><option value="main">Mainnet</option><option value="test">Testnet</option></select></div>
+        <div><label for="height">Block height</label><input id="height" type="number" min="0" inputmode="numeric" placeholder="Latest rules"></div>
+      </div>
     </div>
     <details class="caps">
       <summary>My wallet can't…</summary>
@@ -50,7 +79,19 @@
       <label class="cap"><input type="checkbox" id="c-r2"> read new <span class="mono">zu</span>/<span class="mono">tu</span> addresses (ZIP 316 Revision 2)</label>
       <label class="cap"><input type="checkbox" id="c-pq"> pay post-quantum addresses (ZIP 273)</label>
     </details>
-    <div id="out" class="results" aria-live="polite"></div>
+  </section>
+
+  <section class="report" id="report" aria-live="polite" hidden>
+    <div class="xray panel">
+      <p class="xray-k">X-ray <span class="muted">· every part of the link, as a wallet reads it</span></p>
+      <p class="xray-line mono" id="xray"></p>
+      <ul class="legend" aria-hidden="true">
+        <li class="k-scheme">scheme</li><li class="k-address">address</li><li class="k-name">parameter</li><li class="k-value">value</li><li class="k-bad">problem</li>
+      </ul>
+    </div>
+    <ol class="pipeline" id="pipeline" aria-label="Check steps"></ol>
+    <div class="receipt" id="receipt"></div>
+    <div class="payments" id="payments"></div>
   </section>
 
   <h2 id="how">How it decides</h2>
@@ -58,7 +99,7 @@
     <li class="panel"><b>Is the link valid?</b>It is marked invalid where ZIP 321 says a wallet must refuse it, or where wallets built on librustzcash's <span class="mono">zip321</span> crate refuse it. Each reason says which. Examples: a memo for a transparent or TEX address, an amount with a comma or more than 8 decimals, a missing address, a parameter given twice.</li>
     <li class="panel"><b>Will the payment work?</b>Each payment then gets the same answer as Zcash Send Guard gives for the address: whether your funds can pay it, and whether it lands shielded or public. Since NU8, for example, a Sapling receiver can only be paid from Sapling funds (ZIP 219).</li>
     <li class="panel"><b>Labels and messages are unchecked</b>Whoever made the link wrote them. Check the address, not the label.</li>
-    <li class="panel"><b>What it doesn't do</b>It never sees keys or balances, and it doesn't send anything. It doesn't check Custom Asset (<span class="mono">req-asset</span>) payments, which those wallets refuse today.</li>
+    <li class="panel"><b>What it doesn't do</b>It never sees keys or balances, and it doesn't send anything. A QR image is read by your browser's own barcode reader, on your device. It doesn't check Custom Asset (<span class="mono">req-asset</span>) payments, which those wallets refuse today.</li>
   </ul>
 
   <footer>
@@ -66,6 +107,6 @@
     <p>Not financial advice, and not affiliated with any wallet. First version, December 2026. Run by <a href="https://github.com/cryppit">Cryppit</a>.</p>
   </footer>
 </main>
-<script type="module" src="app.js?v=20261225a"></script>
+<script type="module" src="app.js?v=20261225b"></script>
 </body>
 </html>

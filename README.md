@@ -8,7 +8,7 @@ Live at https://cryppit.github.io/zcash-readiness/
 | Board | Question | Where |
 |---|---|---|
 | Sapling exit | Which wallets can show and move Sapling funds out before the proposed 12 January 2027 pause | [`sapling/`](sapling/) |
-| Payment links | Paste a `zcash:` link (ZIP 321): what it asks for, whether wallets accept it, whether your funds can pay it | [`link/`](link/) |
+| Payment links | Paste or scan a `zcash:` link (ZIP 321): what it asks for, whether wallets accept it, whether your funds can pay it | [`link/`](link/) |
 | NU8 | Which wallets, signers, libraries and nodes build transactions for NU8 | [nu8-readiness](https://github.com/cryppit/nu8-readiness) |
 | NU7 | Which wallets and services were ready for NU7 | [nu7-readiness](https://github.com/cryppit/nu7-readiness) |
 

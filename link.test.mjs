@@ -54,3 +54,31 @@ test("the page loads only its own files: a strict CSP and no inline script or st
   assert.doesNotMatch(html, /<script>|<script type="module">|<style|style="/);
   assert.match(html, /<script type="module" src="app\.js\?v=/);
 });
+
+const { tokenize, pointsAt } = await import("./link/xray.js");
+
+test("X-ray: joining the tokens gives back the link exactly, for every example and odd inputs", () => {
+  for (const uri of [...Object.values(SAMPLES), "zcash:", "zcash:?", "ZCASH:t1abc?amount=1", "bitcoin:1abc", "", "zcash:?a&&b=&c=1&address.0=x"]) {
+    assert.equal(tokenize(uri).map((t) => t.text).join(""), uri, uri);
+  }
+});
+
+test("X-ray: tokens carry the parameter and payment index Send Guard reports", () => {
+  const t = tokenize("zcash:tAAA?amount=1&address.2=zBBB&memo.2=aGk&amount.0=3");
+  const find = (text) => t.find((x) => x.text === text);
+  assert.deepEqual([find("tAAA").kind, find("tAAA").param, find("tAAA").index], ["address", "address", 0]);
+  assert.deepEqual([find("zBBB").kind, find("zBBB").param, find("zBBB").index], ["address", "address.2", 2]);
+  assert.equal(find("aGk").index, 2);
+  assert.equal(find(".0").index, null, "an invalid index isn't a payment");
+});
+
+test("X-ray: Send Guard's problems point at the right tokens", async () => {
+  const { parsePaymentRequest } = await import("./sendguard/index.js");
+  const uri = SAMPLES.memo;
+  const r = parsePaymentRequest(uri);
+  const hit = tokenize(uri).filter((t) => r.problems.some((p) => pointsAt(t, p)));
+  assert.deepEqual(hit.map((t) => t.text), ["memo", "=", "aGk"]);
+  const missing = parsePaymentRequest("zcash:?amount.3=1");
+  const hit2 = tokenize("zcash:?amount.3=1").filter((t) => missing.problems.some((p) => pointsAt(t, p)));
+  assert.ok(hit2.length >= 3, "a missing address lights up the whole payment");
+});
