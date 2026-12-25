@@ -1,13 +1,14 @@
 # Zcash readiness
 
-Is your Zcash wallet ready? One page for each Zcash network change, read from public source. Keyless and read-only:
-nothing here asks for a key, an address or an account.
+Is your Zcash wallet ready? One page for each Zcash network change, read from public source, and a payment link
+checker. Keyless and read-only: nothing here asks for a key or an account, and nothing you paste leaves the page.
 
 Live at https://cryppit.github.io/zcash-readiness/
 
 | Board | Question | Where |
 |---|---|---|
 | Sapling exit | Which wallets can show and move Sapling funds out before the proposed 12 January 2027 pause | [`sapling/`](sapling/) |
+| Payment links | Paste a `zcash:` link (ZIP 321): what it asks for, whether wallets accept it, whether your funds can pay it | [`link/`](link/) |
 | NU8 | Which wallets, signers, libraries and nodes build transactions for NU8 | [nu8-readiness](https://github.com/cryppit/nu8-readiness) |
 | NU7 | Which wallets and services were ready for NU7 | [nu7-readiness](https://github.com/cryppit/nu7-readiness) |
 
@@ -22,10 +23,18 @@ before the page is published. "Unknown" means we couldn't confirm it from public
 
 Source-checked is not the same as a real send: we read the code, we don't move funds.
 
+## The payment link checker
+
+The checks are [Zcash Send Guard](https://github.com/cryppit/zcash-send-guard) (MIT): its browser build is copied into
+[`sendguard/`](sendguard/) at a pinned commit, recorded with each file's SHA-256 in `sendguard/SOURCE.json`.
+`link.test.mjs` checks the files against it, checks that each example on the page gives the answer the page describes,
+and that the page loads only its own files under a strict CSP. To update, copy `site/lib/*.js` from a Send Guard
+commit and regenerate `SOURCE.json`.
+
 ## Run it
 
 ```
-node --test sapling.test.js data.test.js
+node --test sapling.test.js data.test.js link.test.mjs
 python3 -m http.server 8000   # then open http://localhost:8000/
 ```
 

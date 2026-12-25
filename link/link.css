@@ -1,0 +1,28 @@
+/* Payment link page: builds on ../style.css (tokens, header, panels, chips, facts). */
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.tool { margin-top: 24px; }
+.tool-title { margin: 0 0 10px; font-size: 18px; }
+.samples { margin: 10px 0 4px; }
+.samples .chip { cursor: pointer; font: 600 13px system-ui, sans-serif; padding: 5px 12px; }
+.samples .chip:hover { color: var(--ink); border-color: var(--lime); }
+.opts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 12px; margin-top: 14px; }
+.opts input[type="number"] { width: 100%; background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; font: inherit; }
+.caps { margin-top: 12px; color: var(--mute); font-size: 14px; }
+.caps summary { cursor: pointer; }
+.caps .cap { display: flex; gap: 8px; align-items: center; font-weight: 400; font-size: 14px; color: var(--ink); margin: 8px 0 0; }
+.results { display: grid; gap: 12px; margin-top: 16px; }
+.results:empty { display: none; }
+.res { background: var(--panel2); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; overflow-wrap: anywhere; }
+.res h3 { margin: 0 0 6px; font-size: 13px; font-weight: 600; color: var(--mute); }
+.res p { margin: 6px 0 0; font-size: 15px; }
+.res ul { margin: 6px 0 0; padding-left: 20px; font-size: 14px; color: #c9cdea; }
+.res .v { font-size: 18px; font-weight: 700; margin: 0; }
+.v-ok { color: var(--yes); } .v-warn { color: var(--warn); } .v-bad { color: #ff8f86; }
+.r-ok { border-color: rgba(54, 208, 122, 0.45); } .r-warn { border-color: rgba(242, 184, 74, 0.4); } .r-bad { border-color: rgba(255, 143, 134, 0.45); }
+.res dl { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 4px 14px; margin: 10px 0 0; font-size: 14px; }
+.res dt { color: var(--mute); }
+.res dd { margin: 0; }
+.res .addr { font: 13px/1.4 var(--mono); word-break: break-all; }
+.res .lbl { background: rgba(199, 242, 58, 0.1); border-radius: 6px; padding: 0 8px; }
+.res .rule, .res .unchecked { color: var(--mute); font-size: 12px; }
+@media (max-width: 480px) { .res dl { grid-template-columns: minmax(0, 1fr); } .res dt { margin-top: 6px; } }

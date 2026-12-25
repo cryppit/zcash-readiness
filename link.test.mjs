@@ -1,0 +1,56 @@
+// Run: node --test link.test.mjs
+// The payment link page: its vendored Send Guard build is intact, and the examples it offers give the answers the page
+// and its notes describe.
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { createHash } from "node:crypto";
+
+const here = (p) => new URL(p, import.meta.url);
+const { checkPaymentRequest } = await import("./sendguard/index.js");
+const { SAMPLES } = await import("./link/samples.js");
+
+test("the vendored Send Guard files match SOURCE.json", () => {
+  const src = JSON.parse(readFileSync(here("./sendguard/SOURCE.json"), "utf8"));
+  assert.match(src.commit, /^[0-9a-f]{40}$/);
+  for (const [f, sha] of Object.entries(src.files)) {
+    assert.equal(createHash("sha256").update(readFileSync(here(`./sendguard/${f}`))).digest("hex"), sha, f);
+  }
+});
+
+const MAIN = { network: "main", height: 3_685_100 };
+
+test("the shop example is valid and payable from any funds, with its memo as text", () => {
+  for (const funds of ["ironwood", "sapling", "transparent"]) {
+    const r = checkPaymentRequest(SAMPLES.good, { ...MAIN, funds });
+    assert.equal(r.payable, true, funds);
+    assert.equal(r.payments[0].payment.memoText, "Order 1042");
+    assert.equal(r.payments[0].payment.label, "Corner Shop");
+    assert.equal(r.payments[0].memoLost, false);
+  }
+});
+
+test("the old u1 example (Sapling + transparent) can't be paid after NU8 except from Sapling funds", () => {
+  assert.equal(checkPaymentRequest(SAMPLES.old, { ...MAIN, funds: "ironwood" }).payments[0].verdict.verdict, "cannot_pay_from_these_funds");
+  assert.equal(checkPaymentRequest(SAMPLES.old, { ...MAIN, funds: "transparent" }).payments[0].verdict.verdict, "cannot_pay_from_these_funds");
+  assert.equal(checkPaymentRequest(SAMPLES.old, { ...MAIN, funds: "sapling" }).payable, true);
+});
+
+test("the memo-to-TEX example is refused", () => {
+  const r = checkPaymentRequest(SAMPLES.memo, { ...MAIN, funds: "transparent" });
+  assert.equal(r.request.ok, false);
+  assert.deepEqual(r.request.problems.map((p) => p.code), ["memo_to_transparent"]);
+});
+
+test("the two-payment example: one shielded, one public, 1.5 ZEC in total", () => {
+  const r = checkPaymentRequest(SAMPLES.multi, { ...MAIN, funds: "ironwood" });
+  assert.deepEqual(r.payments.map((p) => p.verdict.lands), ["ironwood", "transparent"]);
+  assert.equal(r.totalZatoshis, 150_000_000n);
+});
+
+test("the page loads only its own files: a strict CSP and no inline script or style", () => {
+  const html = readFileSync(here("./link/index.html"), "utf8");
+  assert.match(html, /Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self';/);
+  assert.doesNotMatch(html, /<script>|<script type="module">|<style|style="/);
+  assert.match(html, /<script type="module" src="app\.js\?v=/);
+});

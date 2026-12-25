@@ -23,8 +23,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
-      - run: node --test sapling.test.js data.test.js
-      - run: mkdir -p _site && cp -r index.html style.css hub.css hub.js sapling.css sapling.js sapling-app.js icons data sapling _site/ && touch _site/.nojekyll
+      - run: node --test sapling.test.js data.test.js link.test.mjs
+      - run: mkdir -p _site && cp -r index.html style.css hub.css hub.js sapling.css sapling.js sapling-app.js icons data sapling link sendguard _site/ && touch _site/.nojekyll
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
