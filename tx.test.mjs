@@ -104,3 +104,16 @@ test("the page loads only its own files: a strict CSP and no inline script or st
   assert.doesNotMatch(html, /<script>|<script type="module">|<style|style="/);
   assert.match(html, /<script type="module" src="app\.js\?v=/);
 });
+
+test("the publish step copies every page folder, so no menu link lands on a 404", async () => {
+  const { readdirSync, existsSync } = await import("node:fs");
+  const yml = readFileSync(here("./.github/workflows/pages.yml"), "utf8");
+  const cp = yml.split("\n").find((l) => l.includes("cp -r") && l.includes("_site/"));
+  assert.ok(cp, "the workflow has a cp -r … _site/ step");
+  const copied = new Set(cp.replace(/.*cp -r/, "").replace(/_site\/.*/, "").trim().split(/\s+/));
+  const pages = readdirSync(here("./"), { withFileTypes: true })
+    .filter((d) => d.isDirectory() && !d.name.startsWith(".") && d.name !== "node_modules" && existsSync(here(`./${d.name}/index.html`)))
+    .map((d) => d.name);
+  assert.ok(pages.includes("tx"));
+  for (const p of pages) assert.ok(copied.has(p), `${p}/ has an index.html but the publish step doesn't copy it`);
+});
