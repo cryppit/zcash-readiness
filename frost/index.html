@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Get your ZEC out of FROST multisigs · Cryppit</title>
+<meta name="description" content="Which Zcash FROST multisig wallets have stopped new groups, warn holders and still let a group move its funds out, read from their public source. Keyless and read-only.">
+<link rel="icon" href="../icons/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="../icons/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#04061a">
+<link rel="stylesheet" href="../style.css?v=20261225a">
+<link rel="stylesheet" href="../sapling.css?v=20261223d">
+</head>
+<body data-page="home">
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="../" aria-label="Cryppit Zcash readiness"><img src="../icons/favicon.svg" alt="" width="28" height="28"><span>Crypp<b>it</b></span></a>
+    <nav class="suite" aria-label="Zcash readiness"><a href="../">Overview</a><a href="../sapling/">Sapling exit</a><a href="./" aria-current="page">FROST exit</a><a href="https://cryppit.github.io/nu8-readiness/">NU8</a><a href="https://cryppit.github.io/nu7-readiness/">NU7</a><a href="../link/">Payment links</a><a href="../tx/">Failed sends</a><a class="home" href="https://cryppit.github.io/">Cryppit home ↗</a></nav>
+    <span class="checked" id="top-checked"></span>
+  </div>
+  <nav class="tabs" aria-label="Sections"><div class="wrap"><a href="#dates">Dates</a><a href="#todo">What to do</a><a href="#board">Wallets</a></div></nav>
+</header>
+<main class="wrap">
+  <section class="hero">
+    <h1>Get your ZEC out of FROST multisigs</h1>
+    <p class="lede">On 23 December 2026 the Zcash Foundation asked everyone holding ZEC in a FROST multisig to move it out now. The first post-quantum upgrade planned for Zcash is not expected to include a way to spend funds held under FROST keys. This affects very few people: only a handful of wallets ever released FROST for Zcash. This page shows which of them still let a group move its funds out, and which have done what the Foundation asked of wallet teams, read from their public source.</p>
+    <div class="stamps"><span class="stamp">Source-checked, not real sends</span><span class="stamp">Keyless · read-only</span><span class="stamp">Only if you set up a multisig</span></div>
+  </section>
+
+  <section class="panel strip" aria-label="Board status">
+    <div class="strip-head"><span class="live"><i aria-hidden="true"></i><span id="live-text">Loading the list…</span></span></div>
+  </section>
+
+  <h2 id="dates">Dates that matter</h2>
+  <ol class="cards">
+    <li class="panel card"><h3><span class="cell c-passed" aria-hidden="true">✓</span>17 December 2026, block 3,685,000<span class="tag">Passed</span></h3><p>NU8 activated. Post-quantum transparent addresses (Bonsai) went live, including multisig ones. Software that doesn't know NU8 can't sign Zcash transactions.</p><p class="links"><a href="https://zips.z.cash/zip-0273" rel="noopener">ZIP 273</a> <a href="https://zips.z.cash/zip-0274" rel="noopener">ZIP 274</a></p></li>
+    <li class="panel card"><h3><span class="cell c-upcoming" aria-hidden="true">!</span>23 December 2026<span class="tag">Notice</span></h3><p>The Zcash Foundation asked FROST holders to move their funds out now, and wallet teams to stop new groups, warn holders and keep the way out.</p><p class="links"><a href="https://zfnd.org/frost-on-zcash-stop-new-deployments-and-move-funds-out-of-frost-multisigs/" rel="noopener">The notice</a> <a href="https://forum.zcashcommunity.com/t/60479" rel="noopener">Forum thread</a></p></li>
+    <li class="panel card"><h3><span class="cell c-proposed" aria-hidden="true">?</span>NU9, possibly NU10<span class="tag">No date yet</span></h3><p>An interim post-quantum shielded protocol, with a way to recover funds in regular (single-key) accounts. The notice says that way can't work for FROST groups, and shielded multisig is unlikely before well into 2027.</p><p class="links"><a href="https://zips.z.cash/zip-2005" rel="noopener">ZIP 2005</a></p></li>
+  </ol>
+
+  <h2 id="todo">What to do</h2>
+  <ul class="facts">
+    <li class="panel"><b>Check whether this is you</b>You have a FROST multisig only if you set one up, or joined one, with other signers, so that every spend needs several people or devices to approve it. The Foundation knows of Zkool, OpenPGP Wallet (with the frost-zec tool it uses), Zafe, Konclave and its own frost-client. If you never did that, you don't need to do anything here.</li>
+    <li class="panel"><b>Get your signers together for one more spend</b>Your group needs its usual threshold of signers. The Foundation says to use the release you already have and not wait for an update, since a later release may remove FROST. The one exception we found is below: check your wallet's row first, because a release that doesn't know NU8 can't sign at all.</li>
+    <li class="panel"><b>Send everything to a regular Ironwood account</b>An account with a single spending key, not a FROST group. Your funds stay shielded, and regular Ironwood accounts are the ones the planned recovery covers. You lose the multisig: there is no shielded threshold wallet the Foundation can recommend today.</li>
+    <li class="panel"><b>Or send to a post-quantum transparent multisig address</b>This keeps the rule that several signers approve each spend (ZIP 273), but the funds are no longer shielded: the address, the amounts and the balance are public. Your wallet has to support these addresses, and most don't yet.</li>
+    <li class="panel"><b>Confirm, then retire the group</b>Check that the full balance arrived before anyone deletes anything. After that, send nothing new to the group's address.</li>
+    <li class="panel"><b>"Quantum recoverable" doesn't change this</b>If your wallet calls a FROST group address quantum recoverable, that refers to a hybrid design the Foundation says will not now be deployed. Move the funds either way.</li>
+    <li class="panel"><b>Nobody needs your key share to help you</b>Treat any offer to move, recover or unfreeze FROST funds for you as a scam.</li>
+  </ul>
+
+  <h2 id="board">Wallets</h2>
+  <p class="sub"><b>Can move out</b> means the wallet's current release still spends from an existing FROST group and signs transactions since NU8. The three asks are the Foundation's: stop new groups, warn holders, keep the way out. Source-checked means we read the code, release notes or the maintainer's own post, not that we sent funds. A wallet that isn't listed wasn't checked; that is not a no.</p>
+  <div class="controls">
+    <input type="search" id="q" placeholder="Search a wallet" aria-label="Search the wallets" autocomplete="off">
+    <div class="chips" role="group" aria-label="Filter" id="filters"></div>
+  </div>
+  <div class="panel board">
+    <div class="board-head" aria-hidden="true"><span>Wallet</span><span>Move out</span><span>New groups · warning · PQ multisig</span><span>What we found</span><span>Evidence</span></div>
+    <div id="rows"><p class="empty">Loading the list…</p></div>
+  </div>
+  <div class="tally legend" id="legend"></div>
+
+  <footer>
+    <p id="checked">Last checked: …</p>
+    <p>What this page reads: its own data file. Every row was read by hand from public source, release notes or the maintainer's own post; each answer links the pinned commit, tag, release or post it comes from.</p>
+    <p>Not financial advice, and not affiliated with any wallet or with the Zcash Foundation. First version, December 2026. Run by <a href="https://github.com/cryppit">Cryppit</a>.</p>
+  </footer>
+</main>
+<script src="../frost.js?v=20261227a"></script>
+<script src="../frost-app.js?v=20261227a"></script>
+</body>
+</html>

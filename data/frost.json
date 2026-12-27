@@ -1,0 +1,487 @@
+{
+ "checked": "2026-12-27",
+ "rows": [
+  {
+   "id": "frost-client",
+   "name": "frost-client (ZF frost-tools)",
+   "kind": "Command-line tool",
+   "repo": "https://github.com/ZcashFoundation/frost-tools",
+   "latest": "No releases or tags; last commit 24 Dec 2026 (docs only), last code change 14 Oct 2026",
+   "maintained": "no (ZF: no longer supported)",
+   "new_groups_closed": "no",
+   "warns_users": "partial",
+   "move_out": "unknown",
+   "nu8_ready": "no",
+   "pays_pq_multisig": "no",
+   "notes": "The Foundation's own demo tools. On 24 Dec its README was marked unsupported, with a caution asking holders to move funds out, but the tools themselves, including DKG and the trusted dealer, are unchanged and print no warning. The repo's zcash-sign helper is locked to zcash_protocol 0.10.0 / zcash_primitives 0.29.0, which don't know NU8, so as published it can't build a Mainnet transaction. We didn't check whether frost-client can co-sign a sighash made by another, NU8-ready tool.",
+   "evidence": [
+    {
+     "label": "README.md L3-8 at commit ac61c19: 'This project is no longer supported'; ZF asks holders to move funds out",
+     "url": "https://github.com/ZcashFoundation/frost-tools/blob/ac61c198e3614cee80f75513c4d700c0e3ef47d8/README.md#L3-L8",
+     "checked": "2026-12-27",
+     "supports": [
+      "warns_users"
+     ]
+    },
+    {
+     "label": "Commit ac61c19 (24 Dec 2026): changes only dependabot.yml, AGENTS.md, CONTRIBUTING.md and README.md, no code",
+     "url": "https://github.com/ZcashFoundation/frost-tools/commit/ac61c198e3614cee80f75513c4d700c0e3ef47d8",
+     "checked": "2026-12-27",
+     "supports": [
+      "new_groups_closed",
+      "warns_users"
+     ]
+    },
+    {
+     "label": "Cargo.lock L5129-5130 and L5182-5183: zcash_primitives 0.29.0, zcash_protocol 0.10.0",
+     "url": "https://github.com/ZcashFoundation/frost-tools/blob/ac61c198e3614cee80f75513c4d700c0e3ef47d8/Cargo.lock#L5182-L5183",
+     "checked": "2026-12-27",
+     "supports": [
+      "nu8_ready",
+      "pays_pq_multisig"
+     ]
+    },
+    {
+     "label": "docs.rs zcash_protocol 0.10.0 consensus.rs: has Nu7 but no Nu8 and no branch id 0x42E13092",
+     "url": "https://docs.rs/crate/zcash_protocol/0.10.0/source/src/consensus.rs",
+     "checked": "2026-12-27",
+     "supports": [
+      "nu8_ready",
+      "pays_pq_multisig"
+     ]
+    },
+    {
+     "label": "zcash-sign/src/sign.rs L71-93: the sighash comes from the PCZT's transaction effects, built with the locked pre-NU8 crates",
+     "url": "https://github.com/ZcashFoundation/frost-tools/blob/ac61c198e3614cee80f75513c4d700c0e3ef47d8/zcash-sign/src/sign.rs#L71-L93",
+     "checked": "2026-12-27",
+     "supports": [
+      "nu8_ready"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "frost-zec",
+   "name": "frost-zec",
+   "kind": "Command-line tool",
+   "repo": "https://github.com/OpenPGP-Wallet/frost-zec",
+   "latest": "0.3.0, 25 Dec 2026",
+   "maintained": "retired for new use; still updated so groups can move funds out (last push 26 Dec 2026)",
+   "new_groups_closed": "yes",
+   "warns_users": "yes",
+   "move_out": "yes",
+   "nu8_ready": "yes",
+   "pays_pq_multisig": "no",
+   "notes": "0.3.0 on crates.io refuses keygen, interop dkg, qr setup and qr recover on Mainnet, and prints a warning every time it shows or uses a Mainnet group. Older crates.io versions don't know NU8 and refuse to sign, so holders must update first. The co-signer refuses any transaction with a transparent part, and post-quantum (ZIP 273) outputs sit in a transaction's transparent part, so it can't pay a post-quantum multisig address. The repo has no git tags; crates.io records the build commit 4d42dd1.",
+   "evidence": [
+    {
+     "label": "crates.io frost-zec 0.3.0 (published 25 Dec 2026)",
+     "url": "https://crates.io/crates/frost-zec/0.3.0",
+     "checked": "2026-12-27",
+     "supports": [
+      "new_groups_closed",
+      "nu8_ready"
+     ]
+    },
+    {
+     "label": "docs.rs .cargo_vcs_info.json for 0.3.0: built from commit 4d42dd1dc40a0a11aea22b417ea2836f2e29edf8",
+     "url": "https://docs.rs/crate/frost-zec/0.3.0/source/.cargo_vcs_info.json",
+     "checked": "2026-12-27",
+     "supports": [
+      "new_groups_closed",
+      "warns_users",
+      "move_out",
+      "nu8_ready",
+      "pays_pq_multisig"
+     ]
+    },
+    {
+     "label": "src/main.rs L45-48 and L77-106 at the 0.3.0 commit: NO_NEW_MAINNET_GROUP refusal, warn_mainnet_group prints a warning on Mainnet, and an existing group still signs",
+     "url": "https://github.com/OpenPGP-Wallet/frost-zec/blob/4d42dd1dc40a0a11aea22b417ea2836f2e29edf8/src/main.rs#L77-L106",
+     "checked": "2026-12-27",
+     "supports": [
+      "new_groups_closed",
+      "warns_users",
+      "move_out"
+     ]
+    },
+    {
+     "label": "README.md L34-39 at the 0.3.0 commit: an existing group still signs; 0.3.0 or later is needed because it knows NU8",
+     "url": "https://github.com/OpenPGP-Wallet/frost-zec/blob/4d42dd1dc40a0a11aea22b417ea2836f2e29edf8/README.md#L34-L39",
+     "checked": "2026-12-27",
+     "supports": [
+      "move_out",
+      "nu8_ready"
+     ]
+    },
+    {
+     "label": "Cargo.toml L15-17 and L44-46: 'The NU8 releases of the Zcash libraries' (zcash_protocol 0.12.1, zcash_primitives 0.32.1)",
+     "url": "https://github.com/OpenPGP-Wallet/frost-zec/blob/4d42dd1dc40a0a11aea22b417ea2836f2e29edf8/Cargo.toml#L15-L46",
+     "checked": "2026-12-27",
+     "supports": [
+      "nu8_ready"
+     ]
+    },
+    {
+     "label": "src/check.rs L360-375: the co-signer refuses any PCZT with transparent, Sapling or Orchard parts",
+     "url": "https://github.com/OpenPGP-Wallet/frost-zec/blob/4d42dd1dc40a0a11aea22b417ea2836f2e29edf8/src/check.rs#L360-L375",
+     "checked": "2026-12-27",
+     "supports": [
+      "pays_pq_multisig"
+     ]
+    },
+    {
+     "label": "Forum post 8 (maintainer Khadim's statement): 0.3.0 creates no new Mainnet groups, warns, still moves funds out; older versions refuse to sign",
+     "url": "https://forum.zcashcommunity.com/t/60479/8",
+     "checked": "2026-12-27",
+     "supports": [
+      "new_groups_closed",
+      "warns_users",
+      "move_out",
+      "nu8_ready"
+     ]
+    },
+    {
+     "label": "Transaction c8bf49fc from post 8: mined at block 3,714,966 on 25 Dec 2026",
+     "url": "https://blockchair.com/zcash/transaction/c8bf49fc1980a61c3ea6fe0006607ad592846146d16d8fbc37b6e9dfd6cf0192",
+     "checked": "2026-12-27",
+     "supports": [
+      "move_out",
+      "nu8_ready"
+     ]
+    },
+    {
+     "label": "Transaction f1b4da01 from post 8 (the lost-device case): mined at block 3,714,978 on 25 Dec 2026",
+     "url": "https://blockchair.com/zcash/transaction/f1b4da01acd599f51b924cb79ea3eb7771e4384a58f11e1ee091306106eb122d",
+     "checked": "2026-12-27",
+     "supports": [
+      "move_out",
+      "nu8_ready"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "konclave",
+   "name": "Konclave",
+   "kind": "Vault app",
+   "repo": "https://github.com/deegalabs/konclave",
+   "latest": "0.27.3, 24 Dec 2026",
+   "maintained": "yes (last push 26 Dec 2026)",
+   "new_groups_closed": "yes",
+   "warns_users": "yes",
+   "move_out": "partial",
+   "nu8_ready": "yes",
+   "pays_pq_multisig": "unknown",
+   "notes": "0.27.3 closes creating and joining vaults in the app and puts a notice on every mainnet vault that can't be closed, but the coordinator did not change, so an older copy of the app can still create a vault. Private vaults can still pay out (0.27.2 and later know NU8); a vault marked Open cannot sign a payment in this version. GitHub marks the release as a pre-release.",
+   "evidence": [
+    {
+     "label": "Konclave v0.27.3 release notes: creating new vaults is closed, every mainnet vault carries a notice, and existing vaults can still pay and move funds out (except Open vaults)",
+     "url": "https://github.com/deegalabs/konclave/releases/tag/v0.27.3",
+     "checked": "2026-12-27",
+     "supports": [
+      "new_groups_closed",
+      "warns_users",
+      "move_out"
+     ]
+    },
+    {
+     "label": "ui/src/create-rule.ts L9-17 at the v0.27.3 commit: creationClosed() always returns true, with no setting to reopen it; the comment says the coordinator is unchanged",
+     "url": "https://github.com/deegalabs/konclave/blob/170a631bada9b81a053f23cedbc71d6ba6a45165/ui/src/create-rule.ts#L9-L17",
+     "checked": "2026-12-27",
+     "supports": [
+      "new_groups_closed"
+     ]
+    },
+    {
+     "label": "ui/src/i18n/en.ts L287-299: notice text ('move it out now ... will likely be frozen') and 'Creating new vaults is closed'",
+     "url": "https://github.com/deegalabs/konclave/blob/170a631bada9b81a053f23cedbc71d6ba6a45165/ui/src/i18n/en.ts#L287-L299",
+     "checked": "2026-12-27",
+     "supports": [
+      "warns_users",
+      "new_groups_closed",
+      "move_out"
+     ]
+    },
+    {
+     "label": "ui/src/TestAmounts.tsx L32-58: the standing notice can't be dismissed and is shown on mainnet vaults",
+     "url": "https://github.com/deegalabs/konclave/blob/170a631bada9b81a053f23cedbc71d6ba6a45165/ui/src/TestAmounts.tsx#L32-L58",
+     "checked": "2026-12-27",
+     "supports": [
+      "warns_users"
+     ]
+    },
+    {
+     "label": "CHANGELOG.md L73-83 (0.27.2, 16 Dec): the shared crates link the NU8 backport of librustzcash",
+     "url": "https://github.com/deegalabs/konclave/blob/170a631bada9b81a053f23cedbc71d6ba6a45165/CHANGELOG.md#L73-L83",
+     "checked": "2026-12-27",
+     "supports": [
+      "nu8_ready"
+     ]
+    },
+    {
+     "label": "Cargo.toml L50-69: NU8 [patch.crates-io] pins 14 librustzcash crates to one rev (ZIP 280, block 3,685,000)",
+     "url": "https://github.com/deegalabs/konclave/blob/170a631bada9b81a053f23cedbc71d6ba6a45165/Cargo.toml#L50-L69",
+     "checked": "2026-12-27",
+     "supports": [
+      "nu8_ready"
+     ]
+    },
+    {
+     "label": "Forum post 6 (maintainer danielgorgonha's statement): 0.27.3 closes creation and joining, warns on every mainnet vault, and a payment out of their own vault was mined in block 3,709,193",
+     "url": "https://forum.zcashcommunity.com/t/60479/6",
+     "checked": "2026-12-27",
+     "supports": [
+      "new_groups_closed",
+      "warns_users",
+      "move_out"
+     ]
+    },
+    {
+     "label": "Transaction 4fcd8697 from post 6: mined at block 3,709,193 on 24 Dec 2026, after NU8 (we can't see that it spends from a vault)",
+     "url": "https://blockchair.com/zcash/transaction/4fcd8697cb6f45253ad729ad29c61692bad46d1e5ca5a406874f5a248bd319ec",
+     "checked": "2026-12-27",
+     "supports": [
+      "nu8_ready",
+      "move_out"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "openpgp-wallet",
+   "name": "OpenPGP Wallet",
+   "kind": "Wallet",
+   "repo": "https://github.com/OpenPGP-Wallet/openpgp-wallet",
+   "latest": "2.22.1, 26 Dec 2026",
+   "maintained": "yes (last push 26 Dec 2026)",
+   "new_groups_closed": "yes",
+   "warns_users": "yes",
+   "move_out": "yes",
+   "nu8_ready": "yes",
+   "pays_pq_multisig": "no",
+   "notes": "Since 2.22.0 the FROST tab no longer creates or recovers an account on Mainnet. A Mainnet FROST card shows a warning and offers one action: 'Move everything to my ZEC account', which pays only to the profile's own shielded ZEC account. 2.22.1 lets an account that received more than four payments be emptied in several transfers. The release notes say the move-out was tested only on testnet, and the co-signer must be frost-zec 0.3.0 or later. Windows only.",
+   "evidence": [
+    {
+     "label": "OpenPGP Wallet v2.22.1 release notes: install it and move FROST funds to the ordinary ZEC account; tested on testnet with frost-zec 0.3.0",
+     "url": "https://github.com/OpenPGP-Wallet/openpgp-wallet/releases/tag/v2.22.1",
+     "checked": "2026-12-27",
+     "supports": [
+      "move_out",
+      "warns_users"
+     ]
+    },
+    {
+     "label": "CHANGELOG.md L36-47 (2.22.0): FROST is retired on Mainnet; no new or recovered account; the card warns and offers only 'Move everything to my ZEC account'",
+     "url": "https://github.com/OpenPGP-Wallet/openpgp-wallet/blob/v2.22.1/CHANGELOG.md#L36-L47",
+     "checked": "2026-12-27",
+     "supports": [
+      "new_groups_closed",
+      "warns_users",
+      "move_out"
+     ]
+    },
+    {
+     "label": "CHANGELOG.md L10-30 (2.22.1): accounts with more than four payments can be emptied",
+     "url": "https://github.com/OpenPGP-Wallet/openpgp-wallet/blob/v2.22.1/CHANGELOG.md#L10-L30",
+     "checked": "2026-12-27",
+     "supports": [
+      "move_out"
+     ]
+    },
+    {
+     "label": "CHANGELOG.md L97-103 (2.21.0): Zcash libraries and frost-zec move to NU8; FROST sends mined as NU8 transactions on testnet",
+     "url": "https://github.com/OpenPGP-Wallet/openpgp-wallet/blob/v2.22.1/CHANGELOG.md#L97-L103",
+     "checked": "2026-12-27",
+     "supports": [
+      "nu8_ready"
+     ]
+    },
+    {
+     "label": "core/src/zcash_frost.rs L950-981: NO_NEW_MAINNET_ACCOUNT and refuse_new_mainnet_account(), called by setup_start",
+     "url": "https://github.com/OpenPGP-Wallet/openpgp-wallet/blob/v2.22.1/core/src/zcash_frost.rs#L950-L981",
+     "checked": "2026-12-27",
+     "supports": [
+      "new_groups_closed"
+     ]
+    },
+    {
+     "label": "app/src/main.js L2121-2122 and L10400-10411: Mainnet FROST card shows 'frost.mainRetired' ('To empty: ZEC left in this account may be frozen ...') and only the move-out button",
+     "url": "https://github.com/OpenPGP-Wallet/openpgp-wallet/blob/v2.22.1/app/src/main.js#L10400-L10411",
+     "checked": "2026-12-27",
+     "supports": [
+      "warns_users",
+      "move_out"
+     ]
+    },
+    {
+     "label": "app/src-tauri/src/frost.rs L536-549 and L855-869: move-out goes only to this wallet's own account; an ordinary send is refused on Mainnet",
+     "url": "https://github.com/OpenPGP-Wallet/openpgp-wallet/blob/v2.22.1/app/src-tauri/src/frost.rs#L536-L549",
+     "checked": "2026-12-27",
+     "supports": [
+      "move_out",
+      "pays_pq_multisig"
+     ]
+    },
+    {
+     "label": "core/src/zcash_frost.rs L1825-1833: the co-signer accepts only unified addresses with an Orchard receiver; transparent addresses are refused",
+     "url": "https://github.com/OpenPGP-Wallet/openpgp-wallet/blob/v2.22.1/core/src/zcash_frost.rs#L1825-L1833",
+     "checked": "2026-12-27",
+     "supports": [
+      "pays_pq_multisig"
+     ]
+    },
+    {
+     "label": "Cargo.toml L105-122: librustzcash crates pinned to a commit that sets the NU8 Mainnet height 3,685,000",
+     "url": "https://github.com/OpenPGP-Wallet/openpgp-wallet/blob/v2.22.1/Cargo.toml#L105-L122",
+     "checked": "2026-12-27",
+     "supports": [
+      "nu8_ready"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "zafe",
+   "name": "Zafe",
+   "kind": "Vault app",
+   "repo": "https://github.com/zafe-cash/zafe",
+   "latest": "0.1.33 (mainnet beta), 25 Dec 2026",
+   "maintained": "yes (last push 26 Dec 2026)",
+   "new_groups_closed": "yes",
+   "warns_users": "yes",
+   "move_out": "yes",
+   "nu8_ready": "yes",
+   "pays_pq_multisig": "unknown",
+   "notes": "The mainnet 0.1.33 build can't create or join vaults: the /create and /join routes show a 'No new vaults for now' screen unless the app is built with ZAFE_NEW_VAULTS, which the mainnet release workflow doesn't set. Home shows a 'Move your money out now' card, and 'Send all' empties the vault; 0.1.31 (21 Dec) was the NU8 update. It's an Android APK, flagged as a pre-release on GitHub, with no external audit yet.",
+   "evidence": [
+    {
+     "label": "Zafe mainnet-v0.1.33 release notes: move your money out now; payments still work; Send all; Zafe no longer creates or joins vaults",
+     "url": "https://github.com/zafe-cash/zafe/releases/tag/mainnet-v0.1.33",
+     "checked": "2026-12-27",
+     "supports": [
+      "new_groups_closed",
+      "warns_users",
+      "move_out"
+     ]
+    },
+    {
+     "label": "Zafe mainnet-v0.1.31 release notes: 'Ready for NU8: older versions can't send'",
+     "url": "https://github.com/zafe-cash/zafe/releases/tag/mainnet-v0.1.31",
+     "checked": "2026-12-27",
+     "supports": [
+      "nu8_ready"
+     ]
+    },
+    {
+     "label": "app/lib/src/features/old_vault/old_vault_notice.dart L31: kNewVaults = bool.fromEnvironment('ZAFE_NEW_VAULTS') (false by default)",
+     "url": "https://github.com/zafe-cash/zafe/blob/e7d0535928d49955f9b65a6370498735fecb4ccc/app/lib/src/features/old_vault/old_vault_notice.dart#L31",
+     "checked": "2026-12-27",
+     "supports": [
+      "new_groups_closed"
+     ]
+    },
+    {
+     "label": "app/lib/src/app.dart L293-306: /create and /join show NewVaultsStoppedScreen unless kNewVaults",
+     "url": "https://github.com/zafe-cash/zafe/blob/e7d0535928d49955f9b65a6370498735fecb4ccc/app/lib/src/app.dart#L293-L306",
+     "checked": "2026-12-27",
+     "supports": [
+      "new_groups_closed"
+     ]
+    },
+    {
+     "label": ".github/workflows/release-mainnet.yml L132-134: the mainnet build defines ZAFE_NETWORK, ZAFE_LINK_HOST and ZAFE_VERSION, but not ZAFE_NEW_VAULTS",
+     "url": "https://github.com/zafe-cash/zafe/blob/e7d0535928d49955f9b65a6370498735fecb4ccc/.github/workflows/release-mainnet.yml#L132-L134",
+     "checked": "2026-12-27",
+     "supports": [
+      "new_groups_closed"
+     ]
+    },
+    {
+     "label": "app/lib/src/features/old_vault/old_vault_words.dart L5-8 and L40-52: the 'can't be recovered' warning and the 'No new vaults for now' text",
+     "url": "https://github.com/zafe-cash/zafe/blob/e7d0535928d49955f9b65a6370498735fecb4ccc/app/lib/src/features/old_vault/old_vault_words.dart#L5-L52",
+     "checked": "2026-12-27",
+     "supports": [
+      "warns_users",
+      "new_groups_closed"
+     ]
+    },
+    {
+     "label": "app/lib/src/features/old_vault/old_vault_notice.dart L246-260: OldVaultCard shows the 'Move your money out now' title with the warning",
+     "url": "https://github.com/zafe-cash/zafe/blob/e7d0535928d49955f9b65a6370498735fecb4ccc/app/lib/src/features/old_vault/old_vault_notice.dart#L246-L260",
+     "checked": "2026-12-27",
+     "supports": [
+      "warns_users",
+      "move_out"
+     ]
+    },
+    {
+     "label": "docs/old-vaults-plan.md L16-28 (team's plan for 0.1.33): Home card, Send all, creating and joining off, monthly notification",
+     "url": "https://github.com/zafe-cash/zafe/blob/e7d0535928d49955f9b65a6370498735fecb4ccc/docs/old-vaults-plan.md#L16-L28",
+     "checked": "2026-12-27",
+     "supports": [
+      "warns_users",
+      "move_out",
+      "new_groups_closed"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "zkool",
+   "name": "Zkool",
+   "kind": "Wallet",
+   "repo": "https://github.com/hhanh00/zkool2",
+   "latest": "6.42.0, 26 Dec 2026",
+   "maintained": "yes (last push 27 Dec 2026)",
+   "new_groups_closed": "no",
+   "warns_users": "unknown",
+   "move_out": "yes",
+   "nu8_ready": "yes",
+   "pays_pq_multisig": "no",
+   "notes": "In 6.42.0 a new FROST group can still be started on Mainnet: set_dkg_params doesn't check the network, and the DKG page has no Mainnet gate. An existing group can still sign ordinary payments, and 6.40.1 added NU8. Ordinary accounts can pay post-quantum addresses since 6.40.1, but a FROST group is refused ('a FROST group cannot pay yet'). We didn't find an in-app warning for group holders, but we didn't read every screen, so that cell is not confirmed.",
+   "evidence": [
+    {
+     "label": "Zkool zkool-v6.40.1 release notes: 'support the NU8 network upgrade', 'activate NU8 on mainnet at height 3,685,000', 'pay post-quantum addresses'",
+     "url": "https://github.com/hhanh00/zkool2/releases/tag/zkool-v6.40.1",
+     "checked": "2026-12-27",
+     "supports": [
+      "nu8_ready"
+     ]
+    },
+    {
+     "label": "rust/src/frost/dkg/mod.rs L672-713 at v6.42.0: set_dkg_params takes `_network` and never checks it; only parameter and session checks",
+     "url": "https://github.com/hhanh00/zkool2/blob/7cb233f606a5d16079009469b2d63d627dfc6128/rust/src/frost/dkg/mod.rs#L672-L713",
+     "checked": "2026-12-27",
+     "supports": [
+      "new_groups_closed"
+     ]
+    },
+    {
+     "label": "rust/src/api/frost.rs L369-389: init_sign, the FROST signing flow for a group PCZT",
+     "url": "https://github.com/hhanh00/zkool2/blob/7cb233f606a5d16079009469b2d63d627dfc6128/rust/src/api/frost.rs#L369-L389",
+     "checked": "2026-12-27",
+     "supports": [
+      "move_out"
+     ]
+    },
+    {
+     "label": "lib/pages/dkg.dart at v6.42.0: the DKG page has no Mainnet gate",
+     "url": "https://github.com/hhanh00/zkool2/blob/7cb233f606a5d16079009469b2d63d627dfc6128/lib/pages/dkg.dart",
+     "checked": "2026-12-27",
+     "supports": [
+      "new_groups_closed"
+     ]
+    },
+    {
+     "label": "rust/src/pay/plan.rs L1128-1163: check_can_use_v7 refuses v7 for FROST groups ('a FROST group cannot pay yet' for a post-quantum address)",
+     "url": "https://github.com/hhanh00/zkool2/blob/7cb233f606a5d16079009469b2d63d627dfc6128/rust/src/pay/plan.rs#L1128-L1163",
+     "checked": "2026-12-27",
+     "supports": [
+      "pays_pq_multisig"
+     ]
+    }
+   ]
+  }
+ ]
+}
