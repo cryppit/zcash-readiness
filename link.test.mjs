@@ -30,10 +30,13 @@ test("the shop example is valid and payable from any funds, with its memo as tex
   }
 });
 
-test("the old u1 example (Sapling + transparent) can't be paid after NU8 except from Sapling funds", () => {
-  assert.equal(checkPaymentRequest(SAMPLES.old, { ...MAIN, funds: "ironwood" }).payments[0].verdict.verdict, "cannot_pay_from_these_funds");
-  assert.equal(checkPaymentRequest(SAMPLES.old, { ...MAIN, funds: "transparent" }).payments[0].verdict.verdict, "cannot_pay_from_these_funds");
-  assert.equal(checkPaymentRequest(SAMPLES.old, { ...MAIN, funds: "sapling" }).payable, true);
+test("the old u1 example (Sapling + transparent) after NU8: Sapling funds pay its Sapling receiver, other funds its transparent one, in public (ZIP 316)", () => {
+  for (const funds of ["ironwood", "transparent"]) {
+    const v = checkPaymentRequest(SAMPLES.old, { ...MAIN, funds }).payments[0].verdict;
+    assert.deepEqual([v.verdict, v.lands, v.fallback], ["pay_public", "transparent", true], funds);
+  }
+  const v = checkPaymentRequest(SAMPLES.old, { ...MAIN, funds: "sapling" }).payments[0].verdict;
+  assert.deepEqual([v.verdict, v.lands], ["pay", "sapling"]);
 });
 
 test("the memo-to-TEX example is refused", () => {

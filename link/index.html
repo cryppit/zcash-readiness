@@ -97,7 +97,7 @@
   <h2 id="how">How it decides</h2>
   <ul class="facts">
     <li class="panel"><b>Is the link valid?</b>It is marked invalid where ZIP 321 says a wallet must refuse it, or where wallets built on librustzcash's <span class="mono">zip321</span> crate refuse it. Each reason says which. Examples: a memo for a transparent or TEX address, an amount with a comma or more than 8 decimals, a missing address, a parameter given twice.</li>
-    <li class="panel"><b>Will the payment work?</b>Each payment then gets the same answer as Zcash Send Guard gives for the address: whether your funds can pay it, and whether it lands shielded or public. Since NU8, for example, a Sapling receiver can only be paid from Sapling funds (ZIP 219).</li>
+    <li class="panel"><b>Will the payment work?</b>Each payment then gets the same answer as Zcash Send Guard gives for the address: whether your funds can pay it, and whether it lands shielded or public. Since NU8, for example, a Sapling receiver can only be paid from Sapling funds (ZIP 219); a unified address that also has a transparent receiver is then paid there, in public (ZIP 316).</li>
     <li class="panel"><b>Labels and messages are unchecked</b>Whoever made the link wrote them. Check the address, not the label.</li>
     <li class="panel"><b>What it doesn't do</b>It never sees keys or balances, and it doesn't send anything. A QR image is read by your browser's own barcode reader, on your device. It doesn't check Custom Asset (<span class="mono">req-asset</span>) payments, which those wallets refuse today.</li>
   </ul>
