@@ -24,6 +24,7 @@ const TODO = {
   node_behind: "Send through another server (many wallets let you change it in settings), or ask the server's operator to update or finish syncing.",
   wrong_version_group: "The app built a malformed transaction. Report it to the app's developers and include this check.",
   expiry_too_high: "The app built a malformed transaction. Report it to the app's developers and include this check.",
+  bad_transaction: "The app built a malformed transaction. Report it to the app's developers and include this check.",
 };
 
 function status(text, err = false) {
@@ -112,7 +113,7 @@ function receipt(r, height, close) {
 
 function explainCard(e, raw) {
   const tone = e.code === "unknown" ? "v-warn" : "v-bad";
-  const title = { outdated_app: "The app needs an update", node_behind: "The server is behind", expired: "The transaction expired", unknown: "Not an error we know" }[e.code];
+  const title = { outdated_app: "The app needs an update", node_behind: "The server is behind", expired: "The transaction expired", bad_transaction: "The app built a transaction no node accepts", unknown: "Not an error we know" }[e.code];
   const msg = e.message ?? "We won't guess at it. Search for the exact text, or ask the app's support.";
   return `<p class="verdict2 ${tone}">${esc(title)}</p>
     <p class="msg">${esc(msg)}</p>

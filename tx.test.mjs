@@ -46,6 +46,18 @@ test("the NU8 example refused for its branch ID by a server still on an older up
   assert.equal(e.appUpgrade, "NU8");
 });
 
+test("the explanation card has a title and a what-to-do line for every code explainSendError returns", () => {
+  // Send Guard's SendErrorExplanation codes; "unknown" has a title but no what-to-do (the page says it won't guess).
+  const app = readFileSync(here("./tx/app.js"), "utf8");
+  const titles = app.slice(app.indexOf("const title = {"), app.indexOf("}[e.code]"));
+  const todo = app.slice(app.indexOf("const TODO = {"), app.indexOf("};", app.indexOf("const TODO = {")));
+  for (const code of ["outdated_app", "node_behind", "expired", "bad_transaction", "unknown"]) {
+    assert.match(titles, new RegExp(`\\b${code}: "`), `title for ${code}`);
+    if (code !== "unknown") assert.match(todo, new RegExp(`\\b${code}: `), `what to do for ${code}`);
+  }
+  assert.match(readFileSync(here("./sendguard/upgrade.js"), "utf8"), /"outdated_app" \| "node_behind" \| "expired" \| "bad_transaction" \| "unknown"|code: "bad_transaction"/);
+});
+
 const STATUS = { network: "main", tip: 3_714_605, checkedAt: "2026-12-25T17:03:33.338Z", verdict: "clean", errors: [], blocks: { scannedThisRun: 2_148 } };
 
 test("height estimate: the Canary's tip plus one block per 25 seconds (since NU7), plus the next block", () => {
