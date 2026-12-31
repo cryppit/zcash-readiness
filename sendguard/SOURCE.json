@@ -1,6 +1,6 @@
 {
   "source": "https://github.com/cryppit/zcash-send-guard",
-  "commit": "ffa9d408b61390bea983a55850e60b4a75cad1cd",
+  "commit": "592f51a6565d5d3badfe72efee726b3c8d3aa66e",
   "path": "site/lib",
   "license": "MIT",
   "files": {
@@ -11,7 +11,7 @@
     "pool.js": "cfce8da22974969cbe7120cf7b9bee164d7798d18a3a741dec6cda6cb627e667",
     "primitives.js": "2481ea7eb297fb6144d2773313db5726612bbd5f91c4264d5cd9a6cc25aaf4a6",
     "rebuild.js": "27d4f95d3e21b5d33a8e6911d3f1f539e3723fb97101856719695dc586cc70bf",
-    "upgrade.js": "96454447d8daaf2c049234dab71cc269dda7884bcb9531e740e5ce920a54a889",
+    "upgrade.js": "a5e736c742993b4c8174e2494744a9b60f28cb8a813ce346a22495d09b7ff870",
     "zip321.js": "57d370e90cc1f2a121f3e1070b2a4171a8dd7dda160a0db89da798611a806af6"
   }
 }
