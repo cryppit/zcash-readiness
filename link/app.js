@@ -4,6 +4,7 @@
 import { checkPaymentRequest } from "../sendguard/index.js";
 import { SAMPLES } from "./samples.js";
 import { tokenize, pointsAt } from "./xray.js";
+import { skippedLines } from "./skipped.js";
 
 const $ = (id) => document.getElementById(id);
 const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -147,6 +148,7 @@ function run(fromInput = false) {
       <p class="verdict2 v-${tone(v.verdict)}">${esc(WORDS[v.verdict] ?? v.verdict)}</p>
       <dl>
         <dt>To</dt><dd class="addr">${esc(p.address)}</dd>
+        ${v.skipped?.length ? `<dt>Passed over</dt><dd><ul class="skipped">${skippedLines(v.skipped).map((l) => `<li>${esc(l)}</li>`).join("")}</ul></dd>` : ""}
         ${p.label !== null ? `<dt>Label</dt><dd><span class="lbl">${esc(p.label)}</span> <span class="unchecked">written by the link's maker, not checked</span></dd>` : ""}
         ${p.memo !== null ? `<dt>Memo</dt><dd><span class="memo">${p.memoText !== null ? esc(p.memoText) || "(empty)" : `${p.memo.length} bytes, not text`}</span></dd>` : ""}
         ${p.message !== null ? `<dt>Message</dt><dd>${esc(p.message)}</dd>` : ""}
@@ -170,7 +172,8 @@ function copySummary(r, headline) {
   const lines = [`Zcash payment link check: ${headline}.`];
   if (r.request.ok) {
     for (const { payment: p, verdict: v } of r.payments) {
-      lines.push(`- ${p.amount ?? "any amount"} ZEC to ${p.address}: ${WORDS[v.verdict] ?? v.verdict}`);
+      const over = v.skipped?.length ? ` (passed over: ${skippedLines(v.skipped).join("; ")})` : "";
+      lines.push(`- ${p.amount ?? "any amount"} ZEC to ${p.address}: ${WORDS[v.verdict] ?? v.verdict}${over}`);
     }
     lines.push(`Total: ${zecOf(r.totalZatoshis)} ZEC. Checked as paid from ${FUNDS[funds()][1].replace("Your", "your")} (${FUNDS[funds()][2]}).`);
   } else {

@@ -85,3 +85,31 @@ test("X-ray: Send Guard's problems point at the right tokens", async () => {
   const hit2 = tokenize("zcash:?amount.3=1").filter((t) => missing.problems.some((p) => pointsAt(t, p)));
   assert.ok(hit2.length >= 3, "a missing address lights up the whole payment");
 });
+
+// "Passed over": the receivers of a unified address Send Guard skipped before the one it pays, and why, in words.
+const { skippedLines } = await import("./link/skipped.js");
+
+test("passed over: the old u1 example paid from shielded funds after NU8 names its Sapling receiver and why", () => {
+  const v = checkPaymentRequest(SAMPLES.old, { ...MAIN, funds: "ironwood" }).payments[0].verdict;
+  assert.deepEqual(skippedLines(v.skipped), ["Sapling receiver: since NU8 it can only be paid from Sapling funds"]);
+  const s = checkPaymentRequest(SAMPLES.old, { ...MAIN, funds: "sapling" }).payments[0].verdict;
+  assert.deepEqual(skippedLines(s.skipped), [], "nothing passed over when the Sapling receiver is paid");
+});
+
+test("passed over: every reason Send Guard can give has words, in the order given", () => {
+  const all = ["pool_frozen", "pool_closed", "sender_cannot_build", "funds_not_allowed", "coinbase_not_allowed"];
+  const lines = skippedLines(all.map((reason) => ({ receiver: "orchard", reason })));
+  assert.equal(lines.length, all.length);
+  for (const l of lines) {
+    assert.match(l, /^Orchard receiver: [a-z]/);
+    assert.doesNotMatch(l, /_/, "no raw reason codes on the page");
+  }
+  assert.deepEqual(skippedLines(undefined), []);
+});
+
+test("passed over: the page shows the lines on each payment card and in the copied summary", () => {
+  const app = readFileSync(here("./link/app.js"), "utf8");
+  assert.match(app, /import \{ skippedLines \} from "\.\/skipped\.js";/);
+  assert.match(app, /<dt>Passed over<\/dt>/);
+  assert.match(app, /passed over: \$\{/);
+});

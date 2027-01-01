@@ -29,8 +29,9 @@ Source-checked is not the same as a real send: we read the code, we don't move f
 The checks are [Zcash Send Guard](https://github.com/cryppit/zcash-send-guard) (MIT): its browser build is copied into
 [`sendguard/`](sendguard/) at a pinned commit, recorded with each file's SHA-256 in `sendguard/SOURCE.json`.
 `link.test.mjs` checks the files against it, checks that each example on the page gives the answer the page describes,
-and that the page loads only its own files under a strict CSP. To update, copy `site/lib/*.js` from a Send Guard
-commit and regenerate `SOURCE.json`.
+and that the page loads only its own files under a strict CSP. When a unified address's preferred receiver can't be
+paid (since NU8 a Sapling receiver takes only Sapling funds), each payment card lists the receivers passed over and
+why. To update, copy `site/lib/*.js` from a Send Guard commit and regenerate `SOURCE.json`.
 
 ## Run it
 
